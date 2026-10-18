@@ -8,7 +8,7 @@ Estado: **propuesta para aprobar** · 2026-10-18. El porqué de cada elección e
              Usuario (móvil / escritorio)            RCIC aliado
                         │                                │
                         ▼                                ▼
-   ┌──────────────────────────── Vercel ─────────────────────────────┐
+   ┌──────────── Cloudflare (o Vercel Pro; DECISIONES §14) ───────────┐
    │ Next.js 16 (App Router) · React 19 · TS estricto · Tailwind 4    │
    │  app/ (rutas delgadas) → server/ (lógica, service role) → lib/   │
    │  lib/reglas: motor de cálculo puro y versionado (CRS, FSW, CLB…) │

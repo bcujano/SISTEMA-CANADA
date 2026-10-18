@@ -32,7 +32,7 @@ Se incluyen todas las estrategias legales (optimizar el CRS, rondas por categor�
 francés, estudio como puente, pareja como principal, orden de las pruebas). Nunca se ayuda a falsear información: la
 *misrepresentation* (IRPA art. 40) significa 5 años de prohibición. Cada estrategia lleva su nivel de riesgo y su fuente.
 
-### 7. Pasarela de pagos (propuesta, falta decisión)
+### 7. Pasarela de pagos (reemplazada por §12)
 Opciones: (a) un *merchant of record* (Paddle o Lemon Squeezy) que cobra tarjetas internacionales, maneja impuestos y
 suscripciones y paga al dueño; (b) PayPal suscripciones; (c) PayPhone (Ecuador, ya usado en el CRM), que sirve para Ecuador
 pero no para toda la región. Recomendación: **(a)** por cobertura regional y menos carga fiscal. **Sin verificar:** que
@@ -54,3 +54,32 @@ Los hechos (una ronda nueva) se publican solos. Un cambio de regla detectado esp
 ### 11. Stack (Claude, 2026-10-18; propuesta)
 Next.js 16 + React 19 + TypeScript estricto + Tailwind 4 + Supabase + Vercel; pnpm; Biome; Vitest + Playwright; zod;
 GitHub Actions. Es el stack que Byron ya opera, así que no suma cuentas ni aprendizaje. Monolito modular.
+
+### 12. Cobro a través de la LLC de EE. UU. (Byron, 2026-10-18; pasos por verificar)
+Factura Byron por su LLC de EE. UU. (tiene el número del IRS, sin cuenta de banco). Quiere disponer de los fondos rápido
+(PayPal u otra pasarela segura; Binance mencionada). Propuesta:
+1. **Cuenta de la LLC:** Mercury, Relay o Wise Business aceptan dueños no residentes con EIN, pero en 2025–2026 piden más
+   requisitos (dirección real en EE. UU.). **Sin verificar** que acepten a un dueño residente en Ecuador: preguntar a cada uno.
+2. **Cobro con *merchant of record*** (Lemon Squeezy, de Stripe, o Paddle): cobra tarjetas de toda la región, maneja
+   suscripciones mensuales/anuales y **cobra y declara el IVA a los servicios digitales que exigen los países del
+   cliente** (impuesto que paga el cliente, no Byron). Lemon Squeezy paga a banco o a PayPal. Comisión en fuentes
+   secundarias: 5 % + US$0,50 más recargos (internacional, PayPal, suscripción): **verificar en su página oficial**.
+3. **PayPal** como segunda opción de pago en el checkout.
+4. **Binance (cripto):** no maneja suscripciones recurrentes de forma nativa. Queda fuera del lanzamiento; se puede sumar
+   después como pago anual opcional.
+La pasarela se elige al llegar al bloque 7, con lo verificado.
+
+### 13. Impuestos: lo legal, al mínimo (Claude, 2026-10-18)
+Byron pidió no pagar impuestos por este negocio. El sistema se diseña para **pagar lo mínimo que permite la ley, no para
+evadir**. Lo que se sabe (fuentes secundarias; confirmar con un contador internacional):
+- Una LLC de un solo dueño extranjero, sin oficina, empleados ni actividad en EE. UU., normalmente no paga impuesto federal
+  sobre la renta en EE. UU., pero **debe presentar cada año el Formulario 5472 con un 1120 pro forma**, tenga o no
+  ingresos. No hacerlo tiene multa de US$25.000 por año.
+- Si Byron es residente fiscal de Ecuador, Ecuador grava su renta mundial, incluidas las ganancias de la LLC. Cómo
+  declararlas con el menor costo legal lo define un contador.
+- El IVA de cada país del cliente lo maneja el *merchant of record* (§12).
+
+### 14. Hosting gratis con uso comercial (Claude, 2026-10-18; propuesta)
+Vercel Hobby prohíbe el uso comercial. Propuesta: lanzar en Cloudflare (gratis con uso comercial, corre Next.js) y pasar
+a Vercel Pro (US$20/mes) solo si algo no funciona. Supabase Pro (US$25/mes) sí desde el primer suscriptor que paga.
+Precios aprobados por Byron el 2026-10-18, con pago mensual y anual (PLAN §4).

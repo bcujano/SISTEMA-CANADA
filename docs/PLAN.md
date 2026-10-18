@@ -68,6 +68,20 @@ solo trámite, no lo que cuesta una app. **Sin verificar:** esos honorarios típ
 | **Profesional** (B2B) | RCIC y despachos | Espacio de trabajo, clientes con expediente compartido, radar, motor de cálculo | US$79–149/mes por profesional |
 
 Los montos viven en la base (tabla de planes), nunca en el código. El costo de IA por usuario se mide y tiene tope por plan.
+Precios aprobados por Byron el 2026-10-18 («ok por ahora»), con pago mensual y anual.
+
+**Que se sienta poco para lo que reciben** (pedido de Byron), sin trucos falsos:
+- **Anual por defecto** en la pantalla de precios; el mensual al lado, con el ahorro calculado por el código
+  (Ruta: US$249/año contra US$348 pagando mes a mes).
+- **Precio por día** junto al precio grande: el código lo calcula del monto vigente (Ruta anual ≈ US$0,68 al día).
+- **Comparación con lo que cuesta equivocarse:** lo que se pierde en tarifas oficiales si una solicitud se rechaza,
+  calculado de la lista oficial de tarifas de IRCC; y lo que cobra un profesional por un solo trámite, **solo cuando
+  tengamos el dato medido con fuente** (sin dato, no se muestra).
+- **Lista de valor concreta:** cada plan muestra lo que incluye en términos de resultado («tu CRS actualizado en cada
+  ronda», «tu expediente completo con cada documento y su plazo»), no en características técnicas.
+- **El diagnóstico gratis ya entrega valor real** (CRS y 3 caminos): la persona ve antes de pagar que el sistema sabe.
+- **Precio de fundador** para los primeros suscriptores, con cupo y fecha reales (urgencia solo real).
+- **Garantía de devolución** en los primeros días (plazo por decidir con la pasarela).
 
 ## 5. Hoja de ruta hasta el lanzamiento
 
@@ -113,9 +127,21 @@ Cada bloque termina publicado en preproducción, con pruebas y revisado por Byro
 Total para construir: **~US$0 + IA**. Para lanzar: **~US$45/mes + IA + revisión legal**, que se cubre con los
 primeros suscriptores.
 
+**Qué son los US$45 y por qué:**
+- **US$20/mes · servidor de la página (Vercel Pro).** El plan gratis de Vercel prohíbe el uso comercial: con el primer
+  suscriptor que paga, la cuenta puede suspenderse. **Se puede evitar:** Cloudflare permite uso comercial gratis y
+  también corre Next.js. Costo: un poco más de trabajo de configuración y probar compatibilidad. Recomendación: lanzar
+  en Cloudflare gratis y pasar a Vercel Pro solo si algo no funciona allí.
+- **US$25/mes · base de datos (Supabase Pro).** El plan gratis no tiene copias de seguridad diarias, se pausa tras 7
+  días sin uso y tiene 500 MB y 1 GB de archivos. Con pasaportes, expedientes y pagos de clientes reales, perder la base
+  es perder el negocio y la confianza. **No recomiendo evitarlo** desde el primer suscriptor que paga.
+
+Con la recomendación: **US$25/mes al lanzar**, no US$45.
+
 ## 8. Lo que tiene que decidir Byron (solo negocio)
 
-1. Nombre de la marca y dominio.
-2. Pasarela de pagos: depende de la empresa que factura (Ecuador u otra). Ver `DECISIONES.md` §7.
-3. Aprobar precios de §4 (o ajustarlos).
-4. Aprobar el gasto de lanzamiento de §7 y la revisión legal.
+1. Nombre de la marca y dominio: **se decide después** (Byron, 2026-10-18). Se construye con un nombre provisional
+   que vive en la base, así cambiarlo es cambiar un dato.
+2. Pasarela de pagos: ver `DECISIONES.md` §12 (propuesta con la LLC).
+3. ~~Precios~~: aprobados el 2026-10-18.
+4. Gasto de lanzamiento: US$25/mes con la recomendación de §7, más la revisión legal.
