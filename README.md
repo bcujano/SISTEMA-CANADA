@@ -8,6 +8,7 @@ asistente con fuentes verificadas y plan de llegada. Información oficial, nunca
 |---|---|
 | [CLAUDE.md](CLAUDE.md) | Reglas para trabajar en el código |
 | [docs/ESTADO.md](docs/ESTADO.md) | Qué está hecho y qué sigue |
+| [docs/PROMPT-INICIO.md](docs/PROMPT-INICIO.md) | Prompt para abrir una sesión nueva |
 | [docs/PLAN.md](docs/PLAN.md) | Producto, módulos, precios, hoja de ruta, costos |
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Cómo está armado |
 | [docs/DECISIONES.md](docs/DECISIONES.md) | Por qué |
