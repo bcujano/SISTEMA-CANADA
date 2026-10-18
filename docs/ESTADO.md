@@ -15,7 +15,8 @@ Actualizado: 2026-10-18.
   comprobados con sumas.
 - **Pantallas:** inicio con últimas rondas, calculadora `/puntaje` (CRS + cuenta + lecturas + escalera + FSW + fondos),
   radar `/radar`, aviso legal. Revisadas en 375 px y 1440 px, claro y oscuro, sin desbordes.
-- 27 pruebas en verde.
+- 31 pruebas en verde, incluida la prueba de migraciones con seguridad por fila (`tests/migraciones.test.ts`,
+  Postgres embebido) y la que falla si aparece una llave.
 
 ## Sigue
 1. **Byron:** crear el proyecto de Supabase (gratis) y conectar el repo a Vercel (Hobby, gratis mientras solo lo usa
@@ -24,6 +25,19 @@ Actualizado: 2026-10-18.
 3. Ingesta programada de rondas a la tabla `rondas` (n8n o cron) y alertas por correo.
 4. Diagnóstico completo (bloque 3): elegibilidad por programa (CEC, FST, PNP, pilotos) y mapa de caminos.
 5. Copiar los skills `aiuda-*` del centro a `.claude/skills/`.
+
+## Cómo trabajar (lo que una sesión nueva necesita saber)
+- **Todo el trabajo está en la rama `claude/blissful-thompson-j966fw`;** `main` está vacía hasta que Byron una el PR.
+  Una sesión nueva parte de esa rama.
+- Gate: `pnpm check` (tipos + Biome + Vitest) y `pnpm build`. Node 22 o 24, pnpm 10.
+- Desarrollo sin red a canada.ca (este tipo de contenedor la bloquea):
+  `RONDAS_ARCHIVO_LOCAL=$PWD/tests/fixtures/ee-rondas.json pnpm dev -p 3100` usa rondas oficiales guardadas.
+- Capturas para revisar diseño: con el servidor en el 3100, `node scripts/capturas.mjs <carpeta>` (375 y 1440 px,
+  claro y oscuro; avisa desbordes). Mirar las capturas antes de dar una pantalla por terminada.
+- Fuentes oficiales: canada.ca no responde a `curl` desde el contenedor; se leen con la herramienta de lectura web.
+- `next dev` agrega un bloque de reglas de Next al final de `CLAUDE.md`: se deja comiteado.
+- Conocimiento compartido: la rama `claude/sistema-canada-conocimiento` de `bcujano/aiuda-conocimiento` tiene la
+  propuesta de este sistema esperando PR de Byron.
 
 ## Abierto
 - Factor de salario alto del 3-nov-2026: la lista oficial de ocupaciones y la mediana aún no están publicadas en
