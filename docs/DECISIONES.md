@@ -83,3 +83,14 @@ evadir**. Lo que se sabe (fuentes secundarias; confirmar con un contador interna
 Vercel Hobby prohíbe el uso comercial. Propuesta: lanzar en Cloudflare (gratis con uso comercial, corre Next.js) y pasar
 a Vercel Pro (US$20/mes) solo si algo no funciona. Supabase Pro (US$25/mes) sí desde el primer suscriptor que paga.
 Precios aprobados por Byron el 2026-10-18, con pago mensual y anual (PLAN §4).
+
+### 15. Cobro como persona mientras la LLC está vencida (Byron, 2026-10-18)
+La LLC no renovó este año y su EIN no sirve hasta regularizarla. Byron tiene cuenta de banco personal en EE. UU. y pidió
+«lo importante es que funcione y dé resultados». Se arranca cobrando **como persona**: un *merchant of record* que acepte
+vendedores individuales (Lemon Squeezy lo permite; verificar en su alta) y pague a la cuenta personal o a PayPal. La LLC
+se regulariza después con el contador (renovación estatal y Formularios 5472 de los años en que existió). Reemplaza el
+paso 1 de §12 mientras tanto.
+
+### 16. Motor de reglas en el navegador (Claude, 2026-10-18)
+El motor (`src/lib/reglas`) es puro, así la calculadora corre en el dispositivo de la persona: nada de lo que escribe sale
+de su teléfono hasta que crea su cuenta. Es privacidad real y además cuesta cero en servidor.

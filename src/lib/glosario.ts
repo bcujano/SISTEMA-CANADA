@@ -1,0 +1,102 @@
+/**
+ * Glosario único: todo término que aparece en pantalla se explica aquí con cuatro líneas
+ * (qué es · de dónde sale · cómo te afecta · ejemplo) y se muestra con <Ayuda termino="..." />.
+ */
+
+export type Termino = {
+  titulo: string
+  que_es: string
+  de_donde: string
+  efecto: string
+  ejemplo: string
+}
+
+export const GLOSARIO = {
+  crs: {
+    titulo: 'CRS (puntaje de Express Entry)',
+    que_es:
+      'El puntaje de 0 a 1.200 con el que Canadá ordena a quienes quieren la residencia por Express Entry.',
+    de_donde:
+      'Se calcula con tu edad, estudios, idiomas, experiencia y otros factores, según las tablas oficiales de IRCC.',
+    efecto:
+      'En cada ronda Canadá invita a quienes están por encima del corte. Más puntaje, más chances.',
+    ejemplo: 'Con 469 puntos entras en una ronda cuyo corte sea 469 o menos.',
+  },
+  clb: {
+    titulo: 'CLB / NCLC (nivel de idioma)',
+    que_es:
+      'La escala canadiense de nivel de idioma: CLB para inglés y NCLC para francés, del 1 al 12.',
+    de_donde:
+      'Sale de convertir las notas de una prueba aprobada (IELTS, CELPIP, PTE, TEF o TCF) con las tablas de IRCC.',
+    efecto:
+      'Es lo que más puntos mueve: cada nivel suma por idioma y en combinación con estudios y experiencia.',
+    ejemplo: 'IELTS 7 en habla, lectura y escritura y 8 en escucha equivale a CLB 9.',
+  },
+  ronda: {
+    titulo: 'Ronda de invitaciones',
+    que_es:
+      'Cada vez que Canadá invita a un grupo de candidatos de Express Entry a pedir la residencia.',
+    de_donde: 'IRCC las publica en su sitio oficial, casi siempre varias por mes.',
+    efecto:
+      'Si tu puntaje está sobre el corte de una ronda para la que calificas, recibes la invitación (ITA).',
+    ejemplo: 'Ronda de francés del 16-oct-2026: 5.000 invitaciones con corte de 435.',
+  },
+  corte: {
+    titulo: 'Corte de la ronda',
+    que_es: 'El puntaje del último candidato invitado en una ronda.',
+    de_donde: 'Lo publica IRCC con cada ronda.',
+    efecto: 'Es la referencia para saber qué tan lejos o cerca estás. Cambia en cada ronda.',
+    ejemplo: 'Si el corte fue 519 y tienes 505, te faltan 14 puntos para esa categoría.',
+  },
+  ita: {
+    titulo: 'ITA (invitación a aplicar)',
+    que_es: 'La invitación oficial para enviar tu solicitud de residencia permanente.',
+    de_donde: 'Llega a tu cuenta de IRCC cuando una ronda te alcanza.',
+    efecto:
+      'Desde que la recibes tienes un plazo para enviar la solicitud completa con todos los documentos.',
+    ejemplo:
+      'Recibes la ITA y empiezas a cargar certificados, pruebas de fondos y exámenes médicos.',
+  },
+  fsw: {
+    titulo: 'FSW (Federal Skilled Worker)',
+    que_es:
+      'El programa federal para trabajadores calificados del extranjero dentro de Express Entry.',
+    de_donde: 'Tiene una grilla propia de 100 puntos; hay que sacar 67 o más para entrar.',
+    efecto: 'Si no llegas a 67 no puedes crear tu perfil por esta vía, aunque tu CRS sea alto.',
+    ejemplo: 'Maestría, CLB 9, 3 años de experiencia y 29 años de edad suman 70.',
+  },
+  transferibilidad: {
+    titulo: 'Puntos combinados (transferibilidad)',
+    que_es:
+      'Puntos extra por combinar estudios o experiencia con buen idioma o con experiencia en Canadá.',
+    de_donde: 'Tabla oficial de «skill transferability factors» del CRS, con tope de 100.',
+    efecto:
+      'Por eso subir el idioma suma más de lo que parece: mejora varias combinaciones a la vez.',
+    ejemplo: 'Maestría con CLB 9 en todo suma 50 por la combinación de estudios e idioma.',
+  },
+  pnp: {
+    titulo: 'Nominación provincial (PNP)',
+    que_es: 'Una provincia te elige para que vivas y trabajes allí.',
+    de_donde: 'Cada provincia tiene sus propios programas y requisitos.',
+    efecto: 'Suma 600 puntos al CRS: con ella la invitación es casi segura.',
+    ejemplo: 'Un perfil de 380 con nominación pasa a 980.',
+  },
+  fondos: {
+    titulo: 'Prueba de fondos',
+    que_es: 'El dinero que debes demostrar que tienes para instalarte en Canadá.',
+    de_donde: 'Tabla oficial de IRCC según el tamaño de tu familia; se actualiza cada año.',
+    efecto:
+      'Sin estos fondos no puedes aplicar por FSW ni FST (CEC y ciertos casos con oferta de empleo no lo exigen).',
+    ejemplo: 'Una persona sola necesita 15.263 dólares canadienses.',
+  },
+  pareja: {
+    titulo: 'Pareja acompañante',
+    que_es:
+      'Tu cónyuge o pareja de hecho que viene contigo y no es ciudadana ni residente de Canadá.',
+    de_donde: 'Así lo define el CRS para elegir la columna de puntos.',
+    efecto: 'Cambia tus puntos base y suma hasta 40 por los factores de tu pareja.',
+    ejemplo: 'A veces conviene que la pareja con mejor perfil sea quien aplica como principal.',
+  },
+} satisfies Record<string, Termino>
+
+export type ClaveTermino = keyof typeof GLOSARIO

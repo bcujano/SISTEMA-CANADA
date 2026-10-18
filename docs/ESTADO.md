@@ -3,19 +3,31 @@
 Actualizado: 2026-10-18.
 
 ## Hecho
-- Lectura de crm-321, creator y aiuda-conocimiento (`investigacion/aprendido-de-crm321-y-creator.md`).
-- Investigación inicial de fuentes oficiales y vías (`investigacion/`), con el cambio de Express Entry del 3-nov-2026.
-- Plan maestro, arquitectura, decisiones y reglas de desarrollo.
-- 2026-10-18, Byron: marca después; precios aprobados (mensual y anual); cobro por su LLC de EE. UU.
+- Plan maestro, arquitectura, decisiones y reglas de desarrollo (`docs/`).
+- 2026-10-18, Byron: marca después; precios aprobados (mensual y anual); cobro como persona mientras la LLC está vencida.
+- **Bloque 0 · Cimientos (parcial):** Next 16 + TS estricto + Tailwind 4 + Biome + Vitest; CI en GitHub Actions
+  (tipos, lint, pruebas, build); prueba que falla si aparece una llave; `.env.example`; sistema de diseño claro/oscuro
+  (tokens, primitivos, `<Ayuda>`, `<Lecturas>`, glosario); migración `0001_base.sql` con RLS **probada en Postgres**
+  (disparador de perfil, aislamiento entre usuarios, datos oficiales de solo lectura).
+- **Bloque 1 · Motor de reglas (parcial):** CRS completo, equivalencias de IELTS/CELPIP/PTE Core/TEF/TCF, grilla FSW,
+  prueba de fondos y plan de mejora; cada tabla con fuente oficial y fecha de verificación (canada.ca, 2026-10-18).
+- **Bloque 2 · Datos oficiales (parcial):** lectura del feed oficial de rondas con validación; tramos de distribución
+  comprobados con sumas.
+- **Pantallas:** inicio con últimas rondas, calculadora `/puntaje` (CRS + cuenta + lecturas + escalera + FSW + fondos),
+  radar `/radar`, aviso legal. Revisadas en 375 px y 1440 px, claro y oscuro, sin desbordes.
+- 27 pruebas en verde.
 
 ## Sigue
-1. Byron confirma que arrancamos el bloque 0.
-2. Bloque 0 · Cimientos (`PLAN.md` §5), que incluye copiar los skills `aiuda-*` del centro a `.claude/skills/`
-   con su script de sincronización (el bloque de `CLAUDE.md` ya los menciona).
+1. **Byron:** crear el proyecto de Supabase (gratis) y conectar el repo a Vercel (Hobby, gratis mientras solo lo usa
+   Byron). Con eso: login, guardar el caso y primera publicación.
+2. Autenticación (correo con enlace mágico) y guardado de evaluaciones.
+3. Ingesta programada de rondas a la tabla `rondas` (n8n o cron) y alertas por correo.
+4. Diagnóstico completo (bloque 3): elegibilidad por programa (CEC, FST, PNP, pilotos) y mapa de caminos.
+5. Copiar los skills `aiuda-*` del centro a `.claude/skills/`.
 
 ## Abierto
-- Banco de la LLC y pasarela (`DECISIONES.md` §12): verificar aceptación de dueño en Ecuador y comisiones oficiales.
-- Contador internacional para el 5472 y la declaración en Ecuador (`DECISIONES.md` §13).
-- Probar Next.js 16 en Cloudflare antes de elegir hosting (`DECISIONES.md` §14).
-- Probar la ingesta de canada.ca desde n8n en Railway.
-- Leer la página oficial de ocupaciones de salario alto (mediana usada para el cambio del 3-nov-2026).
+- Factor de salario alto del 3-nov-2026: la lista oficial de ocupaciones y la mediana aún no están publicadas en
+  canada.ca (fuentes secundarias citan 30,77 dólares canadienses por hora); queda fuera del cálculo hasta verificarlo.
+- Contrastar los casos dorados del CRS con la calculadora oficial de IRCC.
+- Pasarela (`DECISIONES.md` §12 y §15) y contador (§13).
+- Probar la ingesta de canada.ca desde fuera de este contenedor (aquí `curl` recibe respuesta vacía).

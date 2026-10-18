@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/*
+ * Tokens del sistema de diseño. Un solo acento (rojo arce sobrio); todo lo demás neutro.
+ * Modo oscuro por preferencia del sistema, con data-theme para forzarlo desde la interfaz.
+ */
+:root {
+  --fondo: #f7f6f2;
+  --superficie: #ffffff;
+  --superficie-2: #f0eee8;
+  --borde: #e3e0d8;
+  --tinta: #15171a;
+  --tenue: #5b5f66;
+  --acento: #a3192b;
+  --acento-tinta: #ffffff;
+  --acento-suave: #f6e7e8;
+  --ok: #1f6b45;
+  --ok-suave: #e5f2ea;
+  --aviso: #8a5a00;
+  --aviso-suave: #fbf1dc;
+  --sombra: 0 1px 2px rgb(20 20 20 / 0.04), 0 8px 24px rgb(20 20 20 / 0.05);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #0e1013;
+    --superficie: #15181d;
+    --superficie-2: #1c2026;
+    --borde: #2a2f37;
+    --tinta: #eceae5;
+    --tenue: #a2a6ad;
+    --acento: #f0606a;
+    --acento-tinta: #16090a;
+    --acento-suave: #2a1518;
+    --ok: #6fcf97;
+    --ok-suave: #13261b;
+    --aviso: #f2c063;
+    --aviso-suave: #2a2111;
+    --sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --fondo: #0e1013;
+  --superficie: #15181d;
+  --superficie-2: #1c2026;
+  --borde: #2a2f37;
+  --tinta: #eceae5;
+  --tenue: #a2a6ad;
+  --acento: #f0606a;
+  --acento-tinta: #16090a;
+  --acento-suave: #2a1518;
+  --ok: #6fcf97;
+  --ok-suave: #13261b;
+  --aviso: #f2c063;
+  --aviso-suave: #2a2111;
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-borde: var(--borde);
+  --color-tinta: var(--tinta);
+  --color-tenue: var(--tenue);
+  --color-acento: var(--acento);
+  --color-acento-tinta: var(--acento-tinta);
+  --color-acento-suave: var(--acento-suave);
+  --color-ok: var(--ok);
+  --color-ok-suave: var(--ok-suave);
+  --color-aviso: var(--aviso);
+  --color-aviso-suave: var(--aviso-suave);
+  --font-sans: var(--fuente-texto), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--fuente-titulos), ui-serif, Georgia, serif;
+  --shadow-tarjeta: var(--sombra);
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.cifra {
+  font-variant-numeric: tabular-nums;
+}
+
+.etiqueta {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tenue);
+  font-weight: 600;
+}
+
+input,
+select,
+button,
+textarea {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: debe ganarle a cualquier animación */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: debe ganarle a cualquier transición */
+    transition-duration: 0.01ms !important;
+  }
+}

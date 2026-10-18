@@ -39,3 +39,13 @@ Canadá. Dueño y primer usuario: Byron Cujano.
 - Si descubres una regla o técnica útil para otros sistemas, no la guardes solo aquí: déjala como propuesta (`aiuda-actualizar-conocimiento`).
 - Si un skill contradice lo que ves en el código, avisa en tu reporte; no lo ignores en silencio.
 <!-- AIUDA-CONOCIMIENTO:FIN -->
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
