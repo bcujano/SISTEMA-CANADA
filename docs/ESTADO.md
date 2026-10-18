@@ -37,7 +37,7 @@ Actualizado: 2026-10-18 (segunda sesión).
    Claude si Byron lo pide.
 
 ## Cómo trabajar (lo que una sesión nueva necesita saber)
-- **Todo el trabajo está en la rama `claude/blissful-thompson-j966fw`;** `main` está vacía hasta que Byron una el PR.
+- **Todo el trabajo está en la rama `claude/youthful-clarke-kqzds3`** (incluye la anterior, `claude/blissful-thompson-j966fw`); `main` está vacía hasta que Byron una el PR.
   Una sesión nueva parte de esa rama.
 - Gate: `pnpm check` (tipos + Biome + Vitest) y `pnpm build`. Node 22 o 24, pnpm 10.
 - Desarrollo sin red a canada.ca (este tipo de contenedor la bloquea):
