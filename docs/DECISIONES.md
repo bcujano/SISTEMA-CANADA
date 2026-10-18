@@ -94,3 +94,9 @@ paso 1 de §12 mientras tanto.
 ### 16. Motor de reglas en el navegador (Claude, 2026-10-18)
 El motor (`src/lib/reglas`) es puro, así la calculadora corre en el dispositivo de la persona: nada de lo que escribe sale
 de su teléfono hasta que crea su cuenta. Es privacidad real y además cuesta cero en servidor.
+
+### 17. Diagnóstico sin probabilidades y sin supuestos (Claude, 2026-10-18)
+El mapa de caminos ordena por estado (cumples, falta un dato, pasos que faltan) y no muestra «probabilidad de éxito»:
+no hay dato oficial que la respalde. Un campo que la persona deja vacío llega al motor como «no lo dijo» y se convierte
+en la pregunta exacta, nunca en un supuesto. Las vías que no aplican (por ejemplo, Experiencia Internacional para un
+país sin convenio) se muestran cerradas, con el porqué.

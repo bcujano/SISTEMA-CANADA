@@ -15,7 +15,7 @@ trabajo de la sesión anterior sin preguntarme nada que esté escrito en el repo
 2. Lee `CLAUDE.md`, luego `docs/ESTADO.md` → `docs/PLAN.md` → `docs/ARQUITECTURA.md` → `docs/DECISIONES.md` →
    `docs/REGLAS-DE-DESARROLLO.md` → `docs/investigacion/`. Ahí están las decisiones que ya tomé (no se re-preguntan),
    las reglas que no se negocian y el estado exacto.
-3. `pnpm install` y `pnpm check`: deben pasar las 31 pruebas antes de tocar nada.
+3. `pnpm install` y `pnpm check`: deben pasar las 43 pruebas antes de tocar nada.
 4. Para consultar o guardar conocimiento usa `bcujano/aiuda-conocimiento` (agrégalo a la sesión): lo aprendido que
    sirve a otros sistemas va como propuesta en `propuestas/`, en rama y con PR.
 

@@ -49,6 +49,9 @@ export default async function Inicio() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Enlace href="/puntaje">Calcula tu puntaje gratis</Enlace>
+            <Enlace href="/diagnostico" variante="secundario">
+              Descubre tus caminos
+            </Enlace>
             <Enlace href="/radar" variante="secundario">
               Ver las últimas rondas
             </Enlace>

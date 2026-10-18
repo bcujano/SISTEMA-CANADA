@@ -1,6 +1,6 @@
 # Estado
 
-Actualizado: 2026-10-18.
+Actualizado: 2026-10-18 (segunda sesión).
 
 ## Hecho
 - Plan maestro, arquitectura, decisiones y reglas de desarrollo (`docs/`).
@@ -13,18 +13,28 @@ Actualizado: 2026-10-18.
   prueba de fondos y plan de mejora; cada tabla con fuente oficial y fecha de verificación (canada.ca, 2026-10-18).
 - **Bloque 2 · Datos oficiales (parcial):** lectura del feed oficial de rondas con validación; tramos de distribución
   comprobados con sumas.
+- **Bloque 3 · Diagnóstico y caminos (parcial):** elegibilidad por programa en `src/lib/reglas/programas/` para
+  FSW, CEC, FST, PNP, Atlántico, piloto rural, piloto francófono, estudio + PGWP y Experiencia Internacional; requisitos
+  leídos en canada.ca el 2026-10-18 (`datos/programas-2026-10.ts`, cada uno con su página y fecha). Cada requisito
+  queda «cumple», «falta» (con el paso) o «falta el dato» (con la pregunta exacta); nada se supone. Mapa de caminos
+  ordenado y lecturas (vías que cumples, a un paso, el paso que más vías abre, preguntas pendientes). Pantalla
+  `/diagnostico` en el navegador, enlazada desde el menú y el inicio.
+- **Skills `aiuda-*`** copiados a `.claude/skills/` con `consumo/sincronizar.sh` del centro (main `7b649ee`).
 - **Pantallas:** inicio con últimas rondas, calculadora `/puntaje` (CRS + cuenta + lecturas + escalera + FSW + fondos),
-  radar `/radar`, aviso legal. Revisadas en 375 px y 1440 px, claro y oscuro, sin desbordes.
-- 31 pruebas en verde, incluida la prueba de migraciones con seguridad por fila (`tests/migraciones.test.ts`,
-  Postgres embebido) y la que falla si aparece una llave.
+  radar `/radar`, diagnóstico `/diagnostico`, aviso legal. Revisadas en 375 px y 1440 px, claro y oscuro, sin desbordes.
+- 43 pruebas en verde (12 de programas: del doctorado a «sin título ni inglés»), incluida la prueba de migraciones
+  con seguridad por fila (`tests/migraciones.test.ts`, Postgres embebido) y la que falla si aparece una llave.
 
 ## Sigue
 1. **Byron:** crear el proyecto de Supabase (gratis) y conectar el repo a Vercel (Hobby, gratis mientras solo lo usa
    Byron). Con eso: login, guardar el caso y primera publicación.
-2. Autenticación (correo con enlace mágico) y guardado de evaluaciones.
+2. Autenticación (correo con enlace mágico) y guardado de evaluaciones (incluye guardar el diagnóstico).
 3. Ingesta programada de rondas a la tabla `rondas` (n8n o cron) y alertas por correo.
-4. Diagnóstico completo (bloque 3): elegibilidad por programa (CEC, FST, PNP, pilotos) y mapa de caminos.
-5. Copiar los skills `aiuda-*` del centro a `.claude/skills/`.
+4. Diagnóstico, segunda parte: corrientes de las 11 provincias con PNP (empezar por las que aceptan TEER 4 y 5),
+   Quebec, permiso con LMIA y movilidad francófona; edad por país en Experiencia Internacional para el resto de
+   países (hoy solo Chile y Costa Rica, los únicos de Latinoamérica en la lista oficial); IA que explica el mapa.
+5. Unir a `main` el PR de `bcujano/aiuda-conocimiento` (rama `claude/sistema-canada-conocimiento`); lo puede abrir
+   Claude si Byron lo pide.
 
 ## Cómo trabajar (lo que una sesión nueva necesita saber)
 - **Todo el trabajo está en la rama `claude/blissful-thompson-j966fw`;** `main` está vacía hasta que Byron una el PR.
@@ -33,15 +43,20 @@ Actualizado: 2026-10-18.
 - Desarrollo sin red a canada.ca (este tipo de contenedor la bloquea):
   `RONDAS_ARCHIVO_LOCAL=$PWD/tests/fixtures/ee-rondas.json pnpm dev -p 3100` usa rondas oficiales guardadas.
 - Capturas para revisar diseño: con el servidor en el 3100, `node scripts/capturas.mjs <carpeta>` (375 y 1440 px,
-  claro y oscuro; avisa desbordes). Mirar las capturas antes de dar una pantalla por terminada.
+  claro y oscuro; avisa desbordes). Incluye el diagnóstico con dos perfiles: técnico y sin título ni prueba. Mirar
+  las capturas antes de dar una pantalla por terminada.
 - Fuentes oficiales: canada.ca no responde a `curl` desde el contenedor; se leen con la herramienta de lectura web.
 - `next dev` agrega un bloque de reglas de Next al final de `CLAUDE.md`: se deja comiteado.
 - Conocimiento compartido: la rama `claude/sistema-canada-conocimiento` de `bcujano/aiuda-conocimiento` tiene la
-  propuesta de este sistema esperando PR de Byron.
+  propuesta de este sistema; falta abrir el PR a `main` de ese repo y unirlo (ver «Sigue» 5).
+- Los skills `aiuda-*` se actualizan corriendo `consumo/sincronizar.sh /ruta/a/este/repo` desde un clon del centro.
 
 ## Abierto
 - Factor de salario alto del 3-nov-2026: la lista oficial de ocupaciones y la mediana aún no están publicadas en
   canada.ca (fuentes secundarias citan 30,77 dólares canadienses por hora); queda fuera del cálculo hasta verificarlo.
 - Contrastar los casos dorados del CRS con la calculadora oficial de IRCC.
 - Pasarela (`DECISIONES.md` §12 y §15) y contador (§13).
+- Verificar si los pilotos rural y francófono aceptan experiencia fuera de Canadá: su página no lo dice. Hoy el
+  diagnóstico la cuenta y lo avisa en una nota de cada piloto. (El Atlántico sí: pide permiso solo si el trabajo fue
+  en Canadá.)
 - Probar la ingesta de canada.ca desde fuera de este contenedor (aquí `curl` recibe respuesta vacía).

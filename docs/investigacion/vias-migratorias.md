@@ -1,6 +1,11 @@
 # Vías migratorias: inventario inicial
 
-Primer corte del catálogo que cargará la tabla `programas`. Leído el 2026-10-18. Cada vía se verifica contra su
+Primer corte del catálogo que cargará la tabla `programas`. Leído el 2026-10-18.
+
+**Verificado el 2026-10-18 y ya en el motor** (`src/lib/reglas/datos/programas-2026-10.ts`): requisitos mínimos de
+FSW, CEC, FST, PNP (participantes), Atlántico, piloto rural, piloto francófono (incluidas tablas de fondos y las 18
+comunidades), PGWP y Experiencia Internacional para Chile y Costa Rica (18 a 35 años; México, Perú, Colombia, Argentina
+y Uruguay no están en la lista oficial). Cada vía se verifica contra su
 página oficial en el bloque 6 antes de entrar al motor; aquí se marca qué falta.
 
 ## Residencia permanente directa
