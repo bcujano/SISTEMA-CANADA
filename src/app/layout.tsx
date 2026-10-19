@@ -34,8 +34,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               {MARCA}
             </Link>
             <div className="flex items-center gap-1 text-sm">
-              <Link href="/radar" className="rounded-lg px-3 py-2 text-tenue hover:text-tinta">
+              <Link
+                href="/radar"
+                className="hidden rounded-lg px-3 py-2 text-tenue hover:text-tinta sm:inline"
+              >
                 Rondas
+              </Link>
+              <Link
+                href="/diagnostico"
+                className="rounded-lg px-3 py-2 text-tenue hover:text-tinta"
+              >
+                Caminos
               </Link>
               <Link
                 href="/puntaje"

@@ -84,11 +84,17 @@ export function calcularFSW(p: PerfilFSW, r = FSW_2026_10): ResultadoFSW {
   return { total, aprobatorio: r.aprobatorio, elegible: bloqueos.length === 0, lineas, bloqueos }
 }
 
+type TablaFondos = { por_tamano: readonly number[]; adicional: number }
+
+/** Monto de una tabla oficial de fondos según cuántas personas forman la familia. */
+export function montoPorTamano(miembros: number, tabla: TablaFondos) {
+  const n = Math.max(1, Math.floor(miembros))
+  const t = tabla.por_tamano
+  const ultimo = t[t.length - 1] ?? 0
+  return n <= t.length ? (t[n - 1] ?? 0) : ultimo + (n - t.length) * tabla.adicional
+}
+
 /** Fondos que hay que demostrar según cuántas personas forman la familia (incluida la persona). */
 export function fondosRequeridos(miembros: number, r = FONDOS_2025_07) {
-  const n = Math.max(1, Math.floor(miembros))
-  const tabla = r.por_tamano
-  const ultimo = tabla[tabla.length - 1] ?? 0
-  const monto = n <= tabla.length ? (tabla[n - 1] ?? 0) : ultimo + (n - tabla.length) * r.adicional
-  return { monto, moneda: r.moneda, fuente: r.fuente, version: r.id }
+  return { monto: montoPorTamano(miembros, r), moneda: r.moneda, fuente: r.fuente, version: r.id }
 }

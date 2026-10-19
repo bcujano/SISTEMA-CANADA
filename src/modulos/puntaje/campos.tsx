@@ -1,7 +1,9 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { cloneElement, type ReactElement, type ReactNode, useId } from 'react'
+import { Ayuda } from '@/components/ui/ayuda'
 import { claseCampo } from '@/components/ui/primitivos'
+import type { ClaveTermino } from '@/lib/glosario'
 import type { Notas, PruebaIdioma } from '@/lib/perfil-formulario'
 import { PRUEBAS } from '@/lib/reglas/datos/idiomas-2026-10'
 import type { NivelEducacion } from '@/lib/reglas/tipos'
@@ -25,6 +27,31 @@ export function Campo({ etiqueta, children }: { etiqueta: ReactNode; children: R
       <span className="text-sm font-medium">{etiqueta}</span>
       {children}
     </label>
+  )
+}
+
+/**
+ * Campo con ayuda: el botón de ayuda no puede ir dentro de la etiqueta (sería el control que la
+ * etiqueta nombra), así que la etiqueta nombra al control por aria-labelledby.
+ */
+export function CampoConAyuda({
+  etiqueta,
+  ayuda,
+  children,
+}: {
+  etiqueta: ReactNode
+  ayuda: ClaveTermino
+  children: ReactElement<{ 'aria-labelledby'?: string }>
+}) {
+  const id = useId()
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center text-sm font-medium">
+        <span id={id}>{etiqueta}</span>
+        <Ayuda termino={ayuda} />
+      </div>
+      {cloneElement(children, { 'aria-labelledby': id })}
+    </div>
   )
 }
 

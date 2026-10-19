@@ -12,7 +12,28 @@ const casos = [
   { ruta: '/', nombre: 'inicio' },
   { ruta: '/radar', nombre: 'radar' },
   { ruta: '/puntaje', nombre: 'puntaje', llenar: true },
+  { ruta: '/diagnostico', nombre: 'diagnostico', llenar: true, diagnostico: 'tecnico' },
+  { ruta: '/diagnostico', nombre: 'diagnostico-sin-titulo', diagnostico: 'sin-titulo' },
 ]
+
+// Perfiles del diagnóstico: un técnico con inglés intermedio y alguien sin título ni prueba.
+async function llenarDiagnostico(pagina, perfil) {
+  const elegir = (etiqueta, valor) => pagina.getByLabel(etiqueta).selectOption(valor)
+  if (perfil === 'sin-titulo') {
+    await pagina.getByPlaceholder('Ej.: 32').fill('27')
+    await elegir('Estudios más altos', 'ninguna')
+    await pagina.getByLabel('Prueba de idioma').first().selectOption('ninguna')
+    await pagina.locator('select').nth(3).selectOption('3')
+    await elegir('Nivel de la ocupación en que más trabajaste', '5')
+    await elegir('País de tu ciudadanía', 'EC')
+  } else {
+    await elegir('Nivel de la ocupación en que más trabajaste', '2')
+    await elegir('País de tu ciudadanía', 'MX')
+    await pagina.getByPlaceholder('Ej.: 18000').fill('20000')
+  }
+  await elegir('Años trabajados en los últimos 5 años', '3')
+  await elegir('Años trabajados en los últimos 3 años', '3')
+}
 for (const tema of ['light', 'dark']) {
   for (const ancho of [375, 1440]) {
     const pagina = await navegador.newPage({
@@ -28,6 +49,7 @@ for (const tema of ['light', 'dark']) {
         // Selectores: 0 estudios, 1 prueba principal, 2 segunda prueba, 3 años fuera de Canadá.
         await pagina.locator('select').nth(3).selectOption('3')
       }
+      if (c.diagnostico) await llenarDiagnostico(pagina, c.diagnostico)
       const anchoDoc = await pagina.evaluate(() => document.documentElement.scrollWidth)
       if (anchoDoc > ancho) console.log(`DESBORDE ${c.nombre} ${ancho}px: ${anchoDoc}px`)
       await pagina.screenshot({

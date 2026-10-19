@@ -54,7 +54,7 @@ const numero = (texto: string) => {
   return Number.isFinite(n) && n >= 0 ? n : 0
 }
 
-function niveles(p: PruebaIdioma): NivelesIdioma {
+export function niveles(p: PruebaIdioma): NivelesIdioma {
   if (p.prueba === 'ninguna') return SIN_PRUEBA
   return nivelesDe(p.prueba, {
     habla: numero(p.notas.habla),

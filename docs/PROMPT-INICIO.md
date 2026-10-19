@@ -9,13 +9,13 @@ cero hasta aterrizar y establecerse en Canadá. Soy Byron Cujano, el dueño y el
 trabajo de la sesión anterior sin preguntarme nada que esté escrito en el repo.
 
 **Arranque obligatorio, en este orden:**
-1. El trabajo vive en la rama `claude/blissful-thompson-j966fw` (`main` está vacía hasta que yo una el PR). Haz
-   `git fetch origin claude/blissful-thompson-j966fw` y trabaja sobre ella: si tu sesión te asigna otra rama, créala
-   desde esa rama (`git checkout -B <tu-rama> origin/claude/blissful-thompson-j966fw`), nunca desde `main`.
+1. El trabajo vive en la rama `claude/youthful-clarke-kqzds3` (`main` está vacía hasta que yo una el PR). Haz
+   `git fetch origin claude/youthful-clarke-kqzds3` y trabaja sobre ella: si tu sesión te asigna otra rama, créala
+   desde esa rama (`git checkout -B <tu-rama> origin/claude/youthful-clarke-kqzds3`), nunca desde `main`.
 2. Lee `CLAUDE.md`, luego `docs/ESTADO.md` → `docs/PLAN.md` → `docs/ARQUITECTURA.md` → `docs/DECISIONES.md` →
    `docs/REGLAS-DE-DESARROLLO.md` → `docs/investigacion/`. Ahí están las decisiones que ya tomé (no se re-preguntan),
    las reglas que no se negocian y el estado exacto.
-3. `pnpm install` y `pnpm check`: deben pasar las 31 pruebas antes de tocar nada.
+3. `pnpm install` y `pnpm check`: deben pasar las 43 pruebas antes de tocar nada.
 4. Para consultar o guardar conocimiento usa `bcujano/aiuda-conocimiento` (agrégalo a la sesión): lo aprendido que
    sirve a otros sistemas va como propuesta en `propuestas/`, en rama y con PR.
 

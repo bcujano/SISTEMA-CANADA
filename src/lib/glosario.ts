@@ -97,6 +97,43 @@ export const GLOSARIO = {
     efecto: 'Cambia tus puntos base y suma hasta 40 por los factores de tu pareja.',
     ejemplo: 'A veces conviene que la pareja con mejor perfil sea quien aplica como principal.',
   },
+  teer: {
+    titulo: 'TEER (nivel de tu ocupación)',
+    que_es:
+      'El nivel que Canadá le da a cada ocupación según la formación que pide, del 0 al 5, dentro de la NOC.',
+    de_donde:
+      'Sale de la Clasificación Nacional de Ocupaciones (NOC 2021): buscas tu cargo y te dice su TEER.',
+    efecto:
+      'Decide a qué programas entra tu experiencia: Express Entry pide TEER 0 a 3; el Atlántico acepta 4 y los pilotos rurales, también 5.',
+    ejemplo:
+      'Gerente: TEER 0. Ingeniera: 1. Electricista o técnico: 2. Cocinero: 3. Vendedor de tienda: 4. Cajero o ayudante de cocina: 5.',
+  },
+  eca: {
+    titulo: 'ECA (evaluación de tu título)',
+    que_es: 'Un informe que dice a qué equivale en Canadá el título que sacaste en tu país.',
+    de_donde: 'La emiten organizaciones designadas por IRCC (por ejemplo, WES). Vale 5 años.',
+    efecto:
+      'Sin ECA, tus estudios del extranjero no cuentan para la residencia ni para los puntos.',
+    ejemplo:
+      'Tu título de ingeniería llega con un informe que dice a qué título canadiense equivale.',
+  },
+  designado: {
+    titulo: 'Empleador designado',
+    que_es:
+      'Una empresa que la provincia o la comunidad aprobó para contratar personas del extranjero por un programa concreto.',
+    de_donde: 'Cada provincia del Atlántico y cada comunidad de los pilotos publica su lista.',
+    efecto:
+      'En el Atlántico y en los pilotos solo vale una oferta de esas empresas; con ella, el resto de requisitos es más bajo.',
+    ejemplo: 'Un hotel designado en Nueva Escocia te ofrece un puesto de cocina todo el año.',
+  },
+  pgwp: {
+    titulo: 'PGWP (permiso de trabajo al graduarte)',
+    que_es: 'Un permiso de trabajo abierto para quien terminó un programa de estudios en Canadá.',
+    de_donde: 'Lo da IRCC si el programa duró 8 meses o más en una institución con derecho a PGWP.',
+    efecto: 'Te deja trabajar en Canadá; ese año de trabajo abre la Experiencia Canadiense (CEC).',
+    ejemplo:
+      'Terminas un programa de 2 años en un college y pides el permiso dentro de los 180 días.',
+  },
 } satisfies Record<string, Termino>
 
 export type ClaveTermino = keyof typeof GLOSARIO
