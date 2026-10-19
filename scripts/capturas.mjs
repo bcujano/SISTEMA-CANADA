@@ -14,7 +14,16 @@ const casos = [
   { ruta: '/puntaje', nombre: 'puntaje', llenar: true },
   { ruta: '/diagnostico', nombre: 'diagnostico', llenar: true, diagnostico: 'tecnico' },
   { ruta: '/diagnostico', nombre: 'diagnostico-sin-titulo', diagnostico: 'sin-titulo' },
+  { ruta: '/empleadores', nombre: 'empleadores', ocupacion: 'construcción' },
+  { ruta: '/mercado', nombre: 'mercado', ocupacion: 'construcción' },
 ]
+
+// Elige la primera ocupación que sugiere el buscador (como lo haría una persona).
+async function elegirOcupacion(pagina, texto) {
+  await pagina.getByLabel('Mis ocupaciones').first().fill(texto)
+  await pagina.locator('ul button').first().click()
+  await pagina.waitForTimeout(400)
+}
 
 // Perfiles del diagnóstico: un técnico con inglés intermedio y alguien sin título ni prueba.
 async function llenarDiagnostico(pagina, perfil) {
@@ -50,6 +59,10 @@ for (const tema of ['light', 'dark']) {
         await pagina.locator('select').nth(3).selectOption('3')
       }
       if (c.diagnostico) await llenarDiagnostico(pagina, c.diagnostico)
+      if (c.ocupacion) {
+        await pagina.getByText('Mis ocupaciones').first().waitFor()
+        await elegirOcupacion(pagina, c.ocupacion)
+      }
       const anchoDoc = await pagina.evaluate(() => document.documentElement.scrollWidth)
       if (anchoDoc > ancho) console.log(`DESBORDE ${c.nombre} ${ancho}px: ${anchoDoc}px`)
       await pagina.screenshot({

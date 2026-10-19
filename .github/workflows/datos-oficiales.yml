@@ -1,0 +1,43 @@
+# Actualiza los datos oficiales (empleadores con LMIA y avisos del Job Bank) cada semana y abre
+# una solicitud de revisión con la diferencia. Nada entra a main sin que Byron la una.
+name: Datos oficiales
+
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm ingesta
+      - name: Abrir solicitud de revisión si hay cambios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- public/datos; then
+            echo "Sin cambios en los datos oficiales."
+            exit 0
+          fi
+          rama="datos/oficiales-$(date +%Y-%m-%d)"
+          git config user.name "datos-oficiales"
+          git config user.email "datos-oficiales@users.noreply.github.com"
+          git checkout -b "$rama"
+          git add public/datos
+          git commit -m "Datos oficiales actualizados $(date +%Y-%m-%d)"
+          git push origin "$rama"
+          gh pr create --base main --head "$rama" \
+            --title "Datos oficiales actualizados $(date +%Y-%m-%d)" \
+            --body "Lectura automática de open.canada.ca (empleadores con LMIA y avisos del Job Bank). Revisar que las cifras tengan sentido y unir."

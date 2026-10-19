@@ -47,6 +47,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 Caminos
               </Link>
               <Link
+                href="/empleadores"
+                className="hidden rounded-lg px-3 py-2 text-tenue hover:text-tinta sm:inline"
+              >
+                Empleadores
+              </Link>
+              <Link
+                href="/mercado"
+                className="hidden rounded-lg px-3 py-2 text-tenue hover:text-tinta md:inline"
+              >
+                Mercado
+              </Link>
+              <Link
                 href="/puntaje"
                 className="rounded-lg bg-tinta px-3 py-2 font-semibold whitespace-nowrap text-fondo hover:opacity-90"
               >

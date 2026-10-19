@@ -58,3 +58,37 @@ export function fechaInglesa(texto: string) {
   if (!m || mes < 0) return texto
   return `${Number(m[2])} de ${MESES[mes]} de ${m[3]}`
 }
+
+const MESES_EN_ES: Record<string, string> = {
+  January: 'enero',
+  February: 'febrero',
+  March: 'marzo',
+  April: 'abril',
+  May: 'mayo',
+  June: 'junio',
+  July: 'julio',
+  August: 'agosto',
+  September: 'septiembre',
+  October: 'octubre',
+  November: 'noviembre',
+  December: 'diciembre',
+}
+
+/** «January to March 2026» (como lo escribe el archivo oficial) → «enero a marzo de 2026». */
+export function periodoEnEspanol(texto: string) {
+  return texto
+    .replace(/\b([A-Z][a-z]+)\b/g, (m) => MESES_EN_ES[m] ?? m)
+    .replace(/\bto\b/, 'a')
+    .replace(/(\d{4})$/, 'de $1')
+}
+
+/** Salario por hora con centavos: 33,50 dólares canadienses. */
+export function dineroHora(n: number) {
+  return new Intl.NumberFormat('es', {
+    style: 'currency',
+    currency: 'CAD',
+    minimumFractionDigits: 2,
+  })
+    .format(n)
+    .replace(/\s/g, ' ')
+}

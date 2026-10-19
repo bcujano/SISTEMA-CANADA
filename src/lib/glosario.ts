@@ -134,6 +134,25 @@ export const GLOSARIO = {
     ejemplo:
       'Terminas un programa de 2 años en un college y pides el permiso dentro de los 180 días.',
   },
+  lmia: {
+    titulo: 'LMIA (evaluación del mercado laboral)',
+    que_es:
+      'Un documento que el empleador pide al Gobierno de Canadá para poder contratar a una persona del extranjero. Si lo aprueban, es un LMIA positivo.',
+    de_donde:
+      'Lo emite ESDC (Empleo y Desarrollo Social de Canadá). La lista de empleadores con LMIA positivo es pública, cada trimestre.',
+    efecto:
+      'Un empleador que ya recibió LMIA positivo sabe cómo contratar del extranjero. No significa que hoy busque gente ni que te conteste: es una señal, no una oferta.',
+    ejemplo: 'Una constructora de Ontario recibió un LMIA positivo para 2 gerentes de obra.',
+  },
+  noc: {
+    titulo: 'NOC (clasificación de ocupaciones)',
+    que_es:
+      'El código de 5 dígitos con el que Canadá clasifica cada trabajo. Su segundo dígito es el TEER.',
+    de_donde: 'Lo publica Statistics Canada (NOC 2021). Los nombres oficiales están en inglés.',
+    efecto:
+      'Los programas piden ocupaciones por su código: con el código correcto sabes si tu experiencia cuenta.',
+    ejemplo: '70010 es «Construction managers» (gerentes de construcción), TEER 0.',
+  },
 } satisfies Record<string, Termino>
 
 export type ClaveTermino = keyof typeof GLOSARIO

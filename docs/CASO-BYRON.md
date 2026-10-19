@@ -29,3 +29,12 @@ Redactado: 2026-10-19. Meta de Byron: **máximo 2 años**; ideal, un patrocinado
 
 ## Regla de honestidad
 El sistema nunca promete plazos que dependen del Gobierno de Canadá ni de un empleador; muestra el plazo oficial con su fuente, o dice que falta el dato.
+
+## Lo que muestran los datos oficiales para este perfil (2026-10-19, `/empleadores` y `/mercado`)
+- **Gerentes de construcción (NOC 70010, TEER 0):** 73 empleadores recibieron LMIA positivo en los 4 trimestres leídos
+  (2025T2–2026T1), 83 puestos; Ontario y Columbia Británica con 27 cada uno. Es poco volumen: hay que contactar a todos.
+- **Supervisores de otros oficios de la construcción (72014, TEER 2):** 195 empleadores, 234 puestos; Columbia Británica 85,
+  Alberta 48, Ontario 47.
+- **Carpinteros (72310, TEER 2):** 659 empleadores, 1.180 puestos.
+- **Agentes inmobiliarios:** no aparecen con LMIA en los trimestres leídos (código 63101 sin registros): ese camino no se ve por empleador.
+- Los avisos del Job Bank de septiembre de 2026 incluyen 247 de gerentes de construcción y 739 de carpinteros.
