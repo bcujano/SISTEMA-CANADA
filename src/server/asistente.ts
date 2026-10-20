@@ -1,11 +1,10 @@
 import 'server-only'
-import Anthropic from '@anthropic-ai/sdk'
 import { z } from 'zod'
 import { contextoDelCaso } from '@/lib/asistente/contexto'
 import { INSTRUCCIONES } from '@/lib/asistente/sistema'
 import { esEstrategia } from '@/lib/estrategia/esquema'
 import { autorizar, type Falla, falla, registrarUso, usadasHoy } from './acceso'
-import { clienteClaude, detalleError } from './modelo'
+import { ErrorProveedor, generarTexto } from './modelo'
 import { leerRondas } from './rondas'
 
 /**
@@ -23,19 +22,8 @@ export const MensajesEntrada = z.object({
 
 export type Resultado = { ok: true; texto: string; restantes: number } | Falla
 
-const MODELO = process.env.ASISTENTE_MODELO || 'claude-opus-5-5'
 const TOPE_DIARIO = Number(process.env.ASISTENTE_TOPE_DIARIO || 20)
 const CON_BUSQUEDA = process.env.ASISTENTE_BUSQUEDA === '1'
-const VUELTAS_MAX = 4
-
-const DOMINIOS_OFICIALES = [
-  'canada.ca',
-  'gc.ca',
-  'ontario.ca',
-  'gov.bc.ca',
-  'alberta.ca',
-  'quebec.ca',
-]
 
 export async function responder(
   token: string,
@@ -73,14 +61,10 @@ export async function responder(
     await registrarUso(acceso, 'chat', entrada, salida)
     return { ok: true, texto, restantes: Math.max(TOPE_DIARIO - usadas - 1, 0) }
   } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) {
-      return falla(429, 'Hay mucha demanda en este momento. Intenta de nuevo en un minuto.')
-    }
-    if (e instanceof Anthropic.APIError) {
-      console.error('asistente: error del proveedor', detalleError(e))
+    if (e instanceof ErrorProveedor) {
       return falla(
         502,
-        `No pudimos consultar al asistente. Intenta de nuevo en unos minutos. (${detalleError(e)})`,
+        `No pudimos consultar al asistente. Intenta de nuevo en unos minutos. (${e.message})`,
       )
     }
     throw e
@@ -88,58 +72,20 @@ export async function responder(
 }
 
 async function consultar(contexto: string, mensajes: z.infer<typeof MensajesEntrada>['mensajes']) {
-  const claude = clienteClaude()
-  const historial: Anthropic.MessageParam[] = mensajes.map((m) => ({
-    role: m.role,
-    content: m.content,
-  }))
-  let texto = ''
-  let entrada = 0
-  let salida = 0
-
-  for (let vuelta = 0; vuelta < VUELTAS_MAX; vuelta++) {
-    const r = await claude.messages
-      .stream({
-        model: MODELO,
-        max_tokens: 8000,
-        thinking: { type: 'adaptive' },
-        output_config: { effort: 'medium' },
-        system: [
-          { type: 'text', text: INSTRUCCIONES, cache_control: { type: 'ephemeral' } },
-          { type: 'text', text: contexto, cache_control: { type: 'ephemeral' } },
-        ],
-        tools: CON_BUSQUEDA
-          ? [
-              {
-                type: 'web_search_20260209',
-                name: 'web_search',
-                max_uses: 4,
-                allowed_domains: DOMINIOS_OFICIALES,
-              },
-            ]
-          : [],
-        messages: historial,
-      })
-      .finalMessage()
-
-    entrada += r.usage.input_tokens + (r.usage.cache_read_input_tokens ?? 0)
-    salida += r.usage.output_tokens
-    for (const b of r.content) if (b.type === 'text') texto += b.text
-
-    if (r.stop_reason === 'refusal') {
-      return {
-        texto:
-          'No puedo ayudarte con eso. Si es un asunto de inmigración a Canadá, reformula tu pregunta.',
-        entrada,
-        salida,
-      }
+  const r = await generarTexto({
+    sistema: [INSTRUCCIONES, contexto],
+    mensajes,
+    maxTokens: 8000,
+    busqueda: CON_BUSQUEDA,
+  })
+  if (r.rechazada) {
+    return {
+      texto:
+        'No puedo ayudarte con eso. Si es un asunto de inmigración a Canadá, reformula tu pregunta.',
+      entrada: r.entrada,
+      salida: r.salida,
     }
-    if (r.stop_reason !== 'pause_turn') {
-      if (r.stop_reason === 'max_tokens')
-        texto += '\n\n(La respuesta se cortó por largo. Pídeme que continúe.)'
-      break
-    }
-    historial.push({ role: 'assistant', content: r.content })
   }
-  return { texto: texto.trim(), entrada, salida }
+  const aviso = r.cortada ? '\n\n(La respuesta se cortó por largo. Pídeme que continúe.)' : ''
+  return { texto: r.texto + aviso, entrada: r.entrada, salida: r.salida }
 }

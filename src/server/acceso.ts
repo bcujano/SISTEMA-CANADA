@@ -2,6 +2,7 @@ import 'server-only'
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js'
 import { puedeUsarAsistente } from '@/lib/asistente/acceso'
 import type { DatosCaso } from '@/lib/asistente/contexto'
+import { hayLlaveDeIA } from './modelo'
 
 /**
  * Puerta común de las funciones con IA: identifica a la persona con su propia sesión, comprueba su
@@ -19,10 +20,6 @@ export type Acceso = {
 }
 
 export const falla = (estado: number, mensaje: string): Falla => ({ ok: false, estado, mensaje })
-
-export function hayLlaveDeIA() {
-  return Boolean(process.env.ANTHROPIC_API_KEY)
-}
 
 function clienteDeLaPersona(token: string): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL

@@ -1,5 +1,4 @@
 import 'server-only'
-import Anthropic from '@anthropic-ai/sdk'
 import { contextoDelCaso } from '@/lib/asistente/contexto'
 import { INSTRUCCIONES } from '@/lib/asistente/sistema'
 import { type Estrategia, EstrategiaIA } from '@/lib/estrategia/esquema'
@@ -15,10 +14,9 @@ import type { ArchivoDemanda, ArchivoEmpleadores } from '@/lib/ingesta/tipos'
 import demanda from '../../public/datos/demanda.json'
 import empleadores from '../../public/datos/empleadores.json'
 import { autorizar, type Falla, falla, registrarUso, usadasHoy } from './acceso'
-import { clienteClaude, detalleError } from './modelo'
+import { ErrorProveedor, generarTexto } from './modelo'
 import { leerRondas } from './rondas'
 
-const MODELO = process.env.ASISTENTE_MODELO || 'claude-opus-5-5'
 const TOPE_DIARIO = Number(process.env.ESTRATEGIA_TOPE_DIARIO || 3)
 
 export type Resultado =
@@ -57,7 +55,7 @@ export async function generarEstrategia(token: string): Promise<Resultado> {
   const pedido = `${contexto}\n\nHISTORIA DE LA PERSONA (con sus palabras)\n${texto}\n\nEscribe la estrategia en el formato JSON indicado.`
 
   try {
-    const { ia, entrada, salida } = await pedir(pedido)
+    const { ia, entrada, salida, modelo } = await pedir(pedido)
     const estrategia = conEvidencia(
       ia,
       empleadores as unknown as ArchivoEmpleadores,
@@ -65,7 +63,7 @@ export async function generarEstrategia(token: string): Promise<Resultado> {
     )
     const guardada = await acceso.db
       .from('estrategias')
-      .insert({ usuario_id: acceso.usuario.id, modelo: MODELO, resultado: estrategia })
+      .insert({ usuario_id: acceso.usuario.id, modelo, resultado: estrategia })
       .select('id, creado_en')
       .single()
     if (guardada.error) {
@@ -81,14 +79,10 @@ export async function generarEstrategia(token: string): Promise<Resultado> {
       restantes: Math.max(TOPE_DIARIO - usadas - 1, 0),
     }
   } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) {
-      return falla(429, 'Hay mucha demanda en este momento. Intenta de nuevo en un minuto.')
-    }
-    if (e instanceof Anthropic.APIError) {
-      console.error('estrategia: error del proveedor', detalleError(e))
+    if (e instanceof ErrorProveedor) {
       return falla(
         502,
-        `No pudimos armar tu estrategia. Intenta de nuevo en unos minutos. (${detalleError(e)})`,
+        `No pudimos armar tu estrategia. Intenta de nuevo en unos minutos. (${e.message})`,
       )
     }
     console.error('estrategia: respuesta no válida', e instanceof Error ? e.message : e)
@@ -98,30 +92,22 @@ export async function generarEstrategia(token: string): Promise<Resultado> {
 
 /** Pide la estrategia y la valida; si el JSON no sirve, un segundo intento con el motivo del fallo. */
 async function pedir(pedido: string) {
-  const claude = clienteClaude()
   let entrada = 0
   let salida = 0
   let aviso = ''
+  let modelo = ''
   for (let intento = 0; intento < 2; intento++) {
-    const r = await claude.messages
-      .stream({
-        model: MODELO,
-        max_tokens: 16000,
-        thinking: { type: 'adaptive' },
-        output_config: { effort: 'medium' },
-        system: [
-          { type: 'text', text: INSTRUCCIONES, cache_control: { type: 'ephemeral' } },
-          { type: 'text', text: INSTRUCCIONES_ESTRATEGIA, cache_control: { type: 'ephemeral' } },
-        ],
-        messages: [{ role: 'user', content: aviso ? `${pedido}\n\n${aviso}` : pedido }],
-      })
-      .finalMessage()
-    entrada += r.usage.input_tokens + (r.usage.cache_read_input_tokens ?? 0)
-    salida += r.usage.output_tokens
-    if (r.stop_reason === 'refusal') throw new Error('El modelo rechazó la solicitud.')
-    const texto = r.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('')
+    const r = await generarTexto({
+      sistema: [INSTRUCCIONES, INSTRUCCIONES_ESTRATEGIA],
+      mensajes: [{ role: 'user', content: aviso ? `${pedido}\n\n${aviso}` : pedido }],
+      maxTokens: 16000,
+    })
+    entrada += r.entrada
+    salida += r.salida
+    modelo = r.modelo
+    if (r.rechazada) throw new Error('El modelo rechazó la solicitud.')
     try {
-      return { ia: EstrategiaIA.parse(extraerJson(texto)), entrada, salida }
+      return { ia: EstrategiaIA.parse(extraerJson(r.texto)), entrada, salida, modelo }
     } catch (e) {
       const motivo = e instanceof Error ? e.message.slice(0, 600) : 'formato no válido'
       aviso = `Tu respuesta anterior no cumplió el formato (${motivo}). Responde de nuevo SOLO con el JSON válido.`
