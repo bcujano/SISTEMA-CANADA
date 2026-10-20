@@ -5,6 +5,7 @@ import { contextoDelCaso } from '@/lib/asistente/contexto'
 import { INSTRUCCIONES } from '@/lib/asistente/sistema'
 import { esEstrategia } from '@/lib/estrategia/esquema'
 import { autorizar, type Falla, falla, registrarUso, usadasHoy } from './acceso'
+import { clienteClaude, detalleError } from './modelo'
 import { leerRondas } from './rondas'
 
 /**
@@ -76,16 +77,19 @@ export async function responder(
       return falla(429, 'Hay mucha demanda en este momento. Intenta de nuevo en un minuto.')
     }
     if (e instanceof Anthropic.APIError) {
-      console.error('asistente: error del proveedor', e.status)
-      return falla(502, 'No pudimos consultar al asistente. Intenta de nuevo en unos minutos.')
+      console.error('asistente: error del proveedor', detalleError(e))
+      return falla(
+        502,
+        `No pudimos consultar al asistente. Intenta de nuevo en unos minutos. (${detalleError(e)})`,
+      )
     }
     throw e
   }
 }
 
 async function consultar(contexto: string, mensajes: z.infer<typeof MensajesEntrada>['mensajes']) {
-  const claude = new Anthropic()
-  const historial: Anthropic.Beta.BetaMessageParam[] = mensajes.map((m) => ({
+  const claude = clienteClaude()
+  const historial: Anthropic.MessageParam[] = mensajes.map((m) => ({
     role: m.role,
     content: m.content,
   }))
@@ -94,14 +98,12 @@ async function consultar(contexto: string, mensajes: z.infer<typeof MensajesEntr
   let salida = 0
 
   for (let vuelta = 0; vuelta < VUELTAS_MAX; vuelta++) {
-    const r = await claude.beta.messages
+    const r = await claude.messages
       .stream({
         model: MODELO,
         max_tokens: 8000,
         thinking: { type: 'adaptive' },
         output_config: { effort: 'medium' },
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
         system: [
           { type: 'text', text: INSTRUCCIONES, cache_control: { type: 'ephemeral' } },
           { type: 'text', text: contexto, cache_control: { type: 'ephemeral' } },
