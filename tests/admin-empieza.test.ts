@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buscarPersonas, contarPorRol, type PersonaAdmin } from '@/lib/admin'
 import { META_CONTACTADOS, META_EMPLEADORES, tareasDeArranque } from '@/lib/empieza'
+import { HISTORIA_INICIAL } from '@/lib/estrategia/historia'
 import { DIAGNOSTICO_INICIAL } from '@/lib/perfil-diagnostico'
 import type { Prospecto } from '@/lib/prospectos'
 
@@ -26,6 +27,8 @@ describe('panel de personas', () => {
   })
 })
 
+const sin = { historia: HISTORIA_INICIAL, estrategias: 0 }
+
 describe('tareas de arranque', () => {
   const prospecto = (n: number, etapa: Prospecto['etapa']): Prospecto => ({
     id: String(n),
@@ -38,8 +41,8 @@ describe('tareas de arranque', () => {
   })
 
   it('sin nada guardado ninguna tarea está hecha', () => {
-    const t = tareasDeArranque(DIAGNOSTICO_INICIAL, [])
-    expect(t.map((x) => x.hecho)).toEqual([false, false, false, false])
+    const t = tareasDeArranque(DIAGNOSTICO_INICIAL, [], sin)
+    expect(t.map((x) => x.hecho)).toEqual([false, false, false, false, false, false])
   })
 
   it('el perfil se completa con edad, país y prueba de idioma (o sin prueba)', () => {
@@ -49,7 +52,7 @@ describe('tareas de arranque', () => {
       pais: 'EC',
       idioma_1: { ...DIAGNOSTICO_INICIAL.idioma_1, prueba: 'ninguna' as const },
     }
-    expect(tareasDeArranque(perfil, [])[0]?.hecho).toBe(true)
+    expect(tareasDeArranque(perfil, [], sin)[2]?.hecho).toBe(true)
   })
 
   it('cuenta empleadores y contactados; descartados y por contactar no son contactos', () => {
@@ -58,10 +61,12 @@ describe('tareas de arranque', () => {
       ...Array.from({ length: META_CONTACTADOS }, (_, i) => prospecto(100 + i, 'contactado')),
       prospecto(200, 'descartado'),
     ]
-    const t = tareasDeArranque(DIAGNOSTICO_INICIAL, lista)
-    expect(t[2]?.hecho).toBe(true)
-    expect(t[3]?.avance).toEqual({ actual: META_CONTACTADOS, meta: META_CONTACTADOS })
-    expect(t[3]?.hecho).toBe(true)
-    expect(tareasDeArranque(DIAGNOSTICO_INICIAL, lista.slice(0, 12))[3]?.avance?.actual).toBe(2)
+    const t = tareasDeArranque(DIAGNOSTICO_INICIAL, lista, sin)
+    expect(t[4]?.hecho).toBe(true)
+    expect(t[5]?.avance).toEqual({ actual: META_CONTACTADOS, meta: META_CONTACTADOS })
+    expect(t[5]?.hecho).toBe(true)
+    expect(tareasDeArranque(DIAGNOSTICO_INICIAL, lista.slice(0, 12), sin)[5]?.avance?.actual).toBe(
+      2,
+    )
   })
 })

@@ -1,11 +1,13 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import { Aviso, Boton, claseCampo, Tarjeta } from '@/components/ui/primitivos'
 import type { Estrategia as TipoEstrategia } from '@/lib/estrategia/esquema'
 import {
   HISTORIA_INICIAL,
+  HISTORIA_MINIMA,
   type Historia,
   historiaComoTexto,
   leerHistoria,
@@ -14,9 +16,12 @@ import {
 import { estrategiaAMarkdown } from '@/lib/estrategia/markdown'
 import { fechaLarga } from '@/lib/formato'
 import { MARCA } from '@/lib/marca'
+import { guardarClave, obtenerCaso } from '@/lib/nube/caso'
 import { useSesion } from '@/lib/nube/sesion'
 import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
+import { leerListaDeTextos } from '@/lib/validadores'
 import { EstadoCuenta } from '../cuenta/estado'
+import { EVENTO_ESTRATEGIA } from '../empieza/usar-progreso'
 import { Plan } from './plan'
 
 type Version = { id: string; creado_en: string; resultado: TipoEstrategia }
@@ -24,7 +29,6 @@ type Version = { id: string; creado_en: string; resultado: TipoEstrategia }
 const leerBooleano = (v: unknown) => (typeof v === 'boolean' ? v : null)
 const leerMarcas = (v: unknown) =>
   typeof v === 'object' && v !== null && !Array.isArray(v) ? (v as Record<string, boolean>) : null
-const MINIMO = 200
 
 export function Estrategia() {
   const { cliente, usuario, cargando } = useSesion()
@@ -35,6 +39,12 @@ export function Estrategia() {
   )
   const [acepto, setAcepto] = useGuardadoCuenta('consentimiento_asistente', false, leerBooleano)
   const [hechas, setHechas] = useGuardadoCuenta<Record<string, boolean>>('tablero', {}, leerMarcas)
+  const [ocupaciones, setOcupaciones] = useGuardadoCuenta<string[]>(
+    'ocupaciones',
+    [],
+    leerListaDeTextos,
+  )
+  const router = useRouter()
   const [versiones, setVersiones] = useState<Version[]>([])
   const [elegida, setElegida] = useState(0)
   const [generando, setGenerando] = useState(false)
@@ -82,12 +92,27 @@ export function Estrategia() {
       })
       const cuerpo = (await r.json().catch(() => ({}))) as { error?: string }
       if (!r.ok) setError(cuerpo.error ?? 'No pudimos armar tu estrategia.')
-      else await cargar()
+      else {
+        await cargar()
+        window.dispatchEvent(new Event(EVENTO_ESTRATEGIA))
+      }
     } catch {
       setError('No pudimos conectar. Revisa tu internet e intenta de nuevo.')
     } finally {
       setGenerando(false)
     }
+  }
+
+  /** Lleva los códigos de la ruta a «Mis ocupaciones»: Empleadores y Mercado ya los traen puestos. */
+  async function usarRuta(nocs: string[]) {
+    const nuevas = [...new Set([...nocs, ...ocupaciones])].slice(0, 8)
+    setOcupaciones(nuevas)
+    // Se guarda ya en la cuenta: al cambiar de pantalla el guardado con pausa se perdería.
+    if (cliente && usuario) {
+      const caso = await obtenerCaso(cliente, usuario.id).catch(() => null)
+      if (caso) await guardarClave(cliente, caso.id, 'ocupaciones', nuevas).catch(() => undefined)
+    }
+    router.push('/empleadores')
   }
 
   function descargar(v: Version) {
@@ -138,14 +163,14 @@ export function Estrategia() {
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-4">
-            <Boton onClick={generar} disabled={generando || largo < MINIMO}>
+            <Boton onClick={generar} disabled={generando || largo < HISTORIA_MINIMA}>
               {generando
                 ? 'Armando tu estrategia…'
                 : versiones.length
                   ? 'Armar una versión nueva'
                   : 'Armar mi estrategia'}
             </Boton>
-            {largo < MINIMO && (
+            {largo < HISTORIA_MINIMA && (
               <span className="text-xs text-tenue">
                 Escribe un poco más de tu historia para empezar.
               </span>
@@ -195,6 +220,7 @@ export function Estrategia() {
             e={actual.resultado}
             hechas={hechas}
             alMarcar={(clave, valor) => setHechas((h) => ({ ...h, [clave]: valor }))}
+            alUsarRuta={usarRuta}
           />
           <p className="text-xs text-tenue">
             Es información basada en tu caso y en datos oficiales, no asesoría legal. Para decidir y

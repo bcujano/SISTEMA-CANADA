@@ -54,6 +54,9 @@ Actualizado: 2026-10-18 (segunda sesión).
   verificar». Versiones inmutables en `estrategias` (`0004_estrategias.sql`, solo la dueña las ve), tablero con casillas, descarga
   en Markdown e imprimir. Tope `ESTRATEGIA_TOPE_DIARIO` (3). Falta: ejecutar `0004`; llave de IA; probar con la API real;
   salidas PDF/Word, cartas y currículos por ruta, informe para RCIC.
+- **Todo conectado (2026-10-20):** «Empieza aquí» arranca con contar la historia y armar la estrategia (6 pasos); cinta de
+  «siguiente paso» en cada pantalla; desde cada ruta de la estrategia se cargan sus ocupaciones en Empleadores y Mercado; el
+  asistente ve la historia y la última estrategia; «Mis caminos» invita a armar la estrategia. Barra lateral más compacta (13 rem).
 - **Arreglo del enlace de recuperación** (`auth/callback` espera `initialize()` y muestra el motivo técnico).
 - **Skills `aiuda-*`** copiados a `.claude/skills/` con `consumo/sincronizar.sh` del centro (main `7b649ee`).
 - **Pantallas:** inicio con últimas rondas, calculadora `/puntaje` (CRS + cuenta + lecturas + escalera + FSW + fondos),

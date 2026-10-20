@@ -86,3 +86,12 @@ export type RutaConEvidencia = RutaEstrategia & {
 }
 
 export type Estrategia = Omit<EstrategiaIA, 'rutas'> & { rutas: RutaConEvidencia[] }
+
+/** Lo guardado en la base si tiene la forma de una estrategia; si no, null (nunca se asume). */
+export const esEstrategia = (v: unknown): v is Estrategia =>
+  typeof v === 'object' &&
+  v !== null &&
+  'resumen' in v &&
+  typeof v.resumen === 'string' &&
+  'rutas' in v &&
+  Array.isArray(v.rutas)

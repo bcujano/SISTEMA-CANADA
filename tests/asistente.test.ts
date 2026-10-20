@@ -45,3 +45,55 @@ describe('contexto del asistente', () => {
     expect(INSTRUCCIONES).toMatch(/asistente virtual automático/)
   })
 })
+
+describe('contexto con estrategia e historia', () => {
+  it('suma la historia y las rutas ya armadas, con sus cifras calculadas', () => {
+    const datos = {
+      historia: { quien: 'Soy constructor con diez años de experiencia en obra y gestión.' },
+    }
+    const estrategia = {
+      resumen: 'Perfil híbrido',
+      lectura: { fortalezas: [], vacios: [], por_comprobar: [], cuidado_con: [] },
+      rutas: [
+        {
+          id: 'lmia',
+          nombre: 'LMIA construcción',
+          tipo: 'trabajo' as const,
+          viabilidad: 'media' as const,
+          por_que: 'x',
+          nocs: ['70010'],
+          primer_paso: 'Contactar empleadores',
+          pasos: [],
+          riesgos: [],
+          valida: 'RCIC',
+          por_verificar: [],
+          nocs_no_verificados: [],
+          evidencia: [
+            {
+              noc: '70010',
+              nombre: 'Construction managers',
+              teer: 0,
+              empleadores: 73,
+              puestos: 83,
+              provincias: [],
+              avisos: null,
+              salario_hora_mediana: null,
+            },
+          ],
+        },
+      ],
+      tablero: [],
+      documentos: [],
+      puertas_raras: [],
+      sin_camino: null,
+      preguntas: [],
+    }
+    const c = contextoDelCaso(datos, [], '2026-10-20', estrategia)
+    expect(c).toContain('constructor')
+    expect(c).toContain('LMIA construcción')
+    expect(c).toContain('73 empleadores')
+  })
+  it('sin historia sugiere empezar por la estrategia', () => {
+    expect(contextoDelCaso({}, [], '2026-10-20')).toContain('Mi estrategia')
+  })
+})

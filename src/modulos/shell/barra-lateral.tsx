@@ -7,11 +7,10 @@ import { useEffect, useState } from 'react'
 import { cx } from '@/components/ui/primitivos'
 import { MARCA } from '@/lib/marca'
 import { olvidarCasos } from '@/lib/nube/caso'
+import { CLAVES_LOCALES } from '@/lib/nube/claves-locales'
 import { useSesion } from '@/lib/nube/sesion'
 import { ENLACES_EQUIPO, type Enlace, GRUPOS } from './enlaces'
 import { SelectorTema } from './tema'
-
-const CLAVES_LOCALES = ['perfil', 'ocupaciones', 'prospectos', 'consentimiento']
 
 function Item({ e, activo, alNavegar }: { e: Enlace; activo: boolean; alNavegar: () => void }) {
   return (
@@ -20,11 +19,11 @@ function Item({ e, activo, alNavegar }: { e: Enlace; activo: boolean; alNavegar:
       onClick={alNavegar}
       aria-current={activo ? 'page' : undefined}
       className={cx(
-        'flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors',
+        'flex min-h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13px] font-medium transition-colors',
         activo ? 'bg-tinta text-fondo' : 'text-tenue hover:bg-superficie-2 hover:text-tinta',
       )}
     >
-      <e.Icono className="size-[18px] shrink-0" aria-hidden />
+      <e.Icono className="size-4 shrink-0" aria-hidden />
       {e.texto}
     </Link>
   )
@@ -47,15 +46,15 @@ function Contenido({ alNavegar }: { alNavegar: () => void }) {
   }
 
   return (
-    <div className="flex h-full flex-col gap-6 overflow-y-auto p-4">
-      <Link href="/" className="px-2 font-display text-xl font-semibold tracking-tight">
+    <div className="flex h-full flex-col gap-4 overflow-y-auto p-3">
+      <Link href="/" className="px-2 font-display text-lg font-semibold tracking-tight">
         {MARCA}
       </Link>
-      <nav aria-label="Principal" className="flex-1 space-y-6">
+      <nav aria-label="Principal" className="flex-1 space-y-4">
         {GRUPOS.map((g) => (
           <div key={g.titulo}>
-            <p className="etiqueta mb-2 px-3">{g.titulo}</p>
-            <div className="space-y-1">
+            <p className="etiqueta mb-1 px-2.5">{g.titulo}</p>
+            <div className="space-y-0.5">
               {g.enlaces.map((e) => (
                 <Item key={e.href} e={e} activo={ruta === e.href} alNavegar={alNavegar} />
               ))}
@@ -64,8 +63,8 @@ function Contenido({ alNavegar }: { alNavegar: () => void }) {
         ))}
         {esEquipo && (
           <div>
-            <p className="etiqueta mb-2 px-3">Equipo</p>
-            <div className="space-y-1">
+            <p className="etiqueta mb-1 px-2.5">Equipo</p>
+            <div className="space-y-0.5">
               {ENLACES_EQUIPO.map((e) => (
                 <Item key={e.href} e={e} activo={ruta.startsWith(e.href)} alNavegar={alNavegar} />
               ))}
@@ -73,25 +72,25 @@ function Contenido({ alNavegar }: { alNavegar: () => void }) {
           </div>
         )}
       </nav>
-      <div className="space-y-3 border-t border-borde pt-4">
+      <div className="space-y-2 border-t border-borde pt-3">
         <SelectorTema />
         {disponible &&
           (usuario ? (
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               <Link
                 href="/cuenta"
                 onClick={alNavegar}
-                className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm hover:bg-superficie-2"
+                className="flex min-h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13px] hover:bg-superficie-2"
               >
-                <UserRound className="size-[18px] shrink-0 text-tenue" aria-hidden />
+                <UserRound className="size-4 shrink-0 text-tenue" aria-hidden />
                 <span className="min-w-0 flex-1 truncate">{usuario.correo}</span>
               </Link>
               <button
                 type="button"
                 onClick={salir}
-                className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm text-tenue hover:bg-superficie-2 hover:text-tinta"
+                className="flex min-h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-[13px] text-tenue hover:bg-superficie-2 hover:text-tinta"
               >
-                <LogOut className="size-[18px] shrink-0" aria-hidden />
+                <LogOut className="size-4 shrink-0" aria-hidden />
                 Cerrar sesión
               </button>
             </div>
@@ -99,7 +98,7 @@ function Contenido({ alNavegar }: { alNavegar: () => void }) {
             <Link
               href="/ingresar"
               onClick={alNavegar}
-              className="flex min-h-11 items-center justify-center rounded-xl bg-acento px-4 text-sm font-semibold text-acento-tinta hover:opacity-90"
+              className="flex min-h-9 items-center justify-center rounded-lg bg-acento px-3 text-[13px] font-semibold text-acento-tinta hover:opacity-90"
             >
               Ingresar o crear cuenta
             </Link>
@@ -126,7 +125,7 @@ export function BarraLateral() {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-borde bg-superficie lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-52 border-r border-borde bg-superficie lg:block">
         <Contenido alNavegar={() => undefined} />
       </aside>
 
@@ -158,7 +157,7 @@ export function BarraLateral() {
             onClick={() => setAbierta(false)}
             className="absolute inset-0 bg-black/50"
           />
-          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-superficie shadow-tarjeta">
+          <div className="absolute inset-y-0 left-0 w-64 max-w-[85vw] bg-superficie shadow-tarjeta">
             <button
               type="button"
               aria-label="Cerrar menú"
