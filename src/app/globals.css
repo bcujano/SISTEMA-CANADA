@@ -128,3 +128,15 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Al imprimir la estrategia no se dibuja el menú, y el contenido ocupa todo el ancho. */
+@media print {
+  aside,
+  header.sticky {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,207 @@
+'use client'
+
+import Link from 'next/link'
+import { useCallback, useEffect, useState } from 'react'
+import { Aviso, Boton, claseCampo, Tarjeta } from '@/components/ui/primitivos'
+import type { Estrategia as TipoEstrategia } from '@/lib/estrategia/esquema'
+import {
+  HISTORIA_INICIAL,
+  type Historia,
+  historiaComoTexto,
+  leerHistoria,
+  SECCIONES_HISTORIA,
+} from '@/lib/estrategia/historia'
+import { estrategiaAMarkdown } from '@/lib/estrategia/markdown'
+import { fechaLarga } from '@/lib/formato'
+import { MARCA } from '@/lib/marca'
+import { useSesion } from '@/lib/nube/sesion'
+import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
+import { EstadoCuenta } from '../cuenta/estado'
+import { Plan } from './plan'
+
+type Version = { id: string; creado_en: string; resultado: TipoEstrategia }
+
+const leerBooleano = (v: unknown) => (typeof v === 'boolean' ? v : null)
+const leerMarcas = (v: unknown) =>
+  typeof v === 'object' && v !== null && !Array.isArray(v) ? (v as Record<string, boolean>) : null
+const MINIMO = 200
+
+export function Estrategia() {
+  const { cliente, usuario, cargando } = useSesion()
+  const [historia, setHistoria, estado] = useGuardadoCuenta<Historia>(
+    'historia',
+    HISTORIA_INICIAL,
+    leerHistoria,
+  )
+  const [acepto, setAcepto] = useGuardadoCuenta('consentimiento_asistente', false, leerBooleano)
+  const [hechas, setHechas] = useGuardadoCuenta<Record<string, boolean>>('tablero', {}, leerMarcas)
+  const [versiones, setVersiones] = useState<Version[]>([])
+  const [elegida, setElegida] = useState(0)
+  const [generando, setGenerando] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const cargar = useCallback(async () => {
+    if (!cliente || !usuario) return
+    const { data } = await cliente
+      .from('estrategias')
+      .select('id, creado_en, resultado')
+      .order('creado_en', { ascending: false })
+      .limit(10)
+    setVersiones((data ?? []) as Version[])
+    setElegida(0)
+  }, [cliente, usuario])
+
+  useEffect(() => {
+    cargar()
+  }, [cargar])
+
+  if (cargando) return <p className="text-sm text-tenue">Un momento…</p>
+  if (!usuario || !cliente) {
+    return (
+      <Tarjeta className="space-y-3">
+        <p className="font-semibold">Ingresa para armar tu estrategia</p>
+        <Link href="/ingresar" className="text-sm font-semibold text-acento underline">
+          Ingresar o crear cuenta
+        </Link>
+      </Tarjeta>
+    )
+  }
+
+  const largo = historiaComoTexto(historia).length
+  const actual = versiones[elegida]
+
+  async function generar() {
+    if (!cliente) return
+    setError(null)
+    setGenerando(true)
+    try {
+      const { data } = await cliente.auth.getSession()
+      const r = await fetch('/api/estrategia', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${data.session?.access_token ?? ''}` },
+      })
+      const cuerpo = (await r.json().catch(() => ({}))) as { error?: string }
+      if (!r.ok) setError(cuerpo.error ?? 'No pudimos armar tu estrategia.')
+      else await cargar()
+    } catch {
+      setError('No pudimos conectar. Revisa tu internet e intenta de nuevo.')
+    } finally {
+      setGenerando(false)
+    }
+  }
+
+  function descargar(v: Version) {
+    const md = estrategiaAMarkdown(v.resultado, MARCA, fechaLarga(v.creado_en.slice(0, 10)))
+    const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'mi-estrategia.md'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  return (
+    <div className="space-y-8">
+      <Tarjeta className="space-y-5 print:hidden">
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="font-display text-2xl font-semibold">Mi historia</h2>
+          <EstadoCuenta estado={estado} />
+        </div>
+        <p className="text-sm text-tenue">
+          Cuéntalo con tus palabras y con cifras reales. Entre más concreto, mejor la estrategia. Lo
+          que escribes aquí se suma a tu perfil de «Mis caminos».
+        </p>
+        {SECCIONES_HISTORIA.map((s) => (
+          <label key={s.id} className="block space-y-1">
+            <span className="text-sm font-semibold">{s.titulo}</span>
+            <span className="block text-xs text-tenue">{s.ayuda}</span>
+            <textarea
+              className={`${claseCampo} min-h-24`}
+              maxLength={6000}
+              value={historia[s.id]}
+              onChange={(e) => setHistoria((h) => ({ ...h, [s.id]: e.target.value }))}
+            />
+          </label>
+        ))}
+
+        {!acepto ? (
+          <div className="space-y-3 rounded-xl bg-superficie-2 p-4">
+            <p className="text-sm">
+              La estrategia la arma una inteligencia artificial: envía tu historia y tu perfil a un
+              proveedor de IA para responderte. No enviamos tu correo ni documentos.{' '}
+              <Link href="/privacidad" className="underline">
+                Ver el aviso de privacidad
+              </Link>
+              .
+            </p>
+            <Boton onClick={() => setAcepto(true)}>Entiendo y acepto</Boton>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-4">
+            <Boton onClick={generar} disabled={generando || largo < MINIMO}>
+              {generando
+                ? 'Armando tu estrategia…'
+                : versiones.length
+                  ? 'Armar una versión nueva'
+                  : 'Armar mi estrategia'}
+            </Boton>
+            {largo < MINIMO && (
+              <span className="text-xs text-tenue">
+                Escribe un poco más de tu historia para empezar.
+              </span>
+            )}
+            {generando && (
+              <span className="text-xs text-tenue" aria-live="polite">
+                Revisa todas las puertas y cruza tus datos con las cifras oficiales. Tarda unos
+                minutos; no cierres esta página.
+              </span>
+            )}
+          </div>
+        )}
+        {error && <Aviso>{error}</Aviso>}
+      </Tarjeta>
+
+      {actual && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+            <div className="flex items-center gap-3">
+              <h2 className="font-display text-2xl font-semibold">Mi estrategia</h2>
+              {versiones.length > 1 && (
+                <select
+                  aria-label="Versión"
+                  className={`${claseCampo} min-h-9 w-auto py-1`}
+                  value={elegida}
+                  onChange={(e) => setElegida(Number(e.target.value))}
+                >
+                  {versiones.map((v, i) => (
+                    <option key={v.id} value={i}>
+                      {fechaLarga(v.creado_en.slice(0, 10))}
+                      {i === 0 ? ' (la más reciente)' : ''}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+            <div className="flex gap-2">
+              <Boton variante="secundario" onClick={() => descargar(actual)}>
+                Descargar
+              </Boton>
+              <Boton variante="secundario" onClick={() => window.print()}>
+                Imprimir
+              </Boton>
+            </div>
+          </div>
+          <Plan
+            e={actual.resultado}
+            hechas={hechas}
+            alMarcar={(clave, valor) => setHechas((h) => ({ ...h, [clave]: valor }))}
+          />
+          <p className="text-xs text-tenue">
+            Es información basada en tu caso y en datos oficiales, no asesoría legal. Para decidir y
+            presentar, consulta a un consultor regulado (RCIC) o a un abogado.
+          </p>
+        </div>
+      )}
+    </div>
+  )
+}

@@ -24,6 +24,7 @@ const casos = [
   { ruta: '/como-usar', nombre: 'como-usar' },
   { ruta: '/garantia', nombre: 'garantia' },
   { ruta: '/asistente', nombre: 'asistente' },
+  { ruta: '/estrategia', nombre: 'estrategia' },
 ]
 
 // Elige la primera ocupación que sugiere el buscador (como lo haría una persona).
