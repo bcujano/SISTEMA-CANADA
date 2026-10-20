@@ -26,6 +26,16 @@ export default function Privacidad() {
         Solo para mostrarte tu plan y que lo retomes desde cualquier dispositivo. No vendemos tus
         datos ni los usamos para publicidad.
       </p>
+      <h2 className="font-display text-xl font-semibold">El asistente virtual</h2>
+      <p>
+        El asistente es una inteligencia artificial. Solo se activa cuando lo aceptas dentro de la
+        pantalla del asistente. Al usarlo enviamos a un proveedor de inteligencia artificial el
+        perfil que guardaste, un resumen de tu lista de empleadores y tus preguntas, para que pueda
+        responderte. No enviamos tu correo ni documentos; el proveedor no los usa para publicidad.
+        La conversación no se guarda en tu cuenta: queda solo en tu pantalla. Guardamos únicamente
+        cuántas consultas haces al día, para poner un tope. Puedes retirar tu aceptación cuando
+        quieras.
+      </p>
       <h2 className="font-display text-xl font-semibold">Dónde y por cuánto tiempo</h2>
       <p>
         Los datos se guardan con un proveedor de almacenamiento en la nube, con acceso restringido:

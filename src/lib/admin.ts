@@ -1,6 +1,14 @@
 import type { Rol } from './nube/sesion'
 
-export type PersonaAdmin = { id: string; correo: string | null; rol: Rol; creado_en: string }
+export type PlanId = 'explorar' | 'ruta'
+
+export type PersonaAdmin = {
+  id: string
+  correo: string | null
+  rol: Rol
+  creado_en: string
+  plan: PlanId
+}
 
 export const NOMBRE_ROL: Record<Rol, string> = {
   super_admin: 'Super administrador',
@@ -21,3 +29,7 @@ export function buscarPersonas(personas: PersonaAdmin[], texto: string) {
   const q = texto.trim().toLowerCase()
   return q === '' ? personas : personas.filter((p) => (p.correo ?? '').toLowerCase().includes(q))
 }
+
+/** Personas con el plan Ruta concedido, para la fila de resumen del panel. */
+export const conRuta = (personas: PersonaAdmin[]) =>
+  personas.filter((p) => p.plan === 'ruta').length
