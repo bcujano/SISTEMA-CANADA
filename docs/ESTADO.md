@@ -72,6 +72,10 @@ Actualizado: 2026-10-18 (segunda sesión).
 - Los skills `aiuda-*` se actualizan corriendo `consumo/sincronizar.sh /ruta/a/este/repo` desde un clon del centro.
 
 ## Abierto
+- **El repositorio es público** (`visibility: public`) y su rama por defecto sigue siendo `claude/blissful-thompson-j966fw`, no
+  `main`. Recomendación: pasarlo a privado (Vercel Hobby funciona con repos privados) y poner `main` como rama por defecto
+  (GitHub → Settings → General → Danger Zone → Change visibility; Settings → Branches → Default branch). Vercel usa la rama por
+  defecto como producción. Hasta entonces no se escriben datos personales en el repo.
 - Factor de salario alto del 3-nov-2026: la lista oficial de ocupaciones y la mediana aún no están publicadas en
   canada.ca (fuentes secundarias citan 30,77 dólares canadienses por hora); queda fuera del cálculo hasta verificarlo.
 - Contrastar los casos dorados del CRS con la calculadora oficial de IRCC.

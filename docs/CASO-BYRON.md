@@ -3,7 +3,11 @@
 Redactado: 2026-10-19. Meta de Byron: **máximo 2 años**; ideal, un patrocinador que lo necesite allá en pocos días; deseo: llegar en menos de 30 días. Lo que sigue separa lo que se puede prometer de lo que no.
 
 ## Perfil (dicho por Byron)
-37 años, ecuatoriano, con pareja e hijo. Vivió en Canadá 2011–2013 como dependiente de un diplomático (no cuenta como trabajo ni estudio canadiense). Corredor profesional de bienes raíces; título de artesano en construcción civil; 8 semestres de arquitectura sin título; fundador y director ejecutivo de 321 Soluciones Inmobiliarias S.A.S. (administración de obras, contratos, obras entregadas y en proceso).
+Ecuatoriano, 37 años. Vivió en Canadá 2011–2013 como dependiente de un diplomático (no cuenta como trabajo ni estudio
+canadiense). Corredor profesional de bienes raíces; título de artesano en construcción civil; 8 semestres de arquitectura sin
+título; fundador y director ejecutivo de una empresa inmobiliaria y constructora (administración de obras, contratos, obras
+entregadas y en proceso). Los datos de su familia y el detalle del perfil **no van en este repositorio público**: viven en su
+cuenta, dentro del sistema.
 **Faltan datos** (no se suponen): prueba de idioma y notas, ahorros, años por ocupación, TEER de cada cargo.
 
 ## Lo que se puede y no se puede prometer
