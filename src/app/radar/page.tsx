@@ -35,7 +35,11 @@ export default async function Radar() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <Etiqueta>Datos oficiales · se actualizan cada hora</Etiqueta>
+      <Etiqueta>
+        {lectura.origen === 'en_vivo'
+          ? 'Datos oficiales · se actualizan cada hora'
+          : 'Datos oficiales · copia guardada'}
+      </Etiqueta>
       <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
         Rondas de Express Entry <Ayuda termino="ronda" />
       </h1>
@@ -46,6 +50,15 @@ export default async function Radar() {
         </a>
         .
       </p>
+
+      {lectura.origen === 'copia' && (
+        <div className="mt-6">
+          <Aviso>
+            IRCC no respondió en este momento. Mostramos la última copia que guardamos, del{' '}
+            {fechaLarga(lectura.leido_en.slice(0, 10))}: puede faltar alguna ronda reciente.
+          </Aviso>
+        </div>
+      )}
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_minmax(0,24rem)] lg:items-start">
         <Tarjeta className="p-0 sm:p-0">
@@ -62,9 +75,9 @@ export default async function Radar() {
             </thead>
             <tbody className="divide-y divide-borde">
               {rondas.map((r) => (
-                <tr key={r.numero}>
+                <tr key={r.etiqueta}>
                   <td className="px-4 py-3 sm:px-5">
-                    <span className="cifra font-medium">#{r.numero}</span>
+                    <span className="cifra font-medium">#{r.etiqueta}</span>
                     <span className="block text-xs text-tenue">{fechaLarga(r.fecha)}</span>
                   </td>
                   <td className="px-4 py-3 sm:px-5">

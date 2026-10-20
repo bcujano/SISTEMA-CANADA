@@ -30,7 +30,7 @@ export function lecturasPuntaje(total: number, rondas: Ronda[], mejoras: Mejora[
   if (masBaja) {
     lecturas.push({
       titulo: `Te faltan ${masBaja.corte - total} puntos para el corte más cercano`,
-      texto: `${categoriaEnEspanol(masBaja.categoria)}: ${masBaja.corte} puntos en la ronda #${masBaja.numero}.`,
+      texto: `${categoriaEnEspanol(masBaja.categoria)}: ${masBaja.corte} puntos en la ronda #${masBaja.etiqueta}.`,
       fuente: 'rondas oficiales de IRCC',
       tono: 'dato',
     })
