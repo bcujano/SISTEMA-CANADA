@@ -35,7 +35,8 @@ export function Callback() {
     return (
       <div className="space-y-3">
         <Aviso>
-          No pudimos abrir tu cuenta con este enlace. Puede haber vencido o ser de un correo anterior:{' '}
+          No pudimos abrir tu cuenta con este enlace. Puede haber vencido o ser de un correo
+          anterior:{' '}
           <Link href="/ingresar" className="underline">
             vuelve a ingresar
           </Link>{' '}
