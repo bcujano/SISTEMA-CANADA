@@ -13,6 +13,8 @@ const CLAVES_LOCALES = [
   'prospectos',
   'consentimiento',
   'consentimiento_asistente',
+  'historia',
+  'tablero',
 ]
 
 const NOMBRE_ROL: Record<Rol, string> = {

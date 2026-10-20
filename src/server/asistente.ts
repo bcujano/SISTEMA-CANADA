@@ -1,10 +1,9 @@
 import 'server-only'
 import Anthropic from '@anthropic-ai/sdk'
-import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
-import { puedeUsarAsistente } from '@/lib/asistente/acceso'
-import { contextoDelCaso, type DatosCaso } from '@/lib/asistente/contexto'
+import { contextoDelCaso } from '@/lib/asistente/contexto'
 import { INSTRUCCIONES } from '@/lib/asistente/sistema'
+import { autorizar, type Falla, falla, registrarUso, usadasHoy } from './acceso'
 import { leerRondas } from './rondas'
 
 /**
@@ -20,11 +19,7 @@ export const MensajesEntrada = z.object({
     .max(30),
 })
 
-export type Resultado =
-  | { ok: true; texto: string; restantes: number }
-  | { ok: false; estado: number; mensaje: string }
-
-const falla = (estado: number, mensaje: string): Resultado => ({ ok: false, estado, mensaje })
+export type Resultado = { ok: true; texto: string; restantes: number } | Falla
 
 const MODELO = process.env.ASISTENTE_MODELO || 'claude-opus-5-5'
 const TOPE_DIARIO = Number(process.env.ASISTENTE_TOPE_DIARIO || 20)
@@ -40,72 +35,26 @@ const DOMINIOS_OFICIALES = [
   'quebec.ca',
 ]
 
-function clienteDeLaPersona(token: string): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const llave = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-  if (!url || !llave) return null
-  return createClient(url, llave, {
-    global: { headers: { Authorization: `Bearer ${token}` } },
-    auth: { persistSession: false, autoRefreshToken: false },
-  })
-}
-
 export async function responder(
   token: string,
   mensajes: z.infer<typeof MensajesEntrada>['mensajes'],
 ): Promise<Resultado> {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return falla(
-      503,
-      'El asistente está apagado en este momento. El equipo lo activa al configurarlo.',
-    )
-  }
-  const db = clienteDeLaPersona(token)
-  if (!db) return falla(503, 'Las cuentas no están configuradas.')
-
-  const { data: sesion } = await db.auth.getUser(token)
-  const usuario = sesion.user
-  if (!usuario) return falla(401, 'Tu sesión venció. Vuelve a ingresar.')
+  const acceso = await autorizar(token)
+  if (!acceso.ok) return acceso
   if (mensajes[mensajes.length - 1]?.role !== 'user') return falla(400, 'Falta tu pregunta.')
 
-  const [perfil, suscripcion, caso] = await Promise.all([
-    db.from('perfiles').select('rol').eq('id', usuario.id).maybeSingle(),
-    db.from('suscripciones').select('plan, vence_en').eq('usuario_id', usuario.id).maybeSingle(),
-    db
-      .from('casos')
-      .select('datos')
-      .is('eliminado_en', null)
-      .order('creado_en', { ascending: true })
-      .limit(1)
-      .maybeSingle(),
-  ])
-  const hoy = new Date().toISOString().slice(0, 10)
-  if (!puedeUsarAsistente(perfil.data?.rol, suscripcion.data, hoy)) {
-    return falla(403, 'El asistente es parte del plan Ruta.')
-  }
-  const datos = (caso.data?.datos ?? {}) as DatosCaso
-  if (datos.consentimiento_asistente !== true) {
-    return falla(403, 'Antes de usar el asistente debes aceptar cómo usa tus datos.')
-  }
-
-  const desde = `${hoy}T00:00:00Z`
-  const { count } = await db
-    .from('uso_asistente')
-    .select('id', { count: 'exact', head: true })
-    .gte('creado_en', desde)
-  const usadas = count ?? 0
+  const usadas = await usadasHoy(acceso, 'chat')
+  if (typeof usadas !== 'number') return usadas
   if (usadas >= TOPE_DIARIO) {
     return falla(429, `Llegaste al tope de ${TOPE_DIARIO} consultas de hoy. Mañana se renueva.`)
   }
 
   const rondas = await leerRondas()
-  const contexto = contextoDelCaso(datos, rondas.ok ? rondas.rondas : [], hoy)
+  const contexto = contextoDelCaso(acceso.datos, rondas.ok ? rondas.rondas : [], acceso.hoy)
 
   try {
     const { texto, entrada, salida } = await consultar(contexto, mensajes)
-    await db
-      .from('uso_asistente')
-      .insert({ usuario_id: usuario.id, tokens_entrada: entrada, tokens_salida: salida })
+    await registrarUso(acceso, 'chat', entrada, salida)
     return { ok: true, texto, restantes: Math.max(TOPE_DIARIO - usadas - 1, 0) }
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) {

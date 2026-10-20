@@ -182,3 +182,50 @@ describe('planes y uso del asistente (0003)', () => {
     ).rejects.toThrow()
   })
 })
+
+describe('estrategias (0004)', () => {
+  const E1 = '00000000-0000-0000-0000-000000000021'
+  const E2 = '00000000-0000-0000-0000-000000000022'
+
+  beforeAll(async () => {
+    await db.exec(
+      `insert into auth.users (id, email) values ('${E1}', 'e1@ejemplo.com'), ('${E2}', 'e2@ejemplo.com')`,
+    )
+  })
+
+  it('cada persona guarda y ve solo sus estrategias', async () => {
+    await ejecutarComo(
+      E1,
+      `insert into public.estrategias (usuario_id, modelo, resultado) values ('${E1}', 'm', '{}')`,
+    )
+    await expect(
+      ejecutarComo(
+        E1,
+        `insert into public.estrategias (usuario_id, modelo, resultado) values ('${E2}', 'm', '{}')`,
+      ),
+    ).rejects.toThrow()
+    expect((await comoUsuario(E1, 'select id from public.estrategias')).rows).toHaveLength(1)
+    expect((await comoUsuario(E2, 'select id from public.estrategias')).rows).toHaveLength(0)
+  })
+
+  it('una estrategia no se edita: es una versión', async () => {
+    const r = await comoUsuario(
+      E1,
+      `update public.estrategias set modelo = 'otro' where usuario_id = '${E1}' returning id`,
+    )
+    expect(r.rows).toHaveLength(0)
+  })
+
+  it('el uso del asistente distingue consultas de estrategias', async () => {
+    await ejecutarComo(
+      E1,
+      `insert into public.uso_asistente (usuario_id, tipo) values ('${E1}', 'estrategia')`,
+    )
+    await expect(
+      ejecutarComo(
+        E1,
+        `insert into public.uso_asistente (usuario_id, tipo) values ('${E1}', 'otro')`,
+      ),
+    ).rejects.toThrow()
+  })
+})

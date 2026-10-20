@@ -48,6 +48,12 @@ Actualizado: 2026-10-18 (segunda sesión).
   consentimiento previo, contexto del caso calculado por el motor, tope diario (`ASISTENTE_TOPE_DIARIO`, 20), modelo por
   `ASISTENTE_MODELO` (por defecto claude-opus-5-5), búsqueda oficial opcional (`ASISTENTE_BUSQUEDA=1`). **Apagado hasta poner
   `ANTHROPIC_API_KEY` en Vercel; no probado contra la API real.** Falta: ejecutar `0003` en Supabase.
+- **Estrategia personal (2026-10-20, patrón de `creator`):** `/estrategia`: «Mi historia» (7 secciones libres) → análisis de IA con
+  JSON validado por zod (rutas, viabilidad, tablero, puertas raras, cuidado con) → el código verifica cada NOC citado contra la
+  lista oficial y le pone las cifras reales (empleadores, provincias, avisos, salario); un código inexistente se marca «sin
+  verificar». Versiones inmutables en `estrategias` (`0004_estrategias.sql`, solo la dueña las ve), tablero con casillas, descarga
+  en Markdown e imprimir. Tope `ESTRATEGIA_TOPE_DIARIO` (3). Falta: ejecutar `0004`; llave de IA; probar con la API real;
+  salidas PDF/Word, cartas y currículos por ruta, informe para RCIC.
 - **Arreglo del enlace de recuperación** (`auth/callback` espera `initialize()` y muestra el motivo técnico).
 - **Skills `aiuda-*`** copiados a `.claude/skills/` con `consumo/sincronizar.sh` del centro (main `7b649ee`).
 - **Pantallas:** inicio con últimas rondas, calculadora `/puntaje` (CRS + cuenta + lecturas + escalera + FSW + fondos),

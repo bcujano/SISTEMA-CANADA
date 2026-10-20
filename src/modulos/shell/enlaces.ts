@@ -8,6 +8,7 @@ import {
   Compass,
   ListChecks,
   type LucideIcon,
+  Target,
   Users,
 } from 'lucide-react'
 
@@ -22,6 +23,7 @@ export const GRUPOS: { titulo: string; enlaces: Enlace[] }[] = [
       { href: '/diagnostico', texto: 'Mis caminos', Icono: Compass },
       { href: '/puntaje', texto: 'Mi puntaje', Icono: Calculator },
       { href: '/empleadores', texto: 'Empleadores', Icono: Building },
+      { href: '/estrategia', texto: 'Mi estrategia', Icono: Target },
       { href: '/asistente', texto: 'Asistente', Icono: Bot },
     ],
   },

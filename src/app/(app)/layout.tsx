@@ -6,7 +6,7 @@ export default function MarcoApp({ children }: { children: ReactNode }) {
   return (
     <>
       <BarraLateral />
-      <div className="lg:pl-64">
+      <div className="lg:pl-64 print:pl-0">
         <main>{children}</main>
         <footer className="mt-16 border-t border-borde">
           <p className="mx-auto max-w-6xl px-4 py-8 text-xs text-tenue sm:px-6">
