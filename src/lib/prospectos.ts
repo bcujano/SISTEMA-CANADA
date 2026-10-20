@@ -67,26 +67,19 @@ export function aCsv(lista: Prospecto[]) {
   return ['Empleador,Ciudad,Provincia,Etapa,Nota,Actualizado', ...filas].join('\n')
 }
 
-/** Valida lo que viene del navegador antes de usarlo: un dato viejo o dañado se descarta. */
-export function leerGuardado(texto: string | null): Prospecto[] {
-  if (!texto) return []
-  try {
-    const datos: unknown = JSON.parse(texto)
-    if (!Array.isArray(datos)) return []
-    const etapas = new Set<string>(ETAPAS.map((e) => e.id))
-    return datos.filter(
-      (p): p is Prospecto =>
-        typeof p === 'object' &&
-        p !== null &&
-        typeof p.id === 'string' &&
-        typeof p.nombre === 'string' &&
-        typeof p.etapa === 'string' &&
-        etapas.has(p.etapa),
-    )
-  } catch {
-    return []
-  }
-}
+const ETAPAS_VALIDAS = new Set<string>(ETAPAS.map((e) => e.id))
 
-export const esProspectos = (v: unknown): v is Prospecto[] =>
-  Array.isArray(v) && leerGuardado(JSON.stringify(v)).length === v.length
+const esProspecto = (p: unknown): p is Prospecto =>
+  typeof p === 'object' &&
+  p !== null &&
+  'id' in p &&
+  typeof p.id === 'string' &&
+  'nombre' in p &&
+  typeof p.nombre === 'string' &&
+  'etapa' in p &&
+  typeof p.etapa === 'string' &&
+  ETAPAS_VALIDAS.has(p.etapa)
+
+/** Lo guardado (en el dispositivo o en la cuenta) si es una lista válida; si no, null. */
+export const leerProspectos = (v: unknown): Prospecto[] | null =>
+  Array.isArray(v) && v.every(esProspecto) ? v : null

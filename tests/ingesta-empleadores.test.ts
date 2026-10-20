@@ -9,7 +9,7 @@ import {
 } from '@/lib/ingesta/lmia'
 import { teerDeNoc } from '@/lib/ingesta/tipos'
 import { buscarOcupaciones } from '@/lib/ocupaciones'
-import { aCsv, actualizar, agregar, idEmpleador, leerGuardado, quitar } from '@/lib/prospectos'
+import { aCsv, actualizar, agregar, idEmpleador, leerProspectos, quitar } from '@/lib/prospectos'
 
 // Hoja con el mismo formato que el archivo oficial de ESDC (título, encabezados, datos).
 const ENCABEZADOS = [
@@ -182,8 +182,9 @@ describe('lista de prospección', () => {
   })
 
   it('descarta lo guardado que está dañado', () => {
-    expect(leerGuardado('no es json')).toEqual([])
-    expect(leerGuardado('[{"id":1}]')).toEqual([])
-    expect(leerGuardado(null)).toEqual([])
+    expect(leerProspectos('no es una lista')).toBeNull()
+    expect(leerProspectos([{ id: 1 }])).toBeNull()
+    expect(leerProspectos(null)).toBeNull()
+    expect(leerProspectos([])).toEqual([])
   })
 })

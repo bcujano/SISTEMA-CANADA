@@ -6,8 +6,9 @@ import { fechaLarga, miles } from '@/lib/formato'
 import { provinciaEs } from '@/lib/geografia'
 import type { ArchivoDemanda } from '@/lib/ingesta/tipos'
 import { provinciasConDemanda, rankingDemanda } from '@/lib/mercado'
-import { useDatos, useGuardado } from '@/lib/usar-datos'
-import { esListaDeTextos } from '@/lib/validadores'
+import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
+import { useDatos } from '@/lib/usar-datos'
+import { leerListaDeTextos } from '@/lib/validadores'
 import { SelectorOcupaciones } from '../ocupaciones/selector'
 import { Barras } from './barras'
 import { TarjetaOcupacion } from './ocupacion'
@@ -18,7 +19,7 @@ import { TarjetaOcupacion } from './ocupacion'
  */
 export function Mercado() {
   const carga = useDatos<ArchivoDemanda>('/datos/demanda.json')
-  const [nocs, setNocs] = useGuardado<string[]>('sc.ocupaciones', [], esListaDeTextos)
+  const [nocs, setNocs] = useGuardadoCuenta<string[]>('ocupaciones', [], leerListaDeTextos)
   const [provincia, setProvincia] = useState('')
   const [teer, setTeer] = useState('')
 

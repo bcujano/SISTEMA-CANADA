@@ -16,6 +16,8 @@ const casos = [
   { ruta: '/diagnostico', nombre: 'diagnostico-sin-titulo', diagnostico: 'sin-titulo' },
   { ruta: '/empleadores', nombre: 'empleadores', ocupacion: 'construcción' },
   { ruta: '/mercado', nombre: 'mercado', ocupacion: 'construcción' },
+  { ruta: '/ingresar', nombre: 'ingresar' },
+  { ruta: '/privacidad', nombre: 'privacidad' },
 ]
 
 // Elige la primera ocupación que sugiere el buscador (como lo haría una persona).

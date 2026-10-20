@@ -1,3 +1,3 @@
-/** Validadores para lo que se lee del navegador: un dato viejo o dañado se descarta. */
-export const esListaDeTextos = (v: unknown): v is string[] =>
-  Array.isArray(v) && v.every((x) => typeof x === 'string')
+/** Lectores de lo guardado: devuelven el dato si es válido y null si está viejo o dañado. */
+export const leerListaDeTextos = (v: unknown): string[] | null =>
+  Array.isArray(v) && v.every((x) => typeof x === 'string') ? v : null

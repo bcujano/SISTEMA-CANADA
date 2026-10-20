@@ -121,3 +121,17 @@ export function diagnosticar(f: FormularioDiagnostico) {
   })
   return { perfil, fsw, caminos: mapaDeCaminos(evaluarProgramas(perfil, fsw)) }
 }
+
+/**
+ * Lo guardado del perfil, si es un objeto: se completa con los valores iniciales, así un perfil
+ * guardado antes de que existiera una pregunta nueva sigue siendo válido.
+ */
+export function leerPerfil(v: unknown): FormularioDiagnostico | null {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) return null
+  const resultado: Record<string, unknown> = { ...DIAGNOSTICO_INICIAL }
+  for (const [k, inicial] of Object.entries(DIAGNOSTICO_INICIAL)) {
+    const dato = (v as Record<string, unknown>)[k]
+    if (dato !== undefined && typeof dato === typeof inicial) resultado[k] = dato
+  }
+  return resultado as FormularioDiagnostico
+}

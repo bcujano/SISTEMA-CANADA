@@ -1,19 +1,20 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Aviso, Tarjeta } from '@/components/ui/primitivos'
 import { lecturasPuntaje } from '@/lib/lecturas-puntaje'
+import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
 import {
-  aPerfilCRS,
-  aPerfilFSW,
-  type Formulario as Datos,
-  FORMULARIO_INICIAL,
-  faltantes,
-} from '@/lib/perfil-formulario'
+  type FormularioDiagnostico as Datos,
+  DIAGNOSTICO_INICIAL,
+  leerPerfil,
+} from '@/lib/perfil-diagnostico'
+import { aPerfilCRS, aPerfilFSW, faltantes } from '@/lib/perfil-formulario'
 import { calcularCRS } from '@/lib/reglas/crs'
 import { calcularFSW, fondosRequeridos } from '@/lib/reglas/fsw'
 import { planDeMejora } from '@/lib/reglas/mejoras'
 import type { Ronda } from '@/lib/rondas'
+import { EstadoCuenta } from '../cuenta/estado'
 import { Formulario } from './formulario'
 import { Resultado } from './resultado'
 
@@ -22,7 +23,11 @@ import { Resultado } from './resultado'
  * escribe sale de su dispositivo hasta que decida crear su cuenta.
  */
 export function Calculadora({ rondas }: { rondas: Ronda[] }) {
-  const [datos, setDatos] = useState<Datos>(FORMULARIO_INICIAL)
+  const [datos, setDatos, estado] = useGuardadoCuenta<Datos>(
+    'perfil',
+    DIAGNOSTICO_INICIAL,
+    leerPerfil,
+  )
   const cambiar = (parcial: Partial<Datos>) => setDatos((d) => ({ ...d, ...parcial }))
 
   const pendientes = faltantes(datos)
@@ -43,7 +48,10 @@ export function Calculadora({ rondas }: { rondas: Ronda[] }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-start">
-      <Formulario datos={datos} cambiar={cambiar} />
+      <div className="space-y-3">
+        <EstadoCuenta estado={estado} />
+        <Formulario datos={datos} cambiar={cambiar} />
+      </div>
       <div id="resultado" className="scroll-mt-6 lg:sticky lg:top-6">
         {calculo ? (
           <Resultado {...calculo} />

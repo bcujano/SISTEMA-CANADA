@@ -19,28 +19,3 @@ export function useDatos<T>(ruta: string): Carga<T> {
   }, [ruta])
   return carga
 }
-
-/** Valor guardado en el navegador de la persona; si no hay o está dañado, usa el inicial. */
-export function useGuardado<T>(clave: string, inicial: T, valido: (v: unknown) => v is T) {
-  const [valor, setValor] = useState<T>(inicial)
-  const [listo, setListo] = useState(false)
-  useEffect(() => {
-    try {
-      const crudo = localStorage.getItem(clave)
-      const v: unknown = crudo ? JSON.parse(crudo) : undefined
-      if (valido(v)) setValor(v)
-    } catch {
-      // Sin almacenamiento (modo privado): la pantalla funciona igual, sin recordar.
-    }
-    setListo(true)
-  }, [clave, valido])
-  useEffect(() => {
-    if (!listo) return
-    try {
-      localStorage.setItem(clave, JSON.stringify(valor))
-    } catch {
-      // Ver arriba.
-    }
-  }, [clave, valor, listo])
-  return [valor, setValor] as const
-}

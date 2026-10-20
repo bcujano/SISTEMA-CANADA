@@ -11,16 +11,18 @@ import {
 } from '@/lib/empleadores-filtro'
 import { fechaLarga, periodoEnEspanol } from '@/lib/formato'
 import type { ArchivoEmpleadores } from '@/lib/ingesta/tipos'
+import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
 import {
   actualizar,
   agregar,
-  esProspectos,
   idEmpleador,
+  leerProspectos,
   type Prospecto,
   quitar,
 } from '@/lib/prospectos'
-import { useDatos, useGuardado } from '@/lib/usar-datos'
-import { esListaDeTextos } from '@/lib/validadores'
+import { useDatos } from '@/lib/usar-datos'
+import { leerListaDeTextos } from '@/lib/validadores'
+import { EstadoCuenta } from '../cuenta/estado'
 import { PanelFiltros } from './filtros'
 import { Mensaje } from './mensaje'
 import { MiLista } from './mi-lista'
@@ -37,8 +39,12 @@ const hoy = () => new Date().toISOString().slice(0, 10)
 export function Prospeccion() {
   const carga = useDatos<ArchivoEmpleadores>('/datos/empleadores.json')
   const [filtros, setFiltros] = useState<Filtros>(FILTROS_INICIALES)
-  const [nocs, setNocs] = useGuardado<string[]>('sc.ocupaciones', [], esListaDeTextos)
-  const [lista, setLista] = useGuardado<Prospecto[]>('sc.prospectos', [], esProspectos)
+  const [nocs, setNocs] = useGuardadoCuenta<string[]>('ocupaciones', [], leerListaDeTextos)
+  const [lista, setLista, estadoLista] = useGuardadoCuenta<Prospecto[]>(
+    'prospectos',
+    [],
+    leerProspectos,
+  )
   const [pestana, setPestana] = useState<'buscar' | 'lista'>('buscar')
   const [visibles, setVisibles] = useState(POR_PAGINA)
 
@@ -84,6 +90,7 @@ export function Prospeccion() {
 
   return (
     <div className="space-y-6">
+      <EstadoCuenta estado={estadoLista} />
       <div role="tablist" aria-label="Empleadores" className="flex gap-2">
         {(
           [
