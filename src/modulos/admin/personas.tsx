@@ -2,7 +2,14 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { Aviso, claseCampo, Tarjeta } from '@/components/ui/primitivos'
-import { buscarPersonas, contarPorRol, NOMBRE_ROL, type PersonaAdmin } from '@/lib/admin'
+import {
+  buscarPersonas,
+  conRuta,
+  contarPorRol,
+  NOMBRE_ROL,
+  type PersonaAdmin,
+  type PlanId,
+} from '@/lib/admin'
 import { fechaLarga } from '@/lib/formato'
 import { esRol, type Rol, useSesion } from '@/lib/nube/sesion'
 
@@ -21,15 +28,26 @@ export function Personas() {
 
   useEffect(() => {
     if (!cliente || !esEquipo) return
-    cliente
-      .from('perfiles')
-      .select('id, correo, rol, creado_en')
-      .order('creado_en', { ascending: false })
-      .limit(500)
-      .then(({ data, error: e }) => {
-        if (e) return setError('No pudimos cargar a las personas.')
-        setPersonas((data ?? []).map((f) => ({ ...f, rol: esRol(f.rol) ? f.rol : 'usuario' })))
-      })
+    Promise.all([
+      cliente
+        .from('perfiles')
+        .select('id, correo, rol, creado_en')
+        .order('creado_en', { ascending: false })
+        .limit(500),
+      cliente.from('suscripciones').select('usuario_id, plan').limit(500),
+    ]).then(([gente, planes]) => {
+      if (gente.error) return setError('No pudimos cargar a las personas.')
+      const plan = new Map(
+        (planes.data ?? []).map((s) => [s.usuario_id as string, s.plan as string]),
+      )
+      setPersonas(
+        (gente.data ?? []).map((f) => ({
+          ...f,
+          rol: esRol(f.rol) ? f.rol : 'usuario',
+          plan: plan.get(f.id) === 'ruta' ? 'ruta' : 'explorar',
+        })),
+      )
+    })
   }, [cliente, esEquipo])
 
   const visibles = useMemo(() => buscarPersonas(personas ?? [], busqueda), [personas, busqueda])
@@ -38,6 +56,22 @@ export function Personas() {
   if (cargando) return <p className="text-sm text-tenue">Un momento…</p>
   if (!usuario || !esEquipo) {
     return <Aviso>Esta sección es solo para el equipo.</Aviso>
+  }
+
+  async function cambiarPlan(id: string, nuevo: PlanId) {
+    if (!cliente) return
+    setError(null)
+    const { error: e } = await cliente.from('suscripciones').upsert(
+      {
+        usuario_id: id,
+        plan: nuevo,
+        origen: 'invitado',
+        actualizado_en: new Date().toISOString(),
+      },
+      { onConflict: 'usuario_id' },
+    )
+    if (e) return setError('No se pudo cambiar el plan.')
+    setPersonas((lista) => (lista ?? []).map((p) => (p.id === id ? { ...p, plan: nuevo } : p)))
   }
 
   async function cambiarRol(id: string, nuevo: Rol) {
@@ -56,7 +90,11 @@ export function Personas() {
 
   return (
     <div className="space-y-6">
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <Tarjeta className="p-4 sm:p-4">
+          <dd className="cifra font-display text-3xl font-semibold">{conRuta(personas ?? [])}</dd>
+          <dt className="text-xs text-tenue">Con plan Ruta</dt>
+        </Tarjeta>
         {ROLES.map((r) => (
           <Tarjeta key={r} className="p-4 sm:p-4">
             <dd className="cifra font-display text-3xl font-semibold">{resumen[r]}</dd>
@@ -79,11 +117,12 @@ export function Personas() {
           <p className="px-5 pb-5 text-sm text-tenue">Cargando…</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[32rem] text-sm">
+            <table className="w-full min-w-[40rem] text-sm">
               <thead>
                 <tr className="border-y border-borde text-left">
                   <th className="etiqueta px-5 py-3">Correo</th>
                   <th className="etiqueta px-5 py-3">Desde</th>
+                  <th className="etiqueta px-5 py-3">Plan</th>
                   <th className="etiqueta px-5 py-3">Rol</th>
                 </tr>
               </thead>
@@ -93,6 +132,17 @@ export function Personas() {
                     <td className="px-5 py-3 break-all">{p.correo ?? 'Sin correo'}</td>
                     <td className="px-5 py-3 whitespace-nowrap text-tenue">
                       {fechaLarga(p.creado_en.slice(0, 10))}
+                    </td>
+                    <td className="px-5 py-3">
+                      <select
+                        aria-label={`Plan de ${p.correo ?? p.id}`}
+                        className={`${claseCampo} min-h-9 py-1`}
+                        value={p.plan}
+                        onChange={(e) => cambiarPlan(p.id, e.target.value as PlanId)}
+                      >
+                        <option value="explorar">Explorar</option>
+                        <option value="ruta">Ruta (invitado)</option>
+                      </select>
                     </td>
                     <td className="px-5 py-3">
                       {rol === 'super_admin' && p.id !== usuario.id ? (
@@ -116,7 +166,7 @@ export function Personas() {
                 ))}
                 {visibles.length === 0 && (
                   <tr>
-                    <td colSpan={3} className="px-5 py-6 text-center text-tenue">
+                    <td colSpan={4} className="px-5 py-6 text-center text-tenue">
                       Nadie coincide con la búsqueda.
                     </td>
                   </tr>

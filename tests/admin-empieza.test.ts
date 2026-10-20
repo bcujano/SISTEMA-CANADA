@@ -9,6 +9,7 @@ const persona = (correo: string, rol: PersonaAdmin['rol']): PersonaAdmin => ({
   correo,
   rol,
   creado_en: '2026-10-20T00:00:00Z',
+  plan: 'explorar',
 })
 
 describe('panel de personas', () => {

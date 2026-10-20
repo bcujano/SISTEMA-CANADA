@@ -9,6 +9,7 @@ import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
 import { DIAGNOSTICO_INICIAL, leerPerfil } from '@/lib/perfil-diagnostico'
 import { leerProspectos, type Prospecto } from '@/lib/prospectos'
 import { EstadoCuenta } from '../cuenta/estado'
+import { AvanceGarantia } from './garantia'
 
 /** Las tareas de arranque con su avance: la primera sin hacer es el siguiente paso. */
 export function Empieza() {
@@ -81,6 +82,8 @@ export function Empieza() {
           </li>
         ))}
       </ol>
+
+      <AvanceGarantia />
     </div>
   )
 }

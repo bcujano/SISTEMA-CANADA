@@ -144,3 +144,41 @@ describe('roles', () => {
     ).rejects.toThrow()
   })
 })
+
+describe('planes y uso del asistente (0003)', () => {
+  const P1 = '00000000-0000-0000-0000-000000000011'
+  const P2 = '00000000-0000-0000-0000-000000000012'
+  const EQUIPO = '00000000-0000-0000-0000-000000000013'
+
+  beforeAll(async () => {
+    await db.exec(`insert into auth.users (id, email) values ('${P1}', 'p1@ejemplo.com'), ('${P2}', 'p2@ejemplo.com'), ('${EQUIPO}', 'eq@ejemplo.com');
+      update public.perfiles set rol = 'admin' where id = '${EQUIPO}'`)
+  })
+
+  it('una persona no puede concederse un plan', async () => {
+    await expect(
+      ejecutarComo(
+        P1,
+        `insert into public.suscripciones (usuario_id, plan) values ('${P1}', 'ruta')`,
+      ),
+    ).rejects.toThrow()
+  })
+
+  it('el equipo concede un plan y la persona lo ve; otra no', async () => {
+    await ejecutarComo(
+      EQUIPO,
+      `insert into public.suscripciones (usuario_id, plan) values ('${P1}', 'ruta')`,
+    )
+    const propia = await comoUsuario(P1, 'select usuario_id from public.suscripciones')
+    expect(propia.rows).toHaveLength(1)
+    const ajena = await comoUsuario(P2, 'select usuario_id from public.suscripciones')
+    expect(ajena.rows).toHaveLength(0)
+  })
+
+  it('el uso del asistente solo se registra a nombre propio', async () => {
+    await ejecutarComo(P1, `insert into public.uso_asistente (usuario_id) values ('${P1}')`)
+    await expect(
+      ejecutarComo(P1, `insert into public.uso_asistente (usuario_id) values ('${P2}')`),
+    ).rejects.toThrow()
+  })
+})

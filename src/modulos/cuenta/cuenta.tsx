@@ -1,12 +1,19 @@
 'use client'
 
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
 import { Boton, Tarjeta } from '@/components/ui/primitivos'
 import { olvidarCasos } from '@/lib/nube/caso'
 import { type Rol, useSesion } from '@/lib/nube/sesion'
 
 /** Claves que este sistema guarda en el dispositivo; se borran al salir para no dejar datos en un equipo ajeno. */
-const CLAVES_LOCALES = ['perfil', 'ocupaciones', 'prospectos', 'consentimiento']
+const CLAVES_LOCALES = [
+  'perfil',
+  'ocupaciones',
+  'prospectos',
+  'consentimiento',
+  'consentimiento_asistente',
+]
 
 const NOMBRE_ROL: Record<Rol, string> = {
   super_admin: 'Super administrador',
@@ -15,8 +22,26 @@ const NOMBRE_ROL: Record<Rol, string> = {
   usuario: 'Usuario',
 }
 
+const NOMBRE_PLAN: Record<string, string> = { explorar: 'Explorar', ruta: 'Ruta' }
+const CONTACTO = process.env.NEXT_PUBLIC_CONTACTO
+
 export function Cuenta() {
   const { disponible, cliente, usuario, rol, cargando } = useSesion()
+  const [plan, setPlan] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!cliente || !usuario) return
+    cliente
+      .from('suscripciones')
+      .select('plan, origen')
+      .eq('usuario_id', usuario.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        const nombre = NOMBRE_PLAN[data?.plan ?? 'explorar'] ?? 'Explorar'
+        setPlan(data?.origen === 'invitado' ? `${nombre} (invitación, sin cobro)` : nombre)
+      })
+  }, [cliente, usuario])
+
   if (!disponible) return null
   if (cargando) return <p className="text-sm text-tenue">Un momento…</p>
   if (!usuario) {
@@ -47,6 +72,12 @@ export function Cuenta() {
         <p className="etiqueta">Sesión iniciada</p>
         <p className="mt-1 font-display text-xl font-semibold break-all">{usuario.correo}</p>
         {rol && <p className="mt-1 text-sm text-tenue">Rol: {NOMBRE_ROL[rol]}</p>}
+        {plan && <p className="text-sm text-tenue">Plan: {plan}</p>}
+        {CONTACTO && (
+          <p className="text-sm text-tenue">
+            Soporte y garantía: <span className="break-all">{CONTACTO}</span>
+          </p>
+        )}
       </div>
       <p className="text-sm text-tenue">
         Tu perfil, tus ocupaciones y tu lista de empleadores se guardan en tu cuenta. Al salir se

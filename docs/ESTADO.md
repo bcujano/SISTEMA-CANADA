@@ -40,6 +40,15 @@ Actualizado: 2026-10-18 (segunda sesión).
   base (`0002_roles.sql`: nadie se sube el rol; el equipo ve a todas las personas pero no sus casos); panel `/admin` de personas;
   marco de la app con **barra lateral** (cajón en el celular) y tema claro, oscuro o automático; páginas públicas con cabecera
   mínima; `/empieza` con las 4 tareas de arranque (base de la garantía) y `/ayuda` con la guía de uso.
+- **Landing, garantía, planes y asistente (2026-10-20, fase 3):** inicio de venta con cifras reales (rondas, empleadores, avisos),
+  planes Explorar (gratis) y Ruta (US$249/año o US$29/mes), preguntas frecuentes y `/como-usar` público. **Garantía estricta**
+  (`lib/garantia.ts`, `/garantia`, tarjeta en `/empieza`): perfil y mapa completos, ≥12 de 14 días con movimiento, ≥500 empleadores
+  contactados, ≥3 provincias; borrador pendiente de revisión legal. Migración `0003_planes_y_asistente.sql` (suscripciones
+  concedidas por el equipo, uso del asistente); `/admin` concede el plan Ruta. **Asistente** (`/asistente`, `api/asistente`):
+  consentimiento previo, contexto del caso calculado por el motor, tope diario (`ASISTENTE_TOPE_DIARIO`, 20), modelo por
+  `ASISTENTE_MODELO` (por defecto claude-opus-5-5), búsqueda oficial opcional (`ASISTENTE_BUSQUEDA=1`). **Apagado hasta poner
+  `ANTHROPIC_API_KEY` en Vercel; no probado contra la API real.** Falta: ejecutar `0003` en Supabase.
+- **Arreglo del enlace de recuperación** (`auth/callback` espera `initialize()` y muestra el motivo técnico).
 - **Skills `aiuda-*`** copiados a `.claude/skills/` con `consumo/sincronizar.sh` del centro (main `7b649ee`).
 - **Pantallas:** inicio con últimas rondas, calculadora `/puntaje` (CRS + cuenta + lecturas + escalera + FSW + fondos),
   radar `/radar`, diagnóstico `/diagnostico`, aviso legal. Revisadas en 375 px y 1440 px, claro y oscuro, sin desbordes.

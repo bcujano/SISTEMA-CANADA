@@ -1,6 +1,7 @@
 import {
   Activity,
   BookOpen,
+  Bot,
   Building,
   Calculator,
   ChartColumn,
@@ -21,6 +22,7 @@ export const GRUPOS: { titulo: string; enlaces: Enlace[] }[] = [
       { href: '/diagnostico', texto: 'Mis caminos', Icono: Compass },
       { href: '/puntaje', texto: 'Mi puntaje', Icono: Calculator },
       { href: '/empleadores', texto: 'Empleadores', Icono: Building },
+      { href: '/asistente', texto: 'Asistente', Icono: Bot },
     ],
   },
   {
