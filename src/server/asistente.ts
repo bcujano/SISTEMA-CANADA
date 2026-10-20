@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { contextoDelCaso } from '@/lib/asistente/contexto'
 import { INSTRUCCIONES } from '@/lib/asistente/sistema'
 import { esEstrategia } from '@/lib/estrategia/esquema'
-import { autorizar, type Falla, falla, registrarUso, usadasHoy } from './acceso'
+import { autorizar, esEquipo, type Falla, falla, registrarUso, usadasHoy } from './acceso'
 import { ErrorProveedor, generarTexto } from './modelo'
 import { leerRondas } from './rondas'
 
@@ -57,7 +57,7 @@ export async function responder(
   )
 
   try {
-    const { texto, entrada, salida } = await consultar(contexto, mensajes)
+    const { texto, entrada, salida } = await consultar(contexto, mensajes, esEquipo(acceso.rol))
     await registrarUso(acceso, 'chat', entrada, salida)
     return { ok: true, texto, restantes: Math.max(TOPE_DIARIO - usadas - 1, 0) }
   } catch (e) {
@@ -71,12 +71,17 @@ export async function responder(
   }
 }
 
-async function consultar(contexto: string, mensajes: z.infer<typeof MensajesEntrada>['mensajes']) {
+async function consultar(
+  contexto: string,
+  mensajes: z.infer<typeof MensajesEntrada>['mensajes'],
+  delEquipo: boolean,
+) {
   const r = await generarTexto({
     sistema: [INSTRUCCIONES, contexto],
     mensajes,
     maxTokens: 8000,
     busqueda: CON_BUSQUEDA,
+    sensible: !delEquipo,
   })
   if (r.rechazada) {
     return {

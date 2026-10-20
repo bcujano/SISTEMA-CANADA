@@ -15,6 +15,8 @@ export type Acceso = {
   ok: true
   db: SupabaseClient
   usuario: User
+  /** Rol de la persona; el equipo puede usar proveedores gratuitos de prueba con sus propios datos. */
+  rol: string | null
   datos: DatosCaso
   hoy: string
 }
@@ -64,8 +66,11 @@ export async function autorizar(token: string): Promise<Acceso | Falla> {
   if (datos.consentimiento_asistente !== true) {
     return falla(403, 'Antes de usar la IA debes aceptar cómo usa tus datos.')
   }
-  return { ok: true, db, usuario, datos, hoy }
+  return { ok: true, db, usuario, rol: perfil.data?.rol ?? null, datos, hoy }
 }
+
+/** El equipo (super admin y admin) usa el sistema con sus propios datos de prueba. */
+export const esEquipo = (rol: string | null) => rol === 'super_admin' || rol === 'admin'
 
 export type TipoUso = 'chat' | 'estrategia'
 

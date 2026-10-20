@@ -17,13 +17,15 @@ export type Solicitud = {
   maxTokens: number
   /** Búsqueda en sitios oficiales: solo la ofrece Anthropic. */
   busqueda?: boolean
+  /** Datos de una persona que no es del equipo: nunca van a un nivel gratuito que los reutiliza. */
+  sensible?: boolean
 }
 
 export type Respuesta = {
   texto: string
   entrada: number
   salida: number
-  proveedor: 'anthropic' | 'openai'
+  proveedor: 'anthropic' | 'openai' | 'gemini'
   modelo: string
   /** El proveedor se negó a responder (no es un fallo: no se prueba con otro). */
   rechazada: boolean
@@ -34,6 +36,7 @@ export class ErrorProveedor extends Error {}
 
 const MODELO_ANTHROPIC = process.env.ASISTENTE_MODELO || 'claude-opus-5-5'
 const MODELO_OPENAI = process.env.OPENAI_MODELO || 'gpt-4.1'
+const MODELO_GEMINI = process.env.GEMINI_MODELO || 'gemini-2.5-flash-lite'
 const VUELTAS_MAX = 4
 const DOMINIOS_OFICIALES = [
   'canada.ca',
@@ -45,7 +48,7 @@ const DOMINIOS_OFICIALES = [
 ]
 
 export const hayLlaveDeIA = () =>
-  Boolean(process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY)
+  Boolean(process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY)
 
 /** Motivo breve de un fallo, para mostrarlo al equipo sin exponer nada sensible. */
 export function detalleError(e: unknown) {
@@ -146,12 +149,68 @@ async function conOpenAI(s: Solicitud): Promise<Respuesta> {
   }
 }
 
+async function conGemini(s: Solicitud): Promise<Respuesta> {
+  const r = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${MODELO_GEMINI}:generateContent`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': process.env.GEMINI_API_KEY ?? '',
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: s.sistema.join('\n\n') }] },
+        contents: s.mensajes.map((m) => ({
+          role: m.role === 'assistant' ? 'model' : 'user',
+          parts: [{ text: m.content }],
+        })),
+        generationConfig: { maxOutputTokens: s.maxTokens },
+      }),
+      signal: AbortSignal.timeout(240_000),
+    },
+  )
+  if (!r.ok) throw new Error(`Gemini ${r.status}: ${(await r.text()).slice(0, 200)}`)
+  const j = (await r.json()) as {
+    candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[]
+    usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number }
+  }
+  const c = j.candidates?.[0]
+  const texto = (c?.content?.parts ?? [])
+    .map((p) => p.text ?? '')
+    .join('')
+    .trim()
+  if (!texto) throw new Error(`Gemini no devolvió texto (${c?.finishReason ?? 'sin motivo'})`)
+  return {
+    texto,
+    entrada: j.usageMetadata?.promptTokenCount ?? 0,
+    salida: j.usageMetadata?.candidatesTokenCount ?? 0,
+    proveedor: 'gemini',
+    modelo: MODELO_GEMINI,
+    rechazada: false,
+    cortada: c?.finishReason === 'MAX_TOKENS',
+  }
+}
+
+/** Orden de los proveedores: IA_ORDEN (por ejemplo «anthropic,openai,gemini»); los sin llave se omiten. */
+function ordenDeProveedores(s: Solicitud) {
+  const todos: Record<string, [boolean, () => Promise<Respuesta>]> = {
+    anthropic: [Boolean(process.env.ANTHROPIC_API_KEY), () => conAnthropic(s)],
+    openai: [Boolean(process.env.OPENAI_API_KEY), () => conOpenAI(s)],
+    // Gemini gratis reutiliza lo que recibe: con datos de clientes solo si la cuenta es de pago.
+    gemini: [
+      Boolean(process.env.GEMINI_API_KEY) && (!s.sensible || process.env.GEMINI_PAGO === '1'),
+      () => conGemini(s),
+    ],
+  }
+  const orden = (process.env.IA_ORDEN || 'anthropic,openai,gemini').split(',').map((x) => x.trim())
+  return orden.flatMap((n) => (todos[n]?.[0] ? [[n, todos[n][1]] as const] : []))
+}
+
 /** Pregunta al proveedor principal y, si falla, al de respaldo. Si fallan todos, lanza con el detalle. */
 export async function generarTexto(s: Solicitud): Promise<Respuesta> {
-  const intentos: [string, () => Promise<Respuesta>][] = []
-  if (process.env.ANTHROPIC_API_KEY) intentos.push(['anthropic', () => conAnthropic(s)])
-  if (process.env.OPENAI_API_KEY) intentos.push(['openai', () => conOpenAI(s)])
-  if (intentos.length === 0) throw new ErrorProveedor('No hay llave de IA configurada.')
+  const intentos = ordenDeProveedores(s)
+  if (intentos.length === 0)
+    throw new ErrorProveedor('No hay llave de IA disponible para esta solicitud.')
 
   const errores: string[] = []
   for (const [nombre, llamar] of intentos) {
