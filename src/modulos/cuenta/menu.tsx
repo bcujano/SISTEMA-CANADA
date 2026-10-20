@@ -3,29 +3,22 @@
 import Link from 'next/link'
 import { useSesion } from '@/lib/nube/sesion'
 
-/** Enlace del menú: «Ingresar» o «Mi cuenta». No aparece si las cuentas no están activas. */
-export function MenuCuenta() {
+/** Acceso de la cabecera pública: «Entrar a mi plan» si ya hay sesión; si no, «Ingresar» y el botón de empezar. */
+export function EnlaceCuenta() {
   const { disponible, usuario } = useSesion()
-  if (!disponible) return null
   return (
-    <Link
-      href={usuario ? '/cuenta' : '/ingresar'}
-      className="rounded-lg px-3 py-2 text-tenue hover:text-tinta"
-    >
-      {usuario ? 'Mi cuenta' : 'Ingresar'}
-    </Link>
-  )
-}
-
-export function MenuCuentaMovil() {
-  const { disponible, usuario } = useSesion()
-  if (!disponible) return null
-  return (
-    <Link
-      href={usuario ? '/cuenta' : '/ingresar'}
-      className="flex min-h-11 items-center rounded-lg px-3 hover:bg-superficie-2"
-    >
-      {usuario ? 'Mi cuenta' : 'Ingresar'}
-    </Link>
+    <div className="flex items-center gap-2 text-sm">
+      {disponible && !usuario && (
+        <Link href="/ingresar" className="rounded-lg px-3 py-2 text-tenue hover:text-tinta">
+          Ingresar
+        </Link>
+      )}
+      <Link
+        href={usuario ? '/empieza' : '/puntaje'}
+        className="rounded-lg bg-tinta px-3 py-2 font-semibold whitespace-nowrap text-fondo hover:opacity-90"
+      >
+        {usuario ? 'Ir a mi plan' : 'Calcula tu puntaje'}
+      </Link>
+    </div>
   )
 }

@@ -7,17 +7,18 @@ import { beforeAll, describe, expect, it } from 'vitest'
 // Simula lo mínimo de Supabase: auth.users y auth.uid() (leído de una variable de sesión).
 const U1 = '00000000-0000-0000-0000-000000000001'
 const U2 = '00000000-0000-0000-0000-000000000002'
+const U3 = '00000000-0000-0000-0000-000000000003'
 const db = new PGlite()
 
 beforeAll(async () => {
-  await db.exec(`create schema auth; create table auth.users (id uuid primary key);
+  await db.exec(`create schema auth; create table auth.users (id uuid primary key, email text);
     create function auth.uid() returns uuid language sql
       as $$ select nullif(current_setting('app.uid', true), '')::uuid $$;`)
   const carpeta = join(process.cwd(), 'supabase/migrations')
   for (const archivo of readdirSync(carpeta).sort()) {
     await db.exec(readFileSync(join(carpeta, archivo), 'utf8'))
   }
-  await db.exec(`insert into auth.users values ('${U1}'), ('${U2}');
+  await db.exec(`insert into auth.users (id, email) values ('${U1}', 'uno@ejemplo.com'), ('${U2}', 'dos@ejemplo.com'), ('${U3}', 'tres@ejemplo.com');
     insert into public.casos (dueno_id) values ('${U1}'), ('${U2}');
     create role usuario; grant usage on schema public, auth to usuario;
     grant select, insert, update on all tables in schema public to usuario;
@@ -36,7 +37,7 @@ const comoUsuario = async (uid: string, sql: string) => {
 describe('migraciones y seguridad por fila', () => {
   it('el perfil se crea solo al registrarse', async () => {
     const r = await db.query<{ n: number }>('select count(*)::int as n from public.perfiles')
-    expect(r.rows[0]?.n).toBe(2)
+    expect(r.rows[0]?.n).toBe(3)
   })
 
   it('cada persona ve solo sus casos', async () => {
@@ -78,5 +79,68 @@ describe('migraciones y seguridad por fila', () => {
     const otro = await comoUsuario(U2, 'select consentimientos::text as d from public.perfiles')
     expect(otro.rows).toHaveLength(1)
     expect(JSON.stringify(otro.rows[0])).not.toContain('privacidad')
+  })
+})
+
+// Escritura como usuario dentro de una transacción: si falla se deshace y el rol vuelve a la normalidad.
+const ejecutarComo = async (uid: string, sql: string) => {
+  try {
+    await db.exec(`begin; set local role usuario; set local app.uid = '${uid}'; ${sql}; commit`)
+  } catch (e) {
+    await db.exec('rollback').catch(() => undefined)
+    throw e
+  }
+}
+
+describe('roles', () => {
+  const rolDe = async (uid: string) =>
+    (await db.query<{ rol: string }>(`select rol from public.perfiles where id = '${uid}'`)).rows[0]
+      ?.rol
+
+  it('todos entran como usuario y el correo se copia al perfil', async () => {
+    expect(await rolDe(U1)).toBe('usuario')
+    const r = await db.query<{ correo: string }>(
+      `select correo from public.perfiles where id = '${U1}'`,
+    )
+    expect(r.rows[0]?.correo).toBe('uno@ejemplo.com')
+  })
+
+  it('nadie puede subirse el rol a sí mismo', async () => {
+    await expect(
+      ejecutarComo(U1, `update public.perfiles set rol = 'super_admin' where id = '${U1}'`),
+    ).rejects.toThrow()
+    expect(await rolDe(U1)).toBe('usuario')
+  })
+
+  it('el servidor (sin sesión) puede nombrar al super admin y a un admin', async () => {
+    await db.exec(`update public.perfiles set rol = 'super_admin' where id = '${U1}'`)
+    await db.exec(`update public.perfiles set rol = 'admin' where id = '${U2}'`)
+    expect(await rolDe(U1)).toBe('super_admin')
+    expect(await rolDe(U2)).toBe('admin')
+  })
+
+  it('el equipo ve a todas las personas; un usuario solo se ve a sí mismo', async () => {
+    const equipo = await comoUsuario(U2, 'select id as dueno_id from public.perfiles')
+    expect(equipo.rows).toHaveLength(3)
+    const usuario = await comoUsuario(U3, 'select id as dueno_id from public.perfiles')
+    expect(usuario.rows.map((f) => f.dueno_id)).toEqual([U3])
+  })
+
+  it('un admin no cambia roles (no afecta ninguna fila); el super admin sí', async () => {
+    await ejecutarComo(U2, `update public.perfiles set rol = 'admin' where id = '${U3}'`)
+    expect(await rolDe(U3)).toBe('usuario')
+    await ejecutarComo(U1, `update public.perfiles set rol = 'profesional' where id = '${U3}'`)
+    expect(await rolDe(U3)).toBe('profesional')
+  })
+
+  it('el equipo no lee los casos de las personas', async () => {
+    const r = await comoUsuario(U2, 'select dueno_id from public.casos')
+    expect(r.rows.map((f) => f.dueno_id)).toEqual([U2])
+  })
+
+  it('un rol inválido se rechaza', async () => {
+    await expect(
+      db.exec(`update public.perfiles set rol = 'dueño' where id = '${U2}'`),
+    ).rejects.toThrow()
   })
 })

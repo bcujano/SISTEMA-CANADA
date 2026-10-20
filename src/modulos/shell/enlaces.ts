@@ -1,0 +1,39 @@
+import {
+  Activity,
+  BookOpen,
+  Building,
+  Calculator,
+  ChartColumn,
+  Compass,
+  ListChecks,
+  type LucideIcon,
+  Users,
+} from 'lucide-react'
+
+export type Enlace = { href: string; texto: string; Icono: LucideIcon }
+
+/** Menú de la barra lateral: lo que la persona usa para avanzar, en el orden en que lo necesita. */
+export const GRUPOS: { titulo: string; enlaces: Enlace[] }[] = [
+  {
+    titulo: 'Tu plan',
+    enlaces: [
+      { href: '/empieza', texto: 'Empieza aquí', Icono: ListChecks },
+      { href: '/diagnostico', texto: 'Mis caminos', Icono: Compass },
+      { href: '/puntaje', texto: 'Mi puntaje', Icono: Calculator },
+      { href: '/empleadores', texto: 'Empleadores', Icono: Building },
+    ],
+  },
+  {
+    titulo: 'Datos oficiales',
+    enlaces: [
+      { href: '/mercado', texto: 'Mercado laboral', Icono: ChartColumn },
+      { href: '/radar', texto: 'Rondas de invitación', Icono: Activity },
+    ],
+  },
+  {
+    titulo: 'Ayuda',
+    enlaces: [{ href: '/ayuda', texto: 'Cómo usar el sistema', Icono: BookOpen }],
+  },
+]
+
+export const ENLACES_EQUIPO: Enlace[] = [{ href: '/admin', texto: 'Personas', Icono: Users }]

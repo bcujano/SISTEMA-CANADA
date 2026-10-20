@@ -12,8 +12,8 @@ export default function PaginaIngresar() {
         Guarda tu plan y retómalo donde estés
       </h1>
       <p className="mt-4 text-tenue">
-        Con tu cuenta se guardan tu perfil, tus ocupaciones y tu lista de empleadores. Sin
-        contraseña: te enviamos un enlace al correo.
+        Con tu cuenta se guardan tu perfil, tus ocupaciones y tu lista de empleadores, y los ves
+        desde cualquier dispositivo.
       </p>
       <div className="mt-8">
         <Ingresar />
