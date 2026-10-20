@@ -15,29 +15,36 @@ export const rutaSegura = (ruta: string | null) =>
  */
 export function Callback() {
   const { cliente } = useSesion()
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!cliente) return
     const siguiente = rutaSegura(new URL(window.location.href).searchParams.get('siguiente'))
+    // `initialize` termina de leer el enlace (intercambia el código por la sesión) y dice si algo falló.
     cliente.auth
-      .getSession()
-      .then(({ data }) => {
+      .initialize()
+      .then(async ({ error: falla }) => {
+        const { data } = await cliente.auth.getSession()
         if (data.session) window.location.replace(siguiente)
-        else setError(true)
+        else setError(falla?.message ?? 'No hay una sesión para este enlace.')
       })
-      .catch(() => setError(true))
+      .catch((e: unknown) => setError(e instanceof Error ? e.message : 'Error desconocido'))
   }, [cliente])
 
   if (error) {
     return (
-      <Aviso>
-        El enlace venció o ya se usó.{' '}
-        <Link href="/ingresar" className="underline">
-          Vuelve a ingresar
-        </Link>{' '}
-        o pide uno nuevo desde «Olvidé mi contraseña».
-      </Aviso>
+      <div className="space-y-3">
+        <Aviso>
+          No pudimos abrir tu cuenta con este enlace. Puede haber vencido o ser de un correo
+          anterior:{' '}
+          <Link href="/ingresar" className="underline">
+            vuelve a ingresar
+          </Link>{' '}
+          y pide uno nuevo con «Olvidé mi contraseña». Ábrelo en el mismo navegador y usa solo el
+          correo más reciente.
+        </Aviso>
+        <p className="text-xs text-tenue">Detalle técnico: {error}</p>
+      </div>
     )
   }
   return <p className="text-sm text-tenue">Entrando a tu cuenta…</p>
