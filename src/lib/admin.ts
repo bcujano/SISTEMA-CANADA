@@ -1,0 +1,23 @@
+import type { Rol } from './nube/sesion'
+
+export type PersonaAdmin = { id: string; correo: string | null; rol: Rol; creado_en: string }
+
+export const NOMBRE_ROL: Record<Rol, string> = {
+  super_admin: 'Super administrador',
+  admin: 'Administrador',
+  profesional: 'Profesional aliado',
+  usuario: 'Usuario',
+}
+
+/** Cuántas personas hay de cada rol, para la fila de resumen del panel. */
+export function contarPorRol(personas: PersonaAdmin[]) {
+  const cuenta: Record<Rol, number> = { super_admin: 0, admin: 0, profesional: 0, usuario: 0 }
+  for (const p of personas) cuenta[p.rol] += 1
+  return cuenta
+}
+
+/** Filtra por correo, sin tildes ni mayúsculas. */
+export function buscarPersonas(personas: PersonaAdmin[], texto: string) {
+  const q = texto.trim().toLowerCase()
+  return q === '' ? personas : personas.filter((p) => (p.correo ?? '').toLowerCase().includes(q))
+}

@@ -17,6 +17,9 @@ const casos = [
   { ruta: '/empleadores', nombre: 'empleadores', ocupacion: 'construcción' },
   { ruta: '/mercado', nombre: 'mercado', ocupacion: 'construcción' },
   { ruta: '/ingresar', nombre: 'ingresar' },
+  { ruta: '/empieza', nombre: 'empieza' },
+  { ruta: '/ayuda', nombre: 'ayuda' },
+  { ruta: '/admin', nombre: 'admin' },
   { ruta: '/privacidad', nombre: 'privacidad' },
 ]
 

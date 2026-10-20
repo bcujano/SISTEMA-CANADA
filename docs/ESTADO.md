@@ -35,16 +35,24 @@ Actualizado: 2026-10-18 (segunda sesión).
   validación rechazaba todo el feed, así que el radar salía vacío en Vercel (el archivo de prueba solo tenía 2 rondas limpias).
   Ahora se aceptan (`etiqueta` conserva «91b»), el radar usa una copia validada (`public/datos/rondas.json`, 451 rondas) si IRCC
   no responde y lo dice en pantalla con la fecha de la copia. La Action semanal actualiza la copia.
+- **Producto como SaaS (2026-10-20, fases 1 y 2):** ingreso con correo y contraseña, registro con consentimiento, recuperar
+  y cambiar contraseña (`/ingresar`, `/cuenta/clave`); roles `super_admin`, `admin`, `profesional`, `usuario` aplicados en la
+  base (`0002_roles.sql`: nadie se sube el rol; el equipo ve a todas las personas pero no sus casos); panel `/admin` de personas;
+  marco de la app con **barra lateral** (cajón en el celular) y tema claro, oscuro o automático; páginas públicas con cabecera
+  mínima; `/empieza` con las 4 tareas de arranque (base de la garantía) y `/ayuda` con la guía de uso.
 - **Skills `aiuda-*`** copiados a `.claude/skills/` con `consumo/sincronizar.sh` del centro (main `7b649ee`).
 - **Pantallas:** inicio con últimas rondas, calculadora `/puntaje` (CRS + cuenta + lecturas + escalera + FSW + fondos),
   radar `/radar`, diagnóstico `/diagnostico`, aviso legal. Revisadas en 375 px y 1440 px, claro y oscuro, sin desbordes.
-- 75 pruebas en verde (12 de programas, 22 de ingesta, filtros y prospección, 6 de cuentas y seguridad por fila: del doctorado a «sin título ni inglés»), incluida la prueba de migraciones
+- 92 pruebas en verde (12 de programas, 22 de ingesta, filtros y prospección, 6 de cuentas y seguridad por fila: del doctorado a «sin título ni inglés»), incluida la prueba de migraciones
   con seguridad por fila (`tests/migraciones.test.ts`, Postgres embebido) y la que falla si aparece una llave.
 
 ## Sigue
 1. **Byron:** crear el proyecto de Supabase (gratis) y conectar el repo a Vercel (Hobby, gratis mientras solo lo usa
    Byron). Con eso: login, guardar el caso y primera publicación.
-2. **Byron, para activar las cuentas:** (a) aplicar `supabase/migrations/0001_base.sql` en el SQL Editor del proyecto
+2. **Byron, para activar el acceso con contraseña y los roles:** pegar `0002_roles.sql` en el SQL Editor (después de `0001`);
+   en Supabase → Authentication → Sign In / Providers → Email, apagar «Confirm email» mientras haya invitados (se enciende al
+   lanzar, con correo propio); nombrarse super admin con
+   `update public.perfiles set rol = 'super_admin' where correo = '<su correo>';`. Antes: (a) aplicar `supabase/migrations/0001_base.sql` en el SQL Editor del proyecto
    `sistema-canada` de Supabase; (b) en Vercel poner `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`;
    (c) en Supabase → Authentication → URL Configuration: Site URL = la dirección de Vercel y Redirect URLs con
    `https://<dirección>/**` y `http://localhost:3100/**`. Luego: probar el ingreso de punta a punta. Antes de usuarios

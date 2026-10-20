@@ -1,0 +1,131 @@
+'use client'
+
+import { useEffect, useMemo, useState } from 'react'
+import { Aviso, claseCampo, Tarjeta } from '@/components/ui/primitivos'
+import { buscarPersonas, contarPorRol, NOMBRE_ROL, type PersonaAdmin } from '@/lib/admin'
+import { fechaLarga } from '@/lib/formato'
+import { esRol, type Rol, useSesion } from '@/lib/nube/sesion'
+
+const ROLES: Rol[] = ['super_admin', 'admin', 'profesional', 'usuario']
+
+/**
+ * Panel de personas para el equipo. Ver la lista lo permiten los roles admin y super admin; cambiar un
+ * rol solo el super admin. Quien lo decide es la base de datos: esta pantalla solo refleja ese permiso.
+ */
+export function Personas() {
+  const { cliente, usuario, rol, cargando } = useSesion()
+  const [personas, setPersonas] = useState<PersonaAdmin[] | null>(null)
+  const [busqueda, setBusqueda] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const esEquipo = rol === 'super_admin' || rol === 'admin'
+
+  useEffect(() => {
+    if (!cliente || !esEquipo) return
+    cliente
+      .from('perfiles')
+      .select('id, correo, rol, creado_en')
+      .order('creado_en', { ascending: false })
+      .limit(500)
+      .then(({ data, error: e }) => {
+        if (e) return setError('No pudimos cargar a las personas.')
+        setPersonas((data ?? []).map((f) => ({ ...f, rol: esRol(f.rol) ? f.rol : 'usuario' })))
+      })
+  }, [cliente, esEquipo])
+
+  const visibles = useMemo(() => buscarPersonas(personas ?? [], busqueda), [personas, busqueda])
+  const resumen = useMemo(() => contarPorRol(personas ?? []), [personas])
+
+  if (cargando) return <p className="text-sm text-tenue">Un momento…</p>
+  if (!usuario || !esEquipo) {
+    return <Aviso>Esta sección es solo para el equipo.</Aviso>
+  }
+
+  async function cambiarRol(id: string, nuevo: Rol) {
+    if (!cliente) return
+    setError(null)
+    const { data, error: e } = await cliente
+      .from('perfiles')
+      .update({ rol: nuevo })
+      .eq('id', id)
+      .select('id')
+    if (e || !data || data.length === 0) {
+      return setError('No se pudo cambiar el rol. Solo el super administrador puede hacerlo.')
+    }
+    setPersonas((lista) => (lista ?? []).map((p) => (p.id === id ? { ...p, rol: nuevo } : p)))
+  }
+
+  return (
+    <div className="space-y-6">
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {ROLES.map((r) => (
+          <Tarjeta key={r} className="p-4 sm:p-4">
+            <dd className="cifra font-display text-3xl font-semibold">{resumen[r]}</dd>
+            <dt className="text-xs text-tenue">{NOMBRE_ROL[r]}</dt>
+          </Tarjeta>
+        ))}
+      </dl>
+      {error && <Aviso>{error}</Aviso>}
+      <Tarjeta className="space-y-4 p-0 sm:p-0">
+        <div className="p-4 sm:p-5">
+          <input
+            aria-label="Buscar por correo"
+            className={claseCampo}
+            placeholder="Buscar por correo"
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+          />
+        </div>
+        {personas === null ? (
+          <p className="px-5 pb-5 text-sm text-tenue">Cargando…</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[32rem] text-sm">
+              <thead>
+                <tr className="border-y border-borde text-left">
+                  <th className="etiqueta px-5 py-3">Correo</th>
+                  <th className="etiqueta px-5 py-3">Desde</th>
+                  <th className="etiqueta px-5 py-3">Rol</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-borde">
+                {visibles.map((p) => (
+                  <tr key={p.id}>
+                    <td className="px-5 py-3 break-all">{p.correo ?? 'Sin correo'}</td>
+                    <td className="px-5 py-3 whitespace-nowrap text-tenue">
+                      {fechaLarga(p.creado_en.slice(0, 10))}
+                    </td>
+                    <td className="px-5 py-3">
+                      {rol === 'super_admin' && p.id !== usuario.id ? (
+                        <select
+                          aria-label={`Rol de ${p.correo ?? p.id}`}
+                          className={`${claseCampo} min-h-9 py-1`}
+                          value={p.rol}
+                          onChange={(e) => cambiarRol(p.id, e.target.value as Rol)}
+                        >
+                          {ROLES.map((r) => (
+                            <option key={r} value={r}>
+                              {NOMBRE_ROL[r]}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        NOMBRE_ROL[p.rol]
+                      )}
+                    </td>
+                  </tr>
+                ))}
+                {visibles.length === 0 && (
+                  <tr>
+                    <td colSpan={3} className="px-5 py-6 text-center text-tenue">
+                      Nadie coincide con la búsqueda.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Tarjeta>
+    </div>
+  )
+}

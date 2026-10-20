@@ -113,3 +113,12 @@ fila, ya probada. Perfil, ocupaciones y lista de empleadores se guardan por clav
 guardados para no pisarse. Sin cuenta, todo queda en el dispositivo (privacidad por defecto, decisión 16). Se pasa a tablas
 propias cuando haga falta compartir con un RCIC o consultar por campo. Aceptar el aviso de privacidad es requisito para
 pedir el enlace y queda registrado con versión y fecha.
+
+### 20. Producto SaaS: roles, barra lateral y garantía de acción (Byron y Claude, 2026-10-20)
+Byron pide un sistema vendible tipo SaaS: acceso con correo y contraseña; roles super admin, admin y usuario (se agrega
+profesional para RCIC aliados); menú en barra lateral; tema claro y oscuro; landing de alta conversión con «Cómo usar»; IA y
+profesionales como ventaja. El rol (qué puede administrar) es independiente del plan (qué funciones usa) y se aplica en la base,
+no en la pantalla. Por ahora: invitados sin cobro, sin RCIC firmado (no se promete en textos), confirmación de correo apagada
+hasta el lanzamiento, marca provisional y dirección de Vercel. Garantía propuesta (pendiente de aprobar y de revisión legal):
+14 días, 100 % del pago, si completó las 4 tareas de arranque; no cubre resultados de visa ni empleo, tarifas de terceros ni
+reembolsos pasados los 14 días salvo error de cobro o falla grave nuestra.
