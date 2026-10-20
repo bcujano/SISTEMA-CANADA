@@ -15,6 +15,7 @@ import type { ArchivoDemanda, ArchivoEmpleadores } from '@/lib/ingesta/tipos'
 import demanda from '../../public/datos/demanda.json'
 import empleadores from '../../public/datos/empleadores.json'
 import { autorizar, type Falla, falla, registrarUso, usadasHoy } from './acceso'
+import { clienteClaude, detalleError } from './modelo'
 import { leerRondas } from './rondas'
 
 const MODELO = process.env.ASISTENTE_MODELO || 'claude-opus-5-5'
@@ -84,8 +85,11 @@ export async function generarEstrategia(token: string): Promise<Resultado> {
       return falla(429, 'Hay mucha demanda en este momento. Intenta de nuevo en un minuto.')
     }
     if (e instanceof Anthropic.APIError) {
-      console.error('estrategia: error del proveedor', e.status)
-      return falla(502, 'No pudimos armar tu estrategia. Intenta de nuevo en unos minutos.')
+      console.error('estrategia: error del proveedor', detalleError(e))
+      return falla(
+        502,
+        `No pudimos armar tu estrategia. Intenta de nuevo en unos minutos. (${detalleError(e)})`,
+      )
     }
     console.error('estrategia: respuesta no válida', e instanceof Error ? e.message : e)
     return falla(502, 'La respuesta no salió completa. Intenta de nuevo.')
@@ -94,19 +98,17 @@ export async function generarEstrategia(token: string): Promise<Resultado> {
 
 /** Pide la estrategia y la valida; si el JSON no sirve, un segundo intento con el motivo del fallo. */
 async function pedir(pedido: string) {
-  const claude = new Anthropic()
+  const claude = clienteClaude()
   let entrada = 0
   let salida = 0
   let aviso = ''
   for (let intento = 0; intento < 2; intento++) {
-    const r = await claude.beta.messages
+    const r = await claude.messages
       .stream({
         model: MODELO,
         max_tokens: 16000,
         thinking: { type: 'adaptive' },
         output_config: { effort: 'medium' },
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
         system: [
           { type: 'text', text: INSTRUCCIONES, cache_control: { type: 'ephemeral' } },
           { type: 'text', text: INSTRUCCIONES_ESTRATEGIA, cache_control: { type: 'ephemeral' } },
