@@ -26,6 +26,8 @@ Canadá. Dueño y primer usuario: Byron Cujano.
 - TypeScript estricto, zod en los bordes, archivos de 300 líneas como máximo, nombres y comentarios en español.
 - Biome: comillas simples, sin `;`, 100 columnas, LF. Migraciones append-only en `supabase/migrations/`.
 - Antes de decir «listo»: `pnpm check` y `pnpm build`. Trabajo en rama y PR; nada directo a `main`.
+- **Claude une sus propios PR** (Byron, 2026-10-20): con CI verde, abre el PR y lo une sin pedir que Byron haga clic. Byron no
+  tiene que tocar PR. Nada se sube directo a `main`: el PR es la red de seguridad (CI) y no le cuesta trabajo a Byron.
 
 <!-- AIUDA-CONOCIMIENTO:INICIO (no editar a mano; lo regenera la sincronización) -->
 ## Reglas universales de Aiuda

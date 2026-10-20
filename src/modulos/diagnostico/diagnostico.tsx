@@ -1,18 +1,21 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Ayuda } from '@/components/ui/ayuda'
 import { Lecturas } from '@/components/ui/lecturas'
 import { Aviso, Etiqueta, Tarjeta } from '@/components/ui/primitivos'
 import { lecturasCaminos } from '@/lib/lecturas-caminos'
+import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
 import {
   type FormularioDiagnostico as Datos,
   DIAGNOSTICO_INICIAL,
   diagnosticar,
+  leerPerfil,
 } from '@/lib/perfil-diagnostico'
 import { aPerfilCRS, faltantes } from '@/lib/perfil-formulario'
 import { calcularCRS } from '@/lib/reglas/crs'
+import { EstadoCuenta } from '../cuenta/estado'
 import { Formulario } from '../puntaje/formulario'
 import { Camino } from './camino'
 import { Preguntas } from './preguntas'
@@ -22,7 +25,11 @@ import { Preguntas } from './preguntas'
  * arma el mapa. Nada de lo que la persona escribe sale de su dispositivo.
  */
 export function Diagnostico() {
-  const [datos, setDatos] = useState<Datos>(DIAGNOSTICO_INICIAL)
+  const [datos, setDatos, estado] = useGuardadoCuenta<Datos>(
+    'perfil',
+    DIAGNOSTICO_INICIAL,
+    leerPerfil,
+  )
   const cambiar = (parcial: Partial<Datos>) => setDatos((d) => ({ ...d, ...parcial }))
 
   const pendientes = faltantes(datos)
@@ -43,6 +50,7 @@ export function Diagnostico() {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-start">
       <div className="space-y-4">
+        <EstadoCuenta estado={estado} />
         <Formulario datos={datos} cambiar={cambiar} />
         <Preguntas datos={datos} cambiar={cambiar} />
       </div>

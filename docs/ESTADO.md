@@ -19,21 +19,41 @@ Actualizado: 2026-10-18 (segunda sesión).
   queda «cumple», «falta» (con el paso) o «falta el dato» (con la pregunta exacta); nada se supone. Mapa de caminos
   ordenado y lecturas (vías que cumples, a un paso, el paso que más vías abre, preguntas pendientes). Pantalla
   `/diagnostico` en el navegador, enlazada desde el menú y el inicio.
+- **Datos oficiales conectados (`pnpm ingesta`):** lista de empleadores con LMIA positivo (4 trimestres, ~31.900
+  empleadores) y avisos del Job Bank (3 meses, ~50.000 avisos por mes) desde open.canada.ca. Pantallas: `/empleadores`
+  (prospección: filtros por ocupación, provincia, ciudad, corriente, TEER y recurrencia; lista de seguimiento por etapas
+  con descarga a Excel; borrador de primer mensaje) y `/mercado` (panel de demanda por ocupación, provincia y ciudad,
+  salarios por hora y tendencia). Las ocupaciones elegidas se comparten entre pantallas («mi perfil»). Action semanal
+  `datos-oficiales.yml` que abre PR con los datos nuevos. Detalle en `docs/investigacion/fuentes-oficiales.md`.
+- **Cuentas (código listo, falta conectarlas):** ingreso sin contraseña con enlace al correo (`/ingresar`, `/auth/callback`,
+  `/cuenta`), aviso de privacidad borrador (`/privacidad`) con consentimiento versionado en `perfiles.consentimientos`, y
+  guardado en la cuenta de perfil, ocupaciones y lista de empleadores dentro de `casos.datos` (sin tabla nueva). Sin las
+  variables de Supabase todo sigue funcionando en el dispositivo y el menú oculta «Ingresar». Al salir se borran los datos
+  del dispositivo. **No probado contra el Supabase real** (faltan las variables); probado con un cliente simulado y con
+  seguridad por fila en Postgres embebido.
 - **Skills `aiuda-*`** copiados a `.claude/skills/` con `consumo/sincronizar.sh` del centro (main `7b649ee`).
 - **Pantallas:** inicio con últimas rondas, calculadora `/puntaje` (CRS + cuenta + lecturas + escalera + FSW + fondos),
   radar `/radar`, diagnóstico `/diagnostico`, aviso legal. Revisadas en 375 px y 1440 px, claro y oscuro, sin desbordes.
-- 43 pruebas en verde (12 de programas: del doctorado a «sin título ni inglés»), incluida la prueba de migraciones
+- 71 pruebas en verde (12 de programas, 22 de ingesta, filtros y prospección, 6 de cuentas y seguridad por fila: del doctorado a «sin título ni inglés»), incluida la prueba de migraciones
   con seguridad por fila (`tests/migraciones.test.ts`, Postgres embebido) y la que falla si aparece una llave.
 
 ## Sigue
 1. **Byron:** crear el proyecto de Supabase (gratis) y conectar el repo a Vercel (Hobby, gratis mientras solo lo usa
    Byron). Con eso: login, guardar el caso y primera publicación.
-2. Autenticación (correo con enlace mágico) y guardado de evaluaciones (incluye guardar el diagnóstico).
+2. **Byron, para activar las cuentas:** (a) aplicar `supabase/migrations/0001_base.sql` en el SQL Editor del proyecto
+   `sistema-canada` de Supabase; (b) en Vercel poner `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`;
+   (c) en Supabase → Authentication → URL Configuration: Site URL = la dirección de Vercel y Redirect URLs con
+   `https://<dirección>/**` y `http://localhost:3100/**`. Luego: probar el ingreso de punta a punta. Antes de usuarios
+   reales: correo propio (SMTP) porque el de Supabase tiene un tope muy bajo de envíos; borrar mis datos (requiere ruta
+   de servidor); definir `NEXT_PUBLIC_CONTACTO`; revisión legal del aviso de privacidad.
 3. Ingesta programada de rondas a la tabla `rondas` (n8n o cron) y alertas por correo.
-4. Diagnóstico, segunda parte: corrientes de las 11 provincias con PNP (empezar por las que aceptan TEER 4 y 5),
+4. Conectar más datos oficiales: salarios y perspectivas por NOC y región, estadísticas LMIA, tiempos de proceso de
+   IRCC, datos abiertos de residentes permanentes, Gaceta de Canadá y noticias de IRCC (feeds), y las corrientes de cada
+   provincia. Cruzar demanda y empleadores con el perfil guardado de cada persona.
+5. Diagnóstico, segunda parte: corrientes de las 11 provincias con PNP (empezar por las que aceptan TEER 4 y 5),
    Quebec, permiso con LMIA y movilidad francófona; edad por país en Experiencia Internacional para el resto de
    países (hoy solo Chile y Costa Rica, los únicos de Latinoamérica en la lista oficial); IA que explica el mapa.
-5. Unir a `main` el PR de `bcujano/aiuda-conocimiento` (rama `claude/sistema-canada-conocimiento`); lo puede abrir
+6. Unir a `main` el PR de `bcujano/aiuda-conocimiento` (rama `claude/sistema-canada-conocimiento`); lo puede abrir
    Claude si Byron lo pide.
 
 ## Cómo trabajar (lo que una sesión nueva necesita saber)
@@ -52,6 +72,10 @@ Actualizado: 2026-10-18 (segunda sesión).
 - Los skills `aiuda-*` se actualizan corriendo `consumo/sincronizar.sh /ruta/a/este/repo` desde un clon del centro.
 
 ## Abierto
+- **El repositorio es público** (`visibility: public`) y su rama por defecto sigue siendo `claude/blissful-thompson-j966fw`, no
+  `main`. Recomendación: pasarlo a privado (Vercel Hobby funciona con repos privados) y poner `main` como rama por defecto
+  (GitHub → Settings → General → Danger Zone → Change visibility; Settings → Branches → Default branch). Vercel usa la rama por
+  defecto como producción. Hasta entonces no se escriben datos personales en el repo.
 - Factor de salario alto del 3-nov-2026: la lista oficial de ocupaciones y la mediana aún no están publicadas en
   canada.ca (fuentes secundarias citan 30,77 dólares canadienses por hora); queda fuera del cálculo hasta verificarlo.
 - Contrastar los casos dorados del CRS con la calculadora oficial de IRCC.

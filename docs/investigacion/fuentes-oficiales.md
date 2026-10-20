@@ -2,6 +2,23 @@
 
 Leído el 2026-10-18. «Verificado» = se leyó la fuente oficial ese día. «Sin verificar» = solo fuentes secundarias.
 
+## Datos abiertos ya conectados (verificado 2026-10-19, `pnpm ingesta`)
+
+La API CKAN de `open.canada.ca/data/api/3/action/package_show?id=<id>` **sí responde desde el contenedor** y los
+archivos se descargan sin problema (a diferencia de canada.ca con `curl`). `scripts/ingesta/ejecutar.ts` los lee,
+valida y escribe `public/datos/*.json`; una Action semanal (`.github/workflows/datos-oficiales.yml`) abre PR con la
+diferencia. Licencia: Gobierno Abierto – Canadá.
+
+| Conjunto (id CKAN) | Qué trae | Notas |
+|---|---|---|
+| Empleadores con LMIA positivo, TFWP (`90fed587-1364-4f33-a9ee-208181dc0b97`) | Por trimestre (XLSX): provincia, corriente, **empleador**, dirección con código postal, ocupación NOC 2021, LMIA y puestos aprobados | 4 trimestres (2025T2–2026T1): ~31.900 empleadores únicos. **No trae contacto ni sitio web**. Las columnas se ubican por nombre y el script falla si cambian |
+| Avisos del Job Bank (`ea639e28-c0fc-48bf-b5dd-b8899bd43072`) | Mensual (TSV en **UTF-16**, ~50.000 avisos): NOC 2021, provincia, ciudad, vacantes, tipo de empleo, salario | **No trae el nombre del empleador** (anonimizado): sirve para demanda y salarios, no para prospectar. Los 3 meses más recientes se resumen por ocupación |
+| Salarios (`adad580f-76b0-4502-bd05-20c125de9116`) | Salario mínimo, mediano y máximo por NOC y región | Por conectar (el factor de salario alto del 3-nov-2026 lo necesita) |
+| Perspectivas de empleo a 3 años (`b0e112e9-cf53-4e79-8838-23cd98debe5b`) | Perspectiva por NOC 2021 y región (XLSX, anual; última 2025–2027) | Por conectar |
+| Estadísticas LMIA (`e8745429-21e7-4a73-b3f5-90a779b78d1e`, `76defa14-473e-41e2-abfa-60021c4d934b`) | Solicitudes y aprobaciones por ocupación y región | Por conectar |
+
+El TEER de una ocupación NOC 2021 es el segundo dígito de su código de 5 dígitos.
+
 ## Datos estructurados (sin IA)
 
 | Fuente | Qué trae | Estado |

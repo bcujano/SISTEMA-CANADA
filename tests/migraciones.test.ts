@@ -59,4 +59,24 @@ describe('migraciones y seguridad por fila', () => {
       ),
     ).rejects.toThrow()
   })
+
+  it('cada persona guarda sus datos en su caso y no puede tocar el de otra', async () => {
+    await comoUsuario(U1, `update public.casos set datos = '{"ocupaciones":["70010"]}'`)
+    const propio = await comoUsuario(U1, 'select datos::text as d from public.casos')
+    expect(propio.rows).toHaveLength(1)
+    expect(JSON.stringify(propio.rows[0])).toContain('70010')
+    // El caso del otro usuario no se ve ni se cambia: la consulta no afecta ninguna fila.
+    const ajeno = await comoUsuario(U2, 'select datos::text as d from public.casos')
+    expect(JSON.stringify(ajeno.rows)).not.toContain('70010')
+  })
+
+  it('cada persona registra su consentimiento en su perfil, no en el de otra', async () => {
+    await comoUsuario(
+      U1,
+      `update public.perfiles set consentimientos = '{"privacidad":{"version":"x"}}'`,
+    )
+    const otro = await comoUsuario(U2, 'select consentimientos::text as d from public.perfiles')
+    expect(otro.rows).toHaveLength(1)
+    expect(JSON.stringify(otro.rows[0])).not.toContain('privacidad')
+  })
 })

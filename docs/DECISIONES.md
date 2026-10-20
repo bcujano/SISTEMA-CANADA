@@ -100,3 +100,16 @@ El mapa de caminos ordena por estado (cumples, falta un dato, pasos que faltan) 
 no hay dato oficial que la respalde. Un campo que la persona deja vacío llega al motor como «no lo dijo» y se convierte
 en la pregunta exacta, nunca en un supuesto. Las vías que no aplican (por ejemplo, Experiencia Internacional para un
 país sin convenio) se muestran cerradas, con el porqué.
+
+### 18. Datos oficiales como archivos hasta tener base de datos (Claude, 2026-10-19)
+Mientras no exista el proyecto de Supabase, los datos oficiales procesados viven en `public/datos/*.json` (empleadores
+con LMIA ~8 MB, demanda del Job Bank ~0,5 MB) y las pantallas los leen en el navegador. Una Action semanal los
+actualiza y abre PR, así nada cambia sin revisión. Al pasar a Supabase, la ingesta escribe en tablas y los archivos se
+retiran. Costo cero. Las listas de prospección y las ocupaciones elegidas se guardan por ahora en el navegador.
+
+### 19. Cuentas desde el navegador, datos en `casos.datos` (Claude, 2026-10-20)
+Las cuentas usan Supabase Auth con enlace por correo y la llave pública; lo que cada persona ve lo decide la seguridad por
+fila, ya probada. Perfil, ocupaciones y lista de empleadores se guardan por clave en `casos.datos` (JSON) con cola de
+guardados para no pisarse. Sin cuenta, todo queda en el dispositivo (privacidad por defecto, decisión 16). Se pasa a tablas
+propias cuando haga falta compartir con un RCIC o consultar por campo. Aceptar el aviso de privacidad es requisito para
+pedir el enlace y queda registrado con versión y fecha.

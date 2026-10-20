@@ -1,0 +1,43 @@
+import type { Metadata } from 'next'
+import { MARCA } from '@/lib/marca'
+import { VERSION_PRIVACIDAD } from '@/lib/privacidad'
+
+export const metadata: Metadata = { title: 'Aviso de privacidad' }
+
+// Borrador: lo revisa un abogado antes de cobrar (PLAN §6). El correo de contacto lo define Byron.
+const CONTACTO = process.env.NEXT_PUBLIC_CONTACTO
+
+export default function Privacidad() {
+  return (
+    <article className="mx-auto max-w-2xl space-y-5 px-4 py-12 text-sm leading-relaxed sm:px-6">
+      <h1 className="font-display text-4xl font-semibold tracking-tight">Aviso de privacidad</h1>
+      <p className="text-tenue">Versión {VERSION_PRIVACIDAD}.</p>
+      <h2 className="font-display text-xl font-semibold">Qué guardamos</h2>
+      <p>
+        Si usas {MARCA} sin cuenta, lo que escribes se queda en tu dispositivo y no lo recibimos. Si
+        creas una cuenta, guardamos tu correo y lo que escribes para armar tu plan: tu perfil (edad,
+        estudios, idiomas, experiencia, ahorros y datos de tu familia que decidas escribir), tus
+        ocupaciones y tu lista de empleadores con tus notas. También guardamos la fecha en que
+        aceptaste este aviso.
+      </p>
+      <p>No te pedimos pasaporte, documentos ni datos de pago en esta etapa.</p>
+      <h2 className="font-display text-xl font-semibold">Para qué lo usamos</h2>
+      <p>
+        Solo para mostrarte tu plan y que lo retomes desde cualquier dispositivo. No vendemos tus
+        datos ni los usamos para publicidad.
+      </p>
+      <h2 className="font-display text-xl font-semibold">Dónde y por cuánto tiempo</h2>
+      <p>
+        Los datos se guardan con un proveedor de almacenamiento en la nube, con acceso restringido:
+        cada persona solo puede ver lo suyo. Los conservamos mientras tengas cuenta y los borramos
+        cuando lo pidas.
+      </p>
+      <h2 className="font-display text-xl font-semibold">Tus derechos</h2>
+      <p>
+        Puedes pedir ver, corregir, llevarte o borrar tus datos, y retirar tu aceptación en
+        cualquier momento (Ley Orgánica de Protección de Datos Personales del Ecuador).
+        {CONTACTO ? ` Escríbenos a ${CONTACTO}.` : ''}
+      </p>
+    </article>
+  )
+}
