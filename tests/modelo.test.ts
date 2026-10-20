@@ -34,6 +34,7 @@ const pedido = {
 
 afterEach(() => {
   vi.unstubAllEnvs()
+  vi.unstubAllGlobals()
   vi.clearAllMocks()
 })
 
@@ -70,5 +71,48 @@ describe('respaldo entre proveedores de IA', () => {
     const { generarTexto } = await import('@/server/modelo')
     await expect(generarTexto(pedido)).rejects.toThrow(/llave/)
     expect(anthropicFalla).not.toHaveBeenCalled()
+  })
+})
+
+describe('Gemini como proveedor', () => {
+  const respuestaGemini = {
+    ok: true,
+    json: async () => ({
+      candidates: [{ content: { parts: [{ text: ' hola ' }] }, finishReason: 'STOP' }],
+      usageMetadata: { promptTokenCount: 5, candidatesTokenCount: 2 },
+    }),
+  }
+
+  it('con datos de clientes no usa Gemini gratis', async () => {
+    vi.stubEnv('ANTHROPIC_API_KEY', '')
+    vi.stubEnv('OPENAI_API_KEY', '')
+    vi.stubEnv('GEMINI_API_KEY', 'g')
+    vi.stubEnv('GEMINI_PAGO', '')
+    const f = vi.fn().mockResolvedValue(respuestaGemini)
+    vi.stubGlobal('fetch', f)
+    const { generarTexto } = await import('@/server/modelo')
+    await expect(generarTexto({ ...pedido, sensible: true })).rejects.toThrow(/llave/)
+    expect(f).not.toHaveBeenCalled()
+  })
+
+  it('con cuenta del equipo responde Gemini', async () => {
+    vi.stubEnv('ANTHROPIC_API_KEY', '')
+    vi.stubEnv('OPENAI_API_KEY', '')
+    vi.stubEnv('GEMINI_API_KEY', 'g')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(respuestaGemini))
+    const { generarTexto } = await import('@/server/modelo')
+    const r = await generarTexto({ ...pedido, sensible: false })
+    expect(r.proveedor).toBe('gemini')
+    expect(r.texto).toBe('hola')
+  })
+
+  it('con cuenta de pago también sirve para clientes', async () => {
+    vi.stubEnv('ANTHROPIC_API_KEY', '')
+    vi.stubEnv('OPENAI_API_KEY', '')
+    vi.stubEnv('GEMINI_API_KEY', 'g')
+    vi.stubEnv('GEMINI_PAGO', '1')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(respuestaGemini))
+    const { generarTexto } = await import('@/server/modelo')
+    expect((await generarTexto({ ...pedido, sensible: true })).proveedor).toBe('gemini')
   })
 })

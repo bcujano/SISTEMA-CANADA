@@ -57,7 +57,7 @@ Actualizado: 2026-10-18 (segunda sesión).
 - **Todo conectado (2026-10-20):** «Empieza aquí» arranca con contar la historia y armar la estrategia (6 pasos); cinta de
   «siguiente paso» en cada pantalla; desde cada ruta de la estrategia se cargan sus ocupaciones en Empleadores y Mercado; el
   asistente ve la historia y la última estrategia; «Mis caminos» invita a armar la estrategia. Barra lateral más compacta (13 rem).
-- **IA con respaldo:** `server/modelo.ts` prueba Anthropic y, si falla, OpenAI (`OPENAI_API_KEY`, `OPENAI_MODELO` = gpt-4.1); el error muestra el motivo del proveedor. La búsqueda oficial y el modelo principal solo en Anthropic. Probado con proveedores simulados.
+- **IA con respaldo (Anthropic → OpenAI → Gemini, `IA_ORDEN`; Gemini gratis solo con cuentas del equipo salvo `GEMINI_PAGO=1`):** `server/modelo.ts` prueba Anthropic y, si falla, OpenAI (`OPENAI_API_KEY`, `OPENAI_MODELO` = gpt-4.1); el error muestra el motivo del proveedor. La búsqueda oficial y el modelo principal solo en Anthropic. Probado con proveedores simulados.
 - **Arreglo del enlace de recuperación** (`auth/callback` espera `initialize()` y muestra el motivo técnico).
 - **Skills `aiuda-*`** copiados a `.claude/skills/` con `consumo/sincronizar.sh` del centro (main `7b649ee`).
 - **Pantallas:** inicio con últimas rondas, calculadora `/puntaje` (CRS + cuenta + lecturas + escalera + FSW + fondos),

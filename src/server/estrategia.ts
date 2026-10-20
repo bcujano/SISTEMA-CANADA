@@ -13,7 +13,7 @@ import { INSTRUCCIONES_ESTRATEGIA } from '@/lib/estrategia/prompt'
 import type { ArchivoDemanda, ArchivoEmpleadores } from '@/lib/ingesta/tipos'
 import demanda from '../../public/datos/demanda.json'
 import empleadores from '../../public/datos/empleadores.json'
-import { autorizar, type Falla, falla, registrarUso, usadasHoy } from './acceso'
+import { autorizar, esEquipo, type Falla, falla, registrarUso, usadasHoy } from './acceso'
 import { ErrorProveedor, generarTexto } from './modelo'
 import { leerRondas } from './rondas'
 
@@ -55,7 +55,7 @@ export async function generarEstrategia(token: string): Promise<Resultado> {
   const pedido = `${contexto}\n\nHISTORIA DE LA PERSONA (con sus palabras)\n${texto}\n\nEscribe la estrategia en el formato JSON indicado.`
 
   try {
-    const { ia, entrada, salida, modelo } = await pedir(pedido)
+    const { ia, entrada, salida, modelo } = await pedir(pedido, esEquipo(acceso.rol))
     const estrategia = conEvidencia(
       ia,
       empleadores as unknown as ArchivoEmpleadores,
@@ -91,7 +91,7 @@ export async function generarEstrategia(token: string): Promise<Resultado> {
 }
 
 /** Pide la estrategia y la valida; si el JSON no sirve, un segundo intento con el motivo del fallo. */
-async function pedir(pedido: string) {
+async function pedir(pedido: string, delEquipo: boolean) {
   let entrada = 0
   let salida = 0
   let aviso = ''
@@ -101,6 +101,7 @@ async function pedir(pedido: string) {
       sistema: [INSTRUCCIONES, INSTRUCCIONES_ESTRATEGIA],
       mensajes: [{ role: 'user', content: aviso ? `${pedido}\n\n${aviso}` : pedido }],
       maxTokens: 16000,
+      sensible: !delEquipo,
     })
     entrada += r.entrada
     salida += r.salida
