@@ -46,3 +46,31 @@ describe('formato de fechas oficiales', async () => {
     expect(fechaInglesa('sin fecha')).toBe('sin fecha')
   })
 })
+
+// Caso real del feed: dos rondas el mismo día, 91a y 91b (30-may-2018). Antes del arreglo, el feed
+// completo fallaba por esas dos filas y el radar no mostraba nada.
+describe('rondas con sufijo en el número', () => {
+  const fila = (n: string, nombre: string, corte: string) => ({
+    drawNumber: n,
+    drawDate: '2018-05-30',
+    drawName: nombre,
+    drawSize: '200',
+    drawCRS: corte,
+  })
+  const rondas = leerFeed({
+    rounds: [
+      fila('90', 'No Program Specified', '440'),
+      fila('91a', 'Federal Skilled Trades', '288'),
+      fila('91b', 'Provincial Nominee Program', '902'),
+    ],
+  })
+
+  it('las acepta y las ordena de la más nueva a la más vieja', () => {
+    expect(rondas.map((r) => r.etiqueta)).toEqual(['91b', '91a', '90'])
+    expect(rondas[0]?.numero).toBe(91)
+  })
+
+  it('sigue rechazando un número que no es número de ronda', () => {
+    expect(() => leerFeed({ rounds: [fila('abc', 'x', '1')] })).toThrow()
+  })
+})

@@ -12,8 +12,17 @@ const numero = z
   .transform((v) => Number(String(v).replace(/,/g, '').trim()))
   .pipe(z.number().finite())
 
+/**
+ * Número de ronda. IRCC publicó dos rondas el mismo día con sufijo (91a y 91b, 30-may-2018): el
+ * número es la parte numérica y la etiqueta conserva el texto tal como la publica IRCC.
+ */
+const numeroDeRonda = z
+  .union([z.string(), z.number()])
+  .transform((v) => String(v).trim())
+  .pipe(z.string().regex(/^\d+[a-z]?$/i))
+
 const RondaCruda = z.object({
-  drawNumber: numero,
+  drawNumber: numeroDeRonda,
   drawDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   drawName: z.string(),
   drawSize: numero,
@@ -53,6 +62,8 @@ export type TramoDistribucion = { desde: number; hasta: number; candidatos: numb
 
 export type Ronda = {
   numero: number
+  /** Número tal como lo publica IRCC (casi siempre igual al número; «91a» y «91b» en 2018). */
+  etiqueta: string
   fecha: string
   categoria: string
   invitaciones: number
@@ -83,7 +94,8 @@ export function leerFeed(json: unknown): Ronda[] {
         return candidatos === null ? [] : [{ desde: t.desde, hasta: t.hasta, candidatos }]
       })
       return {
-        numero: r.drawNumber,
+        numero: Number.parseInt(r.drawNumber, 10),
+        etiqueta: r.drawNumber,
         fecha: r.drawDate,
         categoria: r.drawName.trim(),
         invitaciones: r.drawSize,
@@ -96,7 +108,7 @@ export function leerFeed(json: unknown): Ronda[] {
         },
       }
     })
-    .sort((a, b) => b.numero - a.numero)
+    .sort((a, b) => b.numero - a.numero || b.etiqueta.localeCompare(a.etiqueta))
 }
 
 /** Nombre de la categoría en español; lo que no se reconoce queda tal cual lo publica IRCC. */

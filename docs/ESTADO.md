@@ -31,10 +31,14 @@ Actualizado: 2026-10-18 (segunda sesión).
   variables de Supabase todo sigue funcionando en el dispositivo y el menú oculta «Ingresar». Al salir se borran los datos
   del dispositivo. **No probado contra el Supabase real** (faltan las variables); probado con un cliente simulado y con
   seguridad por fila en Postgres embebido.
+- **Radar arreglado en producción (2026-10-20):** el feed oficial trae dos rondas con sufijo (91a y 91b, 30-may-2018) y la
+  validación rechazaba todo el feed, así que el radar salía vacío en Vercel (el archivo de prueba solo tenía 2 rondas limpias).
+  Ahora se aceptan (`etiqueta` conserva «91b»), el radar usa una copia validada (`public/datos/rondas.json`, 451 rondas) si IRCC
+  no responde y lo dice en pantalla con la fecha de la copia. La Action semanal actualiza la copia.
 - **Skills `aiuda-*`** copiados a `.claude/skills/` con `consumo/sincronizar.sh` del centro (main `7b649ee`).
 - **Pantallas:** inicio con últimas rondas, calculadora `/puntaje` (CRS + cuenta + lecturas + escalera + FSW + fondos),
   radar `/radar`, diagnóstico `/diagnostico`, aviso legal. Revisadas en 375 px y 1440 px, claro y oscuro, sin desbordes.
-- 71 pruebas en verde (12 de programas, 22 de ingesta, filtros y prospección, 6 de cuentas y seguridad por fila: del doctorado a «sin título ni inglés»), incluida la prueba de migraciones
+- 75 pruebas en verde (12 de programas, 22 de ingesta, filtros y prospección, 6 de cuentas y seguridad por fila: del doctorado a «sin título ni inglés»), incluida la prueba de migraciones
   con seguridad por fila (`tests/migraciones.test.ts`, Postgres embebido) y la que falla si aparece una llave.
 
 ## Sigue

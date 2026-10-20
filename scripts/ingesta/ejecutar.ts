@@ -8,6 +8,7 @@ import { readSheet } from 'read-excel-file/node'
 import { agregarDemanda, leerAvisos } from '../../src/lib/ingesta/job-bank.ts'
 import { agruparEmpleadores, filaDeCeldas, ubicarColumnas } from '../../src/lib/ingesta/lmia.ts'
 import type { ArchivoDemanda, ArchivoEmpleadores, FuenteDato } from '../../src/lib/ingesta/tipos.ts'
+import { leerFeed } from '../../src/lib/rondas.ts'
 
 const CKAN = 'https://open.canada.ca/data/api/3/action/package_show?id='
 const PAQUETES = {
@@ -118,12 +119,38 @@ async function demanda() {
   return salida
 }
 
+/** Copia validada del feed oficial de rondas: respaldo del radar si IRCC no responde. */
+async function rondas() {
+  const url = 'https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json'
+  const r = await fetch(url, {
+    headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(60_000),
+  })
+  if (!r.ok) throw new Error(`IRCC respondió ${r.status}`)
+  const lista = leerFeed(await r.json())
+  if (lista.length === 0) throw new Error('El feed de rondas llegó vacío')
+  return { fuente: url, leido_en: new Date().toISOString(), rondas: lista }
+}
+
 await mkdir(SALIDA, { recursive: true })
 const solo = process.argv[2]
 if (!solo || solo === 'empleadores') {
   const e = await empleadores()
   await writeFile(join(SALIDA, 'empleadores.json'), JSON.stringify(e))
   console.log(`empleadores.json: ${e.empleadores.length} empleadores`)
+}
+if (!solo || solo === 'rondas') {
+  try {
+    const r = await rondas()
+    await writeFile(join(SALIDA, 'rondas.json'), JSON.stringify(r))
+    console.log(`rondas.json: ${r.rondas.length} rondas, la última #${r.rondas[0]?.numero}`)
+  } catch (e) {
+    // Si IRCC no responde se conserva la copia anterior; no se detienen las demás lecturas.
+    console.warn(
+      `rondas: no se pudo leer (${e instanceof Error ? e.message : e}); se conserva la copia`,
+    )
+    if (solo === 'rondas') process.exitCode = 1
+  }
 }
 if (!solo || solo === 'demanda') {
   const d = await demanda()

@@ -63,7 +63,12 @@ export default async function Inicio() {
             <Etiqueta>
               Últimas rondas de Express Entry <Ayuda termino="ronda" />
             </Etiqueta>
-            <span className="text-xs text-tenue">Fuente: IRCC</span>
+            <span className="text-xs text-tenue">
+              Fuente: IRCC
+              {lectura.ok && lectura.origen === 'copia'
+                ? ` · copia del ${fechaLarga(lectura.leido_en.slice(0, 10))}`
+                : ''}
+            </span>
           </div>
           {ultimas.length === 0 ? (
             <p className="mt-6 text-sm text-tenue">
@@ -73,7 +78,7 @@ export default async function Inicio() {
           ) : (
             <ul className="mt-4 divide-y divide-borde">
               {ultimas.map((r) => (
-                <li key={r.numero} className="flex items-baseline justify-between gap-4 py-4">
+                <li key={r.etiqueta} className="flex items-baseline justify-between gap-4 py-4">
                   <div>
                     <p className="font-medium">{categoriaEnEspanol(r.categoria)}</p>
                     <p className="text-sm text-tenue">
