@@ -4,18 +4,8 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { Boton, Tarjeta } from '@/components/ui/primitivos'
 import { olvidarCasos } from '@/lib/nube/caso'
+import { CLAVES_LOCALES } from '@/lib/nube/claves-locales'
 import { type Rol, useSesion } from '@/lib/nube/sesion'
-
-/** Claves que este sistema guarda en el dispositivo; se borran al salir para no dejar datos en un equipo ajeno. */
-const CLAVES_LOCALES = [
-  'perfil',
-  'ocupaciones',
-  'prospectos',
-  'consentimiento',
-  'consentimiento_asistente',
-  'historia',
-  'tablero',
-]
 
 const NOMBRE_ROL: Record<Rol, string> = {
   super_admin: 'Super administrador',

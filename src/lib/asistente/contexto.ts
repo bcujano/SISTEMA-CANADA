@@ -1,3 +1,5 @@
+import type { Estrategia } from '../estrategia/esquema'
+import { historiaComoTexto, leerHistoria } from '../estrategia/historia'
 import { diagnosticar, leerPerfil } from '../perfil-diagnostico'
 import { aPerfilCRS, faltantes } from '../perfil-formulario'
 import { ETAPAS, leerProspectos } from '../prospectos'
@@ -14,7 +16,12 @@ const RONDAS_EN_CONTEXTO = 6
  * Lo que el asistente sabe de la persona: su caso tal como lo guardó y lo que el motor del sistema
  * calcula con él. Los números van aquí, ya calculados, para que el modelo no tenga que inventar ninguno.
  */
-export function contextoDelCaso(datos: DatosCaso, rondas: Ronda[], hoy: string): string {
+export function contextoDelCaso(
+  datos: DatosCaso,
+  rondas: Ronda[],
+  hoy: string,
+  estrategia: Estrategia | null = null,
+): string {
   const lineas: string[] = [`CONTEXTO DE LA PERSONA (fecha de hoy: ${hoy})`]
   const perfil = leerPerfil(datos.perfil)
 
@@ -36,6 +43,26 @@ export function contextoDelCaso(datos: DatosCaso, rondas: Ronda[], hoy: string):
         lineas.push(`- ${c.nombre} [${c.estado}]${pasos ? ` pasos: ${pasos}` : ''}`)
       }
     }
+  }
+
+  const historia = leerHistoria(datos.historia)
+  const textoHistoria = historia ? historiaComoTexto(historia) : ''
+  if (textoHistoria) lineas.push(`Historia de la persona, con sus palabras:\n${textoHistoria}`)
+
+  if (estrategia) {
+    lineas.push(`Estrategia que el sistema ya armó para la persona. Resumen: ${estrategia.resumen}`)
+    for (const r of estrategia.rutas) {
+      const cifras = r.evidencia
+        .map((e) => `NOC ${e.noc}: ${e.empleadores} empleadores con LMIA`)
+        .join('; ')
+      lineas.push(
+        `- Ruta «${r.nombre}» [viabilidad ${r.viabilidad}] primer paso: ${r.primer_paso}${cifras ? ` (${cifras})` : ''}`,
+      )
+    }
+  } else if (textoHistoria) {
+    lineas.push('La persona aún no ha armado su estrategia: sugiérele hacerlo en «Mi estrategia».')
+  } else {
+    lineas.push('La persona aún no ha contado su historia: sugiérele empezar por «Mi estrategia».')
   }
 
   const lista = leerProspectos(datos.prospectos) ?? []

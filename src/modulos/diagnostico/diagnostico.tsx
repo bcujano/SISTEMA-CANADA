@@ -83,6 +83,15 @@ export function Diagnostico() {
               </p>
             </Tarjeta>
             <Lecturas lecturas={resultado.lecturas} />
+            <Tarjeta className="flex flex-wrap items-center justify-between gap-3">
+              <p className="max-w-xs text-sm">
+                <strong>¿Quieres ir más allá del mapa?</strong> Cuenta tu historia y arma una
+                estrategia con todas las puertas, también las poco comunes.
+              </p>
+              <Link href="/estrategia" className="text-sm font-semibold text-acento underline">
+                Armar mi estrategia
+              </Link>
+            </Tarjeta>
             <div className="space-y-4">
               {resultado.caminos.map((c, i) => (
                 <Camino key={c.id} camino={c} abierto={i < 2 && c.estado !== 'cerrado'} />

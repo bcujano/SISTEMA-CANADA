@@ -2,20 +2,14 @@
 
 import { Check } from 'lucide-react'
 import Link from 'next/link'
-import { useMemo } from 'react'
 import { Enlace, Etiqueta, Tarjeta } from '@/components/ui/primitivos'
-import { tareasDeArranque } from '@/lib/empieza'
-import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
-import { DIAGNOSTICO_INICIAL, leerPerfil } from '@/lib/perfil-diagnostico'
-import { leerProspectos, type Prospecto } from '@/lib/prospectos'
 import { EstadoCuenta } from '../cuenta/estado'
 import { AvanceGarantia } from './garantia'
+import { useProgreso } from './usar-progreso'
 
 /** Las tareas de arranque con su avance: la primera sin hacer es el siguiente paso. */
 export function Empieza() {
-  const [perfil, , estado] = useGuardadoCuenta('perfil', DIAGNOSTICO_INICIAL, leerPerfil)
-  const [lista] = useGuardadoCuenta<Prospecto[]>('prospectos', [], leerProspectos)
-  const tareas = useMemo(() => tareasDeArranque(perfil, lista), [perfil, lista])
+  const { tareas, estado } = useProgreso()
   const hechas = tareas.filter((t) => t.hecho).length
   const siguiente = tareas.find((t) => !t.hecho)
 

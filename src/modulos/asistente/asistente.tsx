@@ -12,6 +12,7 @@ import { TextoAsistente } from './texto'
 type Mensaje = { role: 'user' | 'assistant'; content: string }
 
 const SUGERENCIAS = [
+  'Revisa mi estrategia: ¿qué ruta debo atacar primero y qué me falta para que funcione?',
   'Revisa mi caso y dime las tres puertas más rápidas, en orden.',
   '¿Qué vías poco comunes podrían servirme, aunque parezcan raras?',
   '¿Algún tratado de libre comercio o una estructura de empresa me abre una puerta?',

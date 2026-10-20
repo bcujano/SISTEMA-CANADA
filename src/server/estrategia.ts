@@ -4,7 +4,12 @@ import { contextoDelCaso } from '@/lib/asistente/contexto'
 import { INSTRUCCIONES } from '@/lib/asistente/sistema'
 import { type Estrategia, EstrategiaIA } from '@/lib/estrategia/esquema'
 import { conEvidencia } from '@/lib/estrategia/evidencia'
-import { HISTORIA_INICIAL, historiaComoTexto, leerHistoria } from '@/lib/estrategia/historia'
+import {
+  HISTORIA_INICIAL,
+  HISTORIA_MINIMA,
+  historiaComoTexto,
+  leerHistoria,
+} from '@/lib/estrategia/historia'
 import { INSTRUCCIONES_ESTRATEGIA } from '@/lib/estrategia/prompt'
 import type { ArchivoDemanda, ArchivoEmpleadores } from '@/lib/ingesta/tipos'
 import demanda from '../../public/datos/demanda.json'
@@ -14,7 +19,6 @@ import { leerRondas } from './rondas'
 
 const MODELO = process.env.ASISTENTE_MODELO || 'claude-opus-5-5'
 const TOPE_DIARIO = Number(process.env.ESTRATEGIA_TOPE_DIARIO || 3)
-const MINIMO_HISTORIA = 200
 
 export type Resultado =
   | { ok: true; id: string; creado_en: string; estrategia: Estrategia; restantes: number }
@@ -34,7 +38,7 @@ export async function generarEstrategia(token: string): Promise<Resultado> {
 
   const historia = leerHistoria(acceso.datos.historia) ?? HISTORIA_INICIAL
   const texto = historiaComoTexto(historia)
-  if (texto.length < MINIMO_HISTORIA) {
+  if (texto.length < HISTORIA_MINIMA) {
     return falla(400, 'Cuéntanos un poco más de tu historia para poder armar tu estrategia.')
   }
 

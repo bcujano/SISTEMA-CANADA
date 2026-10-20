@@ -20,10 +20,10 @@ export const GRUPOS: { titulo: string; enlaces: Enlace[] }[] = [
     titulo: 'Tu plan',
     enlaces: [
       { href: '/empieza', texto: 'Empieza aquí', Icono: ListChecks },
+      { href: '/estrategia', texto: 'Mi estrategia', Icono: Target },
       { href: '/diagnostico', texto: 'Mis caminos', Icono: Compass },
       { href: '/puntaje', texto: 'Mi puntaje', Icono: Calculator },
       { href: '/empleadores', texto: 'Empleadores', Icono: Building },
-      { href: '/estrategia', texto: 'Mi estrategia', Icono: Target },
       { href: '/asistente', texto: 'Asistente', Icono: Bot },
     ],
   },

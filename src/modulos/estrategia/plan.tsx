@@ -1,4 +1,5 @@
-import { Aviso, Etiqueta, Tarjeta } from '@/components/ui/primitivos'
+import Link from 'next/link'
+import { Aviso, Boton, Etiqueta, Tarjeta } from '@/components/ui/primitivos'
 import type { Estrategia, RutaConEvidencia } from '@/lib/estrategia/esquema'
 import { miles } from '@/lib/formato'
 
@@ -21,7 +22,7 @@ const Lista = ({ titulo, items }: { titulo: string; items: string[] }) =>
     </div>
   )
 
-function Ruta({ r }: { r: RutaConEvidencia }) {
+function Ruta({ r, alUsar }: { r: RutaConEvidencia; alUsar: (nocs: string[]) => void }) {
   const v = VIABILIDAD[r.viabilidad]
   return (
     <Tarjeta className="space-y-4">
@@ -74,6 +75,20 @@ function Ruta({ r }: { r: RutaConEvidencia }) {
       <Lista titulo="Riesgos" items={r.riesgos} />
       <Lista titulo="Por verificar en la fuente oficial" items={r.por_verificar} />
       <p className="text-xs text-tenue">Lo valida: {r.valida}</p>
+      {r.evidencia.length > 0 && (
+        <div className="flex flex-wrap gap-2 border-t border-borde pt-4 print:hidden">
+          <Boton onClick={() => alUsar(r.evidencia.map((x) => x.noc))}>
+            Buscar empleadores para esta ruta
+          </Boton>
+          <Link
+            href="/mercado"
+            onClick={() => alUsar(r.evidencia.map((x) => x.noc))}
+            className="inline-flex min-h-11 items-center rounded-xl border border-borde px-5 text-sm font-semibold hover:bg-superficie-2"
+          >
+            Ver el mercado
+          </Link>
+        </div>
+      )}
     </Tarjeta>
   )
 }
@@ -83,11 +98,14 @@ export function Plan({
   e,
   hechas,
   alMarcar,
+  alUsarRuta,
 }: {
   e: Estrategia
   hechas: Record<string, boolean>
   alMarcar: (clave: string, valor: boolean) => void
+  alUsarRuta: (nocs: string[]) => void
 }) {
+  const nombreDe = new Map(e.rutas.map((r) => [r.id, r.nombre]))
   return (
     <div className="space-y-6">
       <Tarjeta>
@@ -113,7 +131,7 @@ export function Plan({
       <section className="space-y-4">
         <h2 className="font-display text-2xl font-semibold">Tus rutas</h2>
         {e.rutas.map((r) => (
-          <Ruta key={r.id} r={r} />
+          <Ruta key={r.id} r={r} alUsar={alUsarRuta} />
         ))}
       </section>
 
@@ -152,6 +170,11 @@ export function Plan({
                       <span className={hechas[clave] ? 'text-tenue line-through' : ''}>
                         <span className="text-sm font-semibold">{t.titulo}</span>
                         <span className="block text-sm text-tenue">{t.detalle}</span>
+                        {t.ruta_id && nombreDe.has(t.ruta_id) && (
+                          <span className="mt-1 inline-block rounded-full bg-superficie-2 px-2 py-0.5 text-xs text-tenue">
+                            Ruta: {nombreDe.get(t.ruta_id)}
+                          </span>
+                        )}
                       </span>
                     </label>
                   </li>

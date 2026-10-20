@@ -3,6 +3,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { z } from 'zod'
 import { contextoDelCaso } from '@/lib/asistente/contexto'
 import { INSTRUCCIONES } from '@/lib/asistente/sistema'
+import { esEstrategia } from '@/lib/estrategia/esquema'
 import { autorizar, type Falla, falla, registrarUso, usadasHoy } from './acceso'
 import { leerRondas } from './rondas'
 
@@ -49,8 +50,22 @@ export async function responder(
     return falla(429, `Llegaste al tope de ${TOPE_DIARIO} consultas de hoy. Mañana se renueva.`)
   }
 
-  const rondas = await leerRondas()
-  const contexto = contextoDelCaso(acceso.datos, rondas.ok ? rondas.rondas : [], acceso.hoy)
+  const [rondas, ultima] = await Promise.all([
+    leerRondas(),
+    acceso.db
+      .from('estrategias')
+      .select('resultado')
+      .order('creado_en', { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  ])
+  const estrategia = esEstrategia(ultima.data?.resultado) ? ultima.data.resultado : null
+  const contexto = contextoDelCaso(
+    acceso.datos,
+    rondas.ok ? rondas.rondas : [],
+    acceso.hoy,
+    estrategia,
+  )
 
   try {
     const { texto, entrada, salida } = await consultar(contexto, mensajes)

@@ -1,3 +1,4 @@
+import { type Historia, historiaLista } from './estrategia/historia'
 import { diagnosticar, type FormularioDiagnostico } from './perfil-diagnostico'
 import { faltantes } from './perfil-formulario'
 import type { Prospecto } from './prospectos'
@@ -21,12 +22,39 @@ export type Tarea = {
   accion: string
 }
 
-export function tareasDeArranque(perfil: FormularioDiagnostico, lista: Prospecto[]): Tarea[] {
+/** Lo que la persona ya hizo fuera de las tareas del perfil: contar su historia y armar su estrategia. */
+export type Avance = { historia: Historia; estrategias: number }
+
+export function tareasDeArranque(
+  perfil: FormularioDiagnostico,
+  lista: Prospecto[],
+  { historia, estrategias }: Avance,
+): Tarea[] {
   const perfilCompleto = faltantes(perfil).length === 0 && perfil.pais !== ''
   const sinDudas =
     perfilCompleto && diagnosticar(perfil).caminos.every((c) => c.estado !== 'falta_dato')
   const contactados = lista.filter((p) => p.etapa !== 'por_contactar' && p.etapa !== 'descartado')
   return [
+    {
+      id: 'historia',
+      titulo: 'Cuéntanos tu historia',
+      detalle:
+        'Quién eres, qué has construido y qué puertas crees que tienes. Es lo que más mejora todo lo demás: con tu historia el sistema arma tu estrategia a medida.',
+      hecho: historiaLista(historia),
+      avance: null,
+      href: '/estrategia',
+      accion: 'Contar mi historia',
+    },
+    {
+      id: 'estrategia',
+      titulo: 'Arma tu estrategia',
+      detalle:
+        'El sistema revisa todas las puertas para tu caso, las cruza con los datos oficiales y te da rutas, un tablero de tareas y lo que debe validar un profesional.',
+      hecho: estrategias > 0,
+      avance: null,
+      href: '/estrategia',
+      accion: 'Armar mi estrategia',
+    },
     {
       id: 'perfil',
       titulo: 'Completa tu perfil',

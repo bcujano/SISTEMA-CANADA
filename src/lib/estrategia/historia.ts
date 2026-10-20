@@ -69,3 +69,8 @@ export const historiaComoTexto = (h: Historia) =>
   SECCIONES_HISTORIA.filter((s) => h[s.id].trim() !== '')
     .map((s) => `## ${s.titulo}\n${h[s.id].trim()}`)
     .join('\n\n')
+
+/** Lo mínimo que hay que contar para que la estrategia tenga de dónde partir. */
+export const HISTORIA_MINIMA = 200
+
+export const historiaLista = (h: Historia) => historiaComoTexto(h).length >= HISTORIA_MINIMA
