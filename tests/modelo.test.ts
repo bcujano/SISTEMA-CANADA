@@ -116,3 +116,15 @@ describe('Gemini como proveedor', () => {
     expect((await generarTexto({ ...pedido, sensible: true })).proveedor).toBe('gemini')
   })
 })
+
+describe('tiempo de los proveedores', () => {
+  it('si ya no queda tiempo, no llama a nadie y lo dice', async () => {
+    vi.stubEnv('ANTHROPIC_API_KEY', 'a')
+    vi.stubEnv('OPENAI_API_KEY', '')
+    const { generarTexto } = await import('@/server/modelo')
+    await expect(generarTexto({ ...pedido, hastaMs: Date.now() + 5_000 })).rejects.toThrow(
+      /sin tiempo/,
+    )
+    expect(anthropicFalla).not.toHaveBeenCalled()
+  })
+})
