@@ -1,6 +1,6 @@
 import { Etiqueta } from '@/components/ui/primitivos'
 
-const PREGUNTAS = [
+export const PREGUNTAS = [
   {
     p: '¿Esto me garantiza la residencia?',
     r: 'No, y desconfía de quien lo prometa. La decide el Gobierno de Canadá. Lo que hacemos es mostrarte todos los caminos posibles para tu perfil, con las reglas oficiales, y ayudarte a moverte más rápido.',

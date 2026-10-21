@@ -9,7 +9,7 @@ export type PersonaAdmin = {
   creado_en: string
   plan: PlanId
   /** Origen y duración con que se concedió el plan, si se cambió en esta pantalla. */
-  opcionPlan?: 'explorar' | 'ruta_invitado' | 'ruta_mes' | 'ruta_anio'
+  opcionPlan?: 'explorar' | 'ruta_invitado' | 'ruta_prueba' | 'ruta_mes' | 'ruta_anio'
 }
 
 export const NOMBRE_ROL: Record<Rol, string> = {
