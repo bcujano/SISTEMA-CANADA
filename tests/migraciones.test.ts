@@ -271,3 +271,43 @@ describe('eventos de medición (0005)', () => {
     expect((await comoUsuario(EQ, 'select id from public.medicion')).rows.length).toBeGreaterThan(0)
   })
 })
+
+describe('ajustes del sitio (0006)', () => {
+  const A1 = '00000000-0000-0000-0000-000000000041'
+  const A2 = '00000000-0000-0000-0000-000000000042'
+  const SA = '00000000-0000-0000-0000-000000000043'
+
+  beforeAll(async () => {
+    await db.exec(`insert into auth.users (id, email) values ('${A1}', 'a1@ejemplo.com'), ('${A2}', 'a2@ejemplo.com'), ('${SA}', 'sa4@ejemplo.com');
+      update public.perfiles set rol = 'admin' where id = '${A2}';
+      update public.perfiles set rol = 'super_admin' where id = '${SA}'`)
+  })
+
+  it('solo el super admin escribe un ajuste; todos lo leen', async () => {
+    await expect(
+      ejecutarComo(
+        A1,
+        `insert into public.ajustes_sitio (clave, valor) values ('tema_landing', 'karl')`,
+      ),
+    ).rejects.toThrow()
+    await expect(
+      ejecutarComo(
+        A2,
+        `insert into public.ajustes_sitio (clave, valor) values ('tema_landing', 'karl')`,
+      ),
+    ).rejects.toThrow()
+    await ejecutarComo(
+      SA,
+      `insert into public.ajustes_sitio (clave, valor) values ('tema_landing', 'karl')`,
+    )
+    expect((await comoUsuario(A1, 'select valor from public.ajustes_sitio')).rows).toHaveLength(1)
+  })
+
+  it('un admin no puede cambiar un ajuste existente', async () => {
+    const r = await comoUsuario(
+      A2,
+      `update public.ajustes_sitio set valor = 'otro' where clave = 'tema_landing' returning clave`,
+    )
+    expect(r.rows).toHaveLength(0)
+  })
+})

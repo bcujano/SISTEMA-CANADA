@@ -7,7 +7,7 @@ import { fechaLarga } from '@/lib/formato'
 import { registrar } from '@/lib/medicion/registrar'
 import { esRol, type Rol, useSesion } from '@/lib/nube/sesion'
 
-type OpcionPlan = 'explorar' | 'ruta_invitado' | 'ruta_mes' | 'ruta_anio'
+type OpcionPlan = 'explorar' | 'ruta_invitado' | 'ruta_prueba' | 'ruta_mes' | 'ruta_anio'
 
 /** Qué plan, de qué origen y por cuántos meses se concede. Un invitado no vence; un pago sí. */
 const OPCIONES_PLAN: Record<
@@ -16,6 +16,7 @@ const OPCIONES_PLAN: Record<
 > = {
   explorar: { plan: 'explorar', origen: 'invitado', meses: null },
   ruta_invitado: { plan: 'ruta', origen: 'invitado', meses: null },
+  ruta_prueba: { plan: 'ruta', origen: 'invitado', meses: 1 },
   ruta_mes: { plan: 'ruta', origen: 'pago', meses: 1 },
   ruta_anio: { plan: 'ruta', origen: 'pago', meses: 12 },
 }
@@ -74,7 +75,8 @@ export function Personas() {
       {
         usuario_id: id,
         plan: nuevo,
-        origen: 'invitado',
+        origen,
+        vence_en: vence,
         actualizado_en: new Date().toISOString(),
       },
       { onConflict: 'usuario_id' },
@@ -153,7 +155,8 @@ export function Personas() {
                         onChange={(e) => cambiarPlan(p.id, e.target.value as OpcionPlan)}
                       >
                         <option value="explorar">Explorar</option>
-                        <option value="ruta_invitado">Ruta (invitado, sin cobro)</option>
+                        <option value="ruta_invitado">Ruta (invitado, sin fecha)</option>
+                        <option value="ruta_prueba">Ruta (invitado, 30 días de prueba)</option>
                         <option value="ruta_mes">Ruta (pagó 1 mes)</option>
                         <option value="ruta_anio">Ruta (pagó 1 año)</option>
                       </select>

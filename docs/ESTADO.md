@@ -60,7 +60,8 @@ Actualizado: 2026-10-18 (segunda sesión).
 - **Medición para anuncios (2026-10-21):** tabla `medicion` (`0005_medicion.sql`, cualquiera registra, solo el equipo lee; sin correo ni IP),
   fuente de la primera visita (utm y fbclid), eventos de vista, clic, registro, pasos de «Empieza aquí», estrategia, asistente y pago;
   píxel de Meta con permiso (`NEXT_PUBLIC_META_PIXEL_ID`); panel `/admin/embudo` con embudo y tabla por campaña. Cobro manual de los
-  primeros usuarios con plan pagado y vencimiento (`docs/COBRO-INICIAL.md`). `docs/TEMAS.md`: hoja para recibir los diseños.
+  primeros usuarios con plan pagado y vencimiento (`docs/COBRO-INICIAL.md`). `docs/design.md`: hoja donde Byron pega hasta 10 diseños.
+- **Diseños de la página de inicio (2026-10-21):** registro `src/temas/` (arce-sobrio y karl-canada), elección en `/admin/tema` (`0006_ajustes_sitio.sql`, solo el super admin escribe), vista previa en `/vista-previa/<id>`; la landing Karl es SVG propio, scroll con avión de papel y respeta «reducir movimiento». Corregido: el plan «pagó» ahora guarda el vencimiento.
 - **Estrategia más rápida:** Sonnet por defecto (`ESTRATEGIA_MODELO`), esfuerzo bajo, tope de 170 s por proveedor y 280 s en total, cronómetro en pantalla; una respuesta cortada no se reintenta.
 - **IA con respaldo (Anthropic → OpenAI → Gemini, `IA_ORDEN`; Gemini gratis solo con cuentas del equipo salvo `GEMINI_PAGO=1`):** `server/modelo.ts` prueba Anthropic y, si falla, OpenAI (`OPENAI_API_KEY`, `OPENAI_MODELO` = gpt-4.1); el error muestra el motivo del proveedor. La búsqueda oficial y el modelo principal solo en Anthropic. Probado con proveedores simulados.
 - **Arreglo del enlace de recuperación** (`auth/callback` espera `initialize()` y muestra el motivo técnico).
