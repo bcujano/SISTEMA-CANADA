@@ -37,7 +37,7 @@ export function SelectorTema() {
   }
 
   return (
-    <fieldset className="flex rounded-xl border border-borde bg-superficie-2 p-1">
+    <fieldset className="selector-modo flex rounded-xl border border-borde bg-superficie-2 p-1">
       <legend className="sr-only">Tema de color</legend>
       {OPCIONES.map(({ tema: t, texto, Icono }) => (
         <button
