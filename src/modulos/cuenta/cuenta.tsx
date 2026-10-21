@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { Boton, Tarjeta } from '@/components/ui/primitivos'
+import { fechaLarga } from '@/lib/formato'
 import { olvidarCasos } from '@/lib/nube/caso'
 import { CLAVES_LOCALES } from '@/lib/nube/claves-locales'
 import { type Rol, useSesion } from '@/lib/nube/sesion'
@@ -25,12 +26,17 @@ export function Cuenta() {
     if (!cliente || !usuario) return
     cliente
       .from('suscripciones')
-      .select('plan, origen')
+      .select('plan, origen, vence_en')
       .eq('usuario_id', usuario.id)
       .maybeSingle()
       .then(({ data }) => {
         const nombre = NOMBRE_PLAN[data?.plan ?? 'explorar'] ?? 'Explorar'
-        setPlan(data?.origen === 'invitado' ? `${nombre} (invitación, sin cobro)` : nombre)
+        const vence = data?.vence_en
+          ? ` · vigente hasta el ${fechaLarga(String(data.vence_en).slice(0, 10))}`
+          : ''
+        setPlan(
+          data?.origen === 'invitado' ? `${nombre} (invitación, sin cobro)` : `${nombre}${vence}`,
+        )
       })
   }, [cliente, usuario])
 

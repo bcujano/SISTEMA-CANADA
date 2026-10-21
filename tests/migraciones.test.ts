@@ -229,3 +229,45 @@ describe('estrategias (0004)', () => {
     ).rejects.toThrow()
   })
 })
+
+describe('eventos de medición (0005)', () => {
+  const V1 = '00000000-0000-0000-0000-000000000031'
+  const V2 = '00000000-0000-0000-0000-000000000032'
+  const EQ = '00000000-0000-0000-0000-000000000033'
+
+  beforeAll(async () => {
+    await db.exec(`insert into auth.users (id, email) values ('${V1}', 'v1@ejemplo.com'), ('${V2}', 'v2@ejemplo.com'), ('${EQ}', 'eq3@ejemplo.com');
+      update public.perfiles set rol = 'admin' where id = '${EQ}'`)
+  })
+
+  it('cualquiera registra un evento propio o anónimo, pero no a nombre de otra persona', async () => {
+    await ejecutarComo(
+      V1,
+      `insert into public.medicion (visitante, usuario_id, nombre) values ('abcdefgh1234', '${V1}', 'registro')`,
+    )
+    await ejecutarComo(
+      V1,
+      `insert into public.medicion (visitante, nombre) values ('abcdefgh1234', 'vista_inicio')`,
+    )
+    await expect(
+      ejecutarComo(
+        V1,
+        `insert into public.medicion (visitante, usuario_id, nombre) values ('abcdefgh1234', '${V2}', 'registro')`,
+      ),
+    ).rejects.toThrow()
+  })
+
+  it('rechaza nombres de evento desconocidos', async () => {
+    await expect(
+      ejecutarComo(
+        V1,
+        `insert into public.medicion (visitante, nombre) values ('abcdefgh1234', 'cualquier_cosa')`,
+      ),
+    ).rejects.toThrow()
+  })
+
+  it('solo el equipo lee los eventos', async () => {
+    expect((await comoUsuario(V1, 'select id from public.medicion')).rows).toHaveLength(0)
+    expect((await comoUsuario(EQ, 'select id from public.medicion')).rows.length).toBeGreaterThan(0)
+  })
+})

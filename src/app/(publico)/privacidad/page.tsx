@@ -26,6 +26,14 @@ export default function Privacidad() {
         Solo para mostrarte tu plan y que lo retomes desde cualquier dispositivo. No vendemos tus
         datos ni los usamos para publicidad.
       </p>
+      <h2 className="font-display text-xl font-semibold">Medición de visitas y anuncios</h2>
+      <p>
+        Para saber qué funciona, guardamos en tu navegador un identificador aleatorio y de qué
+        anuncio o enlace llegaste, y registramos pasos como visitar la página, crear la cuenta o
+        armar tu estrategia. No guardamos tu correo ni tu dirección IP en esos registros y solo los
+        ve el equipo. Si aceptas la medición de anuncios, también cargamos el píxel de Meta, que
+        recibe esas visitas para medir los anuncios; si eliges «Solo lo necesario», no se carga.
+      </p>
       <h2 className="font-display text-xl font-semibold">El asistente virtual</h2>
       <p>
         El asistente es una inteligencia artificial. Solo se activa cuando lo aceptas dentro de la

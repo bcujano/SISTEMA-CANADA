@@ -55,6 +55,7 @@ export function Planes() {
             </ul>
             <Enlace
               href="/ingresar"
+              data-evento={`clic_cta:plan_${p.id}`}
               variante={p.destacado ? 'primario' : 'secundario'}
               className="mt-6 w-full"
             >

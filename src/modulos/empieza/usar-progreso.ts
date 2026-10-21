@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { type Tarea, tareasDeArranque } from '@/lib/empieza'
 import { HISTORIA_INICIAL, leerHistoria } from '@/lib/estrategia/historia'
+import type { NombreEvento } from '@/lib/medicion/eventos'
+import { registrar } from '@/lib/medicion/registrar'
 import { useSesion } from '@/lib/nube/sesion'
 import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
 import { DIAGNOSTICO_INICIAL, leerPerfil } from '@/lib/perfil-diagnostico'
@@ -41,5 +43,12 @@ export function useProgreso(): {
     () => tareasDeArranque(perfil, lista, { historia, estrategias }),
     [perfil, lista, historia, estrategias],
   )
+  // Cada paso completado se mide una sola vez por navegador, para ver dónde se atora la gente.
+  useEffect(() => {
+    for (const t of tareas) {
+      if (t.hecho) registrar(`paso_${t.id}` as NombreEvento, {}, { unaVez: 'navegador' })
+    }
+  }, [tareas])
+
   return { tareas, estado }
 }

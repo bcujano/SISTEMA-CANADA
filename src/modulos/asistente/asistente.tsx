@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Aviso, Boton, claseCampo, Tarjeta } from '@/components/ui/primitivos'
 import { MARCA } from '@/lib/marca'
+import { registrar } from '@/lib/medicion/registrar'
 import { useSesion } from '@/lib/nube/sesion'
 import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
 import { TextoAsistente } from './texto'
@@ -81,6 +82,7 @@ export function Asistente() {
         setTexto(pregunta)
         return
       }
+      registrar('asistente_usado', {}, { unaVez: 'navegador' })
       setMensajes([...nuevos, { role: 'assistant', content: cuerpo.texto }])
       setRestantes(cuerpo.restantes ?? null)
     } catch {

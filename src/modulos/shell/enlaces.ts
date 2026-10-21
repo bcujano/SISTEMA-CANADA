@@ -6,6 +6,7 @@ import {
   Calculator,
   ChartColumn,
   Compass,
+  Funnel,
   ListChecks,
   type LucideIcon,
   Target,
@@ -40,4 +41,7 @@ export const GRUPOS: { titulo: string; enlaces: Enlace[] }[] = [
   },
 ]
 
-export const ENLACES_EQUIPO: Enlace[] = [{ href: '/admin', texto: 'Personas', Icono: Users }]
+export const ENLACES_EQUIPO: Enlace[] = [
+  { href: '/admin', texto: 'Personas', Icono: Users },
+  { href: '/admin/embudo', texto: 'Embudo', Icono: Funnel },
+]

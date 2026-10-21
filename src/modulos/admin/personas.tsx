@@ -2,16 +2,23 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { Aviso, claseCampo, Tarjeta } from '@/components/ui/primitivos'
-import {
-  buscarPersonas,
-  conRuta,
-  contarPorRol,
-  NOMBRE_ROL,
-  type PersonaAdmin,
-  type PlanId,
-} from '@/lib/admin'
+import { buscarPersonas, conRuta, contarPorRol, NOMBRE_ROL, type PersonaAdmin } from '@/lib/admin'
 import { fechaLarga } from '@/lib/formato'
+import { registrar } from '@/lib/medicion/registrar'
 import { esRol, type Rol, useSesion } from '@/lib/nube/sesion'
+
+type OpcionPlan = 'explorar' | 'ruta_invitado' | 'ruta_mes' | 'ruta_anio'
+
+/** Qué plan, de qué origen y por cuántos meses se concede. Un invitado no vence; un pago sí. */
+const OPCIONES_PLAN: Record<
+  OpcionPlan,
+  { plan: 'explorar' | 'ruta'; origen: 'invitado' | 'pago'; meses: number | null }
+> = {
+  explorar: { plan: 'explorar', origen: 'invitado', meses: null },
+  ruta_invitado: { plan: 'ruta', origen: 'invitado', meses: null },
+  ruta_mes: { plan: 'ruta', origen: 'pago', meses: 1 },
+  ruta_anio: { plan: 'ruta', origen: 'pago', meses: 12 },
+}
 
 const ROLES: Rol[] = ['super_admin', 'admin', 'profesional', 'usuario']
 
@@ -58,9 +65,11 @@ export function Personas() {
     return <Aviso>Esta sección es solo para el equipo.</Aviso>
   }
 
-  async function cambiarPlan(id: string, nuevo: PlanId) {
+  async function cambiarPlan(id: string, opcion: OpcionPlan) {
     if (!cliente) return
     setError(null)
+    const { plan: nuevo, origen, meses } = OPCIONES_PLAN[opcion]
+    const vence = meses ? new Date(Date.now() + meses * 30.44 * 86_400_000).toISOString() : null
     const { error: e } = await cliente.from('suscripciones').upsert(
       {
         usuario_id: id,
@@ -71,7 +80,10 @@ export function Personas() {
       { onConflict: 'usuario_id' },
     )
     if (e) return setError('No se pudo cambiar el plan.')
-    setPersonas((lista) => (lista ?? []).map((p) => (p.id === id ? { ...p, plan: nuevo } : p)))
+    setPersonas((lista) =>
+      (lista ?? []).map((p) => (p.id === id ? { ...p, plan: nuevo, opcionPlan: opcion } : p)),
+    )
+    if (origen === 'pago') registrar('pago', { plan: nuevo, meses: meses ?? 0 })
   }
 
   async function cambiarRol(id: string, nuevo: Rol) {
@@ -137,11 +149,13 @@ export function Personas() {
                       <select
                         aria-label={`Plan de ${p.correo ?? p.id}`}
                         className={`${claseCampo} min-h-9 py-1`}
-                        value={p.plan}
-                        onChange={(e) => cambiarPlan(p.id, e.target.value as PlanId)}
+                        value={p.opcionPlan ?? (p.plan === 'ruta' ? 'ruta_invitado' : 'explorar')}
+                        onChange={(e) => cambiarPlan(p.id, e.target.value as OpcionPlan)}
                       >
                         <option value="explorar">Explorar</option>
-                        <option value="ruta">Ruta (invitado)</option>
+                        <option value="ruta_invitado">Ruta (invitado, sin cobro)</option>
+                        <option value="ruta_mes">Ruta (pagó 1 mes)</option>
+                        <option value="ruta_anio">Ruta (pagó 1 año)</option>
                       </select>
                     </td>
                     <td className="px-5 py-3">
