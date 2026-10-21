@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { MARCA } from '@/lib/marca'
 import { ProveedorSesion } from '@/lib/nube/sesion'
 import { SCRIPT_TEMA } from '@/lib/tema'
+import { Medicion } from '@/modulos/medicion/medicion'
 import './globals.css'
 
 const texto = Inter({ subsets: ['latin'], variable: '--fuente-texto', display: 'swap' })
@@ -30,7 +31,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script>{SCRIPT_TEMA}</script>
       </head>
       <body className="min-h-dvh">
-        <ProveedorSesion>{children}</ProveedorSesion>
+        <ProveedorSesion>
+          {children}
+          <Medicion />
+        </ProveedorSesion>
       </body>
     </html>
   )

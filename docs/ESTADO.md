@@ -57,6 +57,10 @@ Actualizado: 2026-10-18 (segunda sesión).
 - **Todo conectado (2026-10-20):** «Empieza aquí» arranca con contar la historia y armar la estrategia (6 pasos); cinta de
   «siguiente paso» en cada pantalla; desde cada ruta de la estrategia se cargan sus ocupaciones en Empleadores y Mercado; el
   asistente ve la historia y la última estrategia; «Mis caminos» invita a armar la estrategia. Barra lateral más compacta (13 rem).
+- **Medición para anuncios (2026-10-21):** tabla `medicion` (`0005_medicion.sql`, cualquiera registra, solo el equipo lee; sin correo ni IP),
+  fuente de la primera visita (utm y fbclid), eventos de vista, clic, registro, pasos de «Empieza aquí», estrategia, asistente y pago;
+  píxel de Meta con permiso (`NEXT_PUBLIC_META_PIXEL_ID`); panel `/admin/embudo` con embudo y tabla por campaña. Cobro manual de los
+  primeros usuarios con plan pagado y vencimiento (`docs/COBRO-INICIAL.md`). `docs/TEMAS.md`: hoja para recibir los diseños.
 - **Estrategia más rápida:** Sonnet por defecto (`ESTRATEGIA_MODELO`), esfuerzo bajo, tope de 170 s por proveedor y 280 s en total, cronómetro en pantalla; una respuesta cortada no se reintenta.
 - **IA con respaldo (Anthropic → OpenAI → Gemini, `IA_ORDEN`; Gemini gratis solo con cuentas del equipo salvo `GEMINI_PAGO=1`):** `server/modelo.ts` prueba Anthropic y, si falla, OpenAI (`OPENAI_API_KEY`, `OPENAI_MODELO` = gpt-4.1); el error muestra el motivo del proveedor. La búsqueda oficial y el modelo principal solo en Anthropic. Probado con proveedores simulados.
 - **Arreglo del enlace de recuperación** (`auth/callback` espera `initialize()` y muestra el motivo técnico).

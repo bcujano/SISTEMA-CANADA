@@ -16,6 +16,7 @@ import {
 import { estrategiaAMarkdown } from '@/lib/estrategia/markdown'
 import { fechaLarga } from '@/lib/formato'
 import { MARCA } from '@/lib/marca'
+import { registrar } from '@/lib/medicion/registrar'
 import { guardarClave, obtenerCaso } from '@/lib/nube/caso'
 import { useSesion } from '@/lib/nube/sesion'
 import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
@@ -102,6 +103,7 @@ export function Estrategia() {
       if (!r.ok) setError(cuerpo.error ?? 'No pudimos armar tu estrategia.')
       else {
         await cargar()
+        registrar('estrategia_armada')
         window.dispatchEvent(new Event(EVENTO_ESTRATEGIA))
       }
     } catch (e) {

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { Aviso, Boton, claseCampo, cx, Tarjeta } from '@/components/ui/primitivos'
+import { registrar as medir } from '@/lib/medicion/registrar'
 import { entrar, pedirRecuperacion, registrar } from '@/lib/nube/autenticacion'
 import { useSesion } from '@/lib/nube/sesion'
 import { VERSION_PRIVACIDAD } from '@/lib/privacidad'
@@ -77,7 +78,10 @@ export function Ingresar() {
           tono: 'ok',
           texto: `Te enviamos un enlace a ${correo} para confirmar tu cuenta. Ábrelo y vuelve a ingresar.`,
         })
-      } else router.push('/empieza')
+      } else {
+        medir(modo === 'crear' ? 'registro' : 'ingreso')
+        router.push('/empieza')
+      }
     } finally {
       setTrabajando(false)
     }

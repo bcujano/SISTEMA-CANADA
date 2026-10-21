@@ -66,7 +66,7 @@ function Contenido({ alNavegar }: { alNavegar: () => void }) {
             <p className="etiqueta mb-1 px-2.5">Equipo</p>
             <div className="space-y-0.5">
               {ENLACES_EQUIPO.map((e) => (
-                <Item key={e.href} e={e} activo={ruta.startsWith(e.href)} alNavegar={alNavegar} />
+                <Item key={e.href} e={e} activo={ruta === e.href} alNavegar={alNavegar} />
               ))}
             </div>
           </div>

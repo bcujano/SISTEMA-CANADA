@@ -52,7 +52,9 @@ export default async function Inicio() {
             primero para llegar más rápido.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Enlace href="/ingresar">Crear mi cuenta</Enlace>
+            <Enlace href="/ingresar" data-evento="clic_cta:hero">
+              Crear mi cuenta
+            </Enlace>
             <Enlace href="/puntaje" variante="secundario">
               Calcula tu puntaje gratis
             </Enlace>
@@ -184,7 +186,12 @@ export default async function Inicio() {
         <h2 className="font-display text-3xl font-semibold text-balance">
           Empieza hoy: tu mapa de caminos está a cinco minutos.
         </h2>
-        <Enlace href="/ingresar" variante="secundario" className="mt-6">
+        <Enlace
+          href="/ingresar"
+          variante="secundario"
+          className="mt-6"
+          data-evento="clic_cta:final"
+        >
           Crear mi cuenta
         </Enlace>
       </section>
