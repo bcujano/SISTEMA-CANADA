@@ -17,6 +17,9 @@ import { autorizar, esEquipo, type Falla, falla, registrarUso, usadasHoy } from 
 import { ErrorProveedor, generarTexto } from './modelo'
 import { leerRondas } from './rondas'
 
+// La función de Vercel Hobby muere a los 300 s: la estrategia reparte ese tiempo entre los proveedores.
+const PRESUPUESTO_MS = 280_000
+const MODELO_ESTRATEGIA = process.env.ESTRATEGIA_MODELO || 'claude-sonnet-5-5'
 const TOPE_DIARIO = Number(process.env.ESTRATEGIA_TOPE_DIARIO || 3)
 
 export type Resultado =
@@ -92,21 +95,28 @@ export async function generarEstrategia(token: string): Promise<Resultado> {
 
 /** Pide la estrategia y la valida; si el JSON no sirve, un segundo intento con el motivo del fallo. */
 async function pedir(pedido: string, delEquipo: boolean) {
+  const inicio = Date.now()
   let entrada = 0
   let salida = 0
   let aviso = ''
   let modelo = ''
   for (let intento = 0; intento < 2; intento++) {
     const r = await generarTexto({
+      modelo: MODELO_ESTRATEGIA,
+      esfuerzo: 'low',
+      limiteMs: 170_000,
+      hastaMs: inicio + PRESUPUESTO_MS,
       sistema: [INSTRUCCIONES, INSTRUCCIONES_ESTRATEGIA],
       mensajes: [{ role: 'user', content: aviso ? `${pedido}\n\n${aviso}` : pedido }],
-      maxTokens: 16000,
+      maxTokens: 20000,
       sensible: !delEquipo,
     })
     entrada += r.entrada
     salida += r.salida
     modelo = r.modelo
     if (r.rechazada) throw new Error('El modelo rechazó la solicitud.')
+    // Una respuesta cortada se volvería a cortar: no se reintenta, se avisa.
+    if (r.cortada) throw new Error('La respuesta salió demasiado larga y se cortó.')
     try {
       return { ia: EstrategiaIA.parse(extraerJson(r.texto)), entrada, salida, modelo }
     } catch (e) {

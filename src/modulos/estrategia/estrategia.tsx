@@ -48,6 +48,7 @@ export function Estrategia() {
   const [versiones, setVersiones] = useState<Version[]>([])
   const [elegida, setElegida] = useState(0)
   const [generando, setGenerando] = useState(false)
+  const [segundos, setSegundos] = useState(0)
   const [error, setError] = useState<string | null>(null)
 
   const cargar = useCallback(async () => {
@@ -64,6 +65,12 @@ export function Estrategia() {
   useEffect(() => {
     cargar()
   }, [cargar])
+
+  useEffect(() => {
+    if (!generando) return setSegundos(0)
+    const t = setInterval(() => setSegundos((n) => n + 1), 1000)
+    return () => clearInterval(t)
+  }, [generando])
 
   if (cargando) return <p className="text-sm text-tenue">Un momento…</p>
   if (!usuario || !cliente) {
@@ -89,6 +96,7 @@ export function Estrategia() {
       const r = await fetch('/api/estrategia', {
         method: 'POST',
         headers: { Authorization: `Bearer ${data.session?.access_token ?? ''}` },
+        signal: AbortSignal.timeout(295_000),
       })
       const cuerpo = (await r.json().catch(() => ({}))) as { error?: string }
       if (!r.ok) setError(cuerpo.error ?? 'No pudimos armar tu estrategia.')
@@ -96,8 +104,12 @@ export function Estrategia() {
         await cargar()
         window.dispatchEvent(new Event(EVENTO_ESTRATEGIA))
       }
-    } catch {
-      setError('No pudimos conectar. Revisa tu internet e intenta de nuevo.')
+    } catch (e) {
+      setError(
+        e instanceof DOMException && e.name === 'TimeoutError'
+          ? 'Tardó más de lo permitido. Intenta de nuevo: suele funcionar a la segunda.'
+          : 'No pudimos conectar. Revisa tu internet e intenta de nuevo.',
+      )
     } finally {
       setGenerando(false)
     }
@@ -177,8 +189,8 @@ export function Estrategia() {
             )}
             {generando && (
               <span className="text-xs text-tenue" aria-live="polite">
-                Revisa todas las puertas y cruza tus datos con las cifras oficiales. Tarda unos
-                minutos; no cierres esta página.
+                Revisa todas las puertas y cruza tus datos con las cifras oficiales. Lleva{' '}
+                {segundos} s de unos 60 a 180; no cierres esta página.
               </span>
             )}
           </div>
