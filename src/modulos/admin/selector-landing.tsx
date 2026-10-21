@@ -2,15 +2,14 @@
 
 import { Check } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Aviso, Boton, Tarjeta } from '@/components/ui/primitivos'
+import { Boton, Tarjeta } from '@/components/ui/primitivos'
 import { useSesion } from '@/lib/nube/sesion'
+import { CLAVES_AJUSTE } from '@/server/claves-ajuste'
 import { TEMAS } from '@/temas/registro'
 
-const CLAVE = 'tema_landing'
-
-/** Elige el diseño de la página de inicio. Solo el super administrador puede cambiarlo (lo decide la base de datos). */
-export function ElegirTema() {
-  const { cliente, usuario, rol, cargando } = useSesion()
+/** Qué diseño de página de inicio se muestra. Es independiente del tema del sistema. */
+export function SelectorLanding({ esSuper }: { esSuper: boolean }) {
+  const { cliente } = useSesion()
   const [activo, setActivo] = useState<string | null>(null)
   const [trabajando, setTrabajando] = useState<string | null>(null)
   const [mensaje, setMensaje] = useState<string | null>(null)
@@ -20,17 +19,12 @@ export function ElegirTema() {
     cliente
       .from('ajustes_sitio')
       .select('valor')
-      .eq('clave', CLAVE)
+      .eq('clave', CLAVES_AJUSTE.landing)
       .maybeSingle()
       .then(({ data }) =>
         setActivo(typeof data?.valor === 'string' ? data.valor : (TEMAS[0]?.id ?? null)),
       )
   }, [cliente])
-
-  if (cargando) return <p className="text-sm text-tenue">Un momento…</p>
-  if (!usuario || (rol !== 'super_admin' && rol !== 'admin')) {
-    return <Aviso>Esta sección es solo para el equipo.</Aviso>
-  }
 
   async function activar(id: string) {
     if (!cliente) return
@@ -39,28 +33,30 @@ export function ElegirTema() {
     const { error } = await cliente
       .from('ajustes_sitio')
       .upsert(
-        { clave: CLAVE, valor: id, actualizado_en: new Date().toISOString() },
+        { clave: CLAVES_AJUSTE.landing, valor: id, actualizado_en: new Date().toISOString() },
         { onConflict: 'clave' },
       )
     setTrabajando(null)
-    if (error) {
-      setMensaje(
-        'No se pudo cambiar el diseño. Solo el super administrador puede hacerlo, y la migración 0006 debe estar aplicada.',
-      )
-      return
-    }
+    if (error) return setMensaje('No se pudo cambiar. Solo el super administrador puede hacerlo.')
     setActivo(id)
     setMensaje('Listo. La página de inicio cambia en menos de un minuto.')
   }
 
   return (
-    <div className="space-y-4">
-      {mensaje && <Aviso tono="ok">{mensaje}</Aviso>}
+    <section className="space-y-4">
+      <div>
+        <h2 className="font-display text-2xl font-semibold">Página de inicio</h2>
+        <p className="text-sm text-tenue">
+          Estructura de la página que ve la gente al entrar. Con «Arce sobrio» la página toma los
+          colores y letras del tema del sistema; «Postal de Canadá» trae su propio estilo.
+        </p>
+      </div>
+      {mensaje && <p className="text-sm font-semibold text-ok">{mensaje}</p>}
       <div className="grid gap-4 sm:grid-cols-2">
         {TEMAS.map((t) => (
           <Tarjeta key={t.id} className="space-y-3">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display text-xl font-semibold">{t.nombre}</h2>
+              <h3 className="font-display text-lg font-semibold">{t.nombre}</h3>
               {activo === t.id && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-ok-suave px-3 py-1 text-xs font-semibold text-ok">
                   <Check className="size-3.5" aria-hidden /> Activo
@@ -71,9 +67,9 @@ export function ElegirTema() {
             <div className="flex flex-wrap gap-2">
               <Boton
                 onClick={() => activar(t.id)}
-                disabled={activo === t.id || trabajando !== null}
+                disabled={!esSuper || activo === t.id || trabajando !== null}
               >
-                {trabajando === t.id ? 'Activando…' : 'Activar este diseño'}
+                {trabajando === t.id ? 'Activando…' : 'Activar'}
               </Boton>
               <a
                 href={`/vista-previa/${t.id}`}
@@ -87,7 +83,6 @@ export function ElegirTema() {
           </Tarjeta>
         ))}
       </div>
-      <p className="text-xs text-tenue">«Ver» abre el diseño en otra pestaña sin activarlo.</p>
-    </div>
+    </section>
   )
 }

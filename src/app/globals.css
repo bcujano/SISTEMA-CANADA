@@ -77,6 +77,10 @@
   --font-sans: var(--fuente-texto), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--fuente-titulos), ui-serif, Georgia, serif;
   --shadow-tarjeta: var(--sombra);
+  /* Los radios salen del tema: tarjetas, controles medianos y botones (estos últimos, en los componentes). */
+  --radius-xl: var(--r-medio, 0.75rem);
+  --radius-2xl: var(--r-tarjeta, 1rem);
+  --radius-3xl: calc(var(--r-tarjeta, 1rem) * 1.5);
 }
 
 html,
@@ -97,6 +101,12 @@ body {
   outline: 2px solid var(--acento);
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* Títulos: peso y espaciado del tema. Sin tema, los títulos conservan sus clases. */
+html:root[data-tema] .font-display {
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--espaciado-titulos);
 }
 
 .cifra {
@@ -139,4 +149,10 @@ textarea {
     margin: 0 !important;
     padding: 0 !important;
   }
+}
+
+/* Un tema de un solo modo no deja elegir claro u oscuro. */
+html[data-modo="claro"] .selector-modo,
+html[data-modo="oscuro"] .selector-modo {
+  display: none;
 }

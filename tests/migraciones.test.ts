@@ -303,6 +303,20 @@ describe('ajustes del sitio (0006)', () => {
     expect((await comoUsuario(A1, 'select valor from public.ajustes_sitio')).rows).toHaveLength(1)
   })
 
+  it('acepta ajustes largos (los cambios de un tema) pero no desmedidos', async () => {
+    const largo = 'x'.repeat(3000)
+    await ejecutarComo(
+      SA,
+      `insert into public.ajustes_sitio (clave, valor) values ('tema_sistema_ajuste', '${largo}')`,
+    )
+    await expect(
+      ejecutarComo(
+        SA,
+        `insert into public.ajustes_sitio (clave, valor) values ('otro', '${'y'.repeat(9000)}')`,
+      ),
+    ).rejects.toThrow()
+  })
+
   it('un admin no puede cambiar un ajuste existente', async () => {
     const r = await comoUsuario(
       A2,

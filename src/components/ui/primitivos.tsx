@@ -12,7 +12,7 @@ const BOTON = {
 } as const
 
 const baseBoton =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--r-boton,12px)] px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50'
 
 export function Boton({
   variante = 'primario',
