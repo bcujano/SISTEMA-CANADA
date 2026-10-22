@@ -52,7 +52,7 @@ export function Estrellas() {
   return (
     <span className="cf-estrellas" aria-hidden>
       {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} viewBox="0 0 20 20" width="20" height="20">
+        <svg key={i} viewBox="0 0 20 20" width="20" height="20" aria-hidden>
           <path
             d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L10 15l-5.3 3 1.1-6L1.4 7.8l6-.8z"
             fill="#22c55e"
