@@ -13,7 +13,10 @@ export async function leerAjustes(): Promise<Record<string, string>> {
   if (!url || !llave) return {}
   try {
     const r = await fetch(`${url}/rest/v1/ajustes_sitio?select=clave,valor`, {
-      headers: { apikey: llave, Authorization: `Bearer ${llave}` },
+      // Las llaves nuevas («sb_publishable_…») no son JWT: mandarlas como Bearer hace que la base rechace todo.
+      headers: llave.startsWith('eyJ')
+        ? { apikey: llave, Authorization: `Bearer ${llave}` }
+        : { apikey: llave },
       next: { revalidate: 60 },
       signal: AbortSignal.timeout(5000),
     })
