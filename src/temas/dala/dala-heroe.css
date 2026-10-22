@@ -1,0 +1,148 @@
+/* Luz que sigue al cursor y avance de lectura */
+.dala .da-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, -999px) var(--my, -999px),
+    rgba(128, 82, 255, 0.16),
+    transparent 70%
+  );
+  transition: opacity 0.6s;
+}
+.dala.da-js .da-cursor {
+  opacity: 1;
+}
+.dala .da-avance {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  z-index: 20;
+  background: linear-gradient(90deg, #8052ff, #ffb829, #15846e);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+
+/* Héroe: titular que se arma palabra por palabra y cerebro-hoja que se ensambla */
+.dala .da-heroe {
+  position: relative;
+  max-width: 1360px;
+  margin: 0 auto;
+  min-height: 100svh;
+  padding: 110px 24px 40px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 24px;
+}
+.dala .da-heroe-texto {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  position: relative;
+  z-index: 2;
+}
+.dala .da-h1 {
+  margin-block: 4px;
+}
+.dala .da-pal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-right: 0.26em;
+}
+.dala .da-pal > span {
+  display: inline-block;
+  animation: da-sube 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 0.14s + 0.2s);
+}
+.dala .da-entra {
+  animation: da-aparece 1s ease both;
+  animation-delay: calc(var(--i) * 0.14s + 0.2s);
+}
+.dala .da-sub {
+  font-size: clamp(20px, 2.4vw, 28px);
+  max-width: 520px;
+}
+@keyframes da-sube {
+  from {
+    transform: translateY(110%) rotate(6deg);
+  }
+}
+@keyframes da-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.dala .da-heroe-visual {
+  min-width: 0;
+}
+.dala .da-cerebro {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.dala .da-cinta {
+  border-block: 1px solid #1d1d1d;
+  padding: 22px 0;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  color: var(--gris-claro);
+}
+.dala .da-cinta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 48px;
+}
+.dala .da-cinta-item svg {
+  width: 0.5em;
+  height: 0.5em;
+}
+@media (max-width: 520px) {
+  .dala .da-logo span {
+    display: none;
+  }
+  .dala .da-pildora-nav {
+    white-space: nowrap;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+  .dala .da-nav-ing {
+    margin-right: 4px;
+  }
+}
+@media (max-width: 860px) {
+  .dala .da-heroe {
+    grid-template-columns: 1fr;
+    padding: 96px 20px 32px;
+    min-height: 0;
+  }
+  .dala .da-h1 {
+    font-size: clamp(46px, 14vw, 72px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dala .da-pal > span,
+  .dala .da-entra {
+    animation: none;
+  }
+  .dala * {
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
+
+/* El sitio base recorta el desborde en html y body, y eso rompe el scroll pegajoso: aquí se usa clip. */
+html:has(.dala),
+body:has(.dala) {
+  overflow-x: clip;
+  overflow-y: visible;
+}
