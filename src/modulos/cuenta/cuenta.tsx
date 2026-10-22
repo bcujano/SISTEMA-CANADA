@@ -7,6 +7,7 @@ import { fechaLarga } from '@/lib/formato'
 import { olvidarCasos } from '@/lib/nube/caso'
 import { CLAVES_LOCALES } from '@/lib/nube/claves-locales'
 import { type Rol, useSesion } from '@/lib/nube/sesion'
+import { BorrarCuenta } from './borrar'
 
 const NOMBRE_ROL: Record<Rol, string> = {
   super_admin: 'Super administrador',
@@ -110,6 +111,7 @@ export function Cuenta() {
           Cerrar sesión
         </Boton>
       </div>
+      <BorrarCuenta />
     </Tarjeta>
   )
 }

@@ -26,8 +26,36 @@ const ESTANDAR: Partial<Record<NombreEvento, string>> = {
 
 export const eventoDePixel = (n: NombreEvento) => ESTANDAR[n]
 
+const cookie = (nombre: string) =>
+  document.cookie
+    .split('; ')
+    .find((c) => c.startsWith(`${nombre}=`))
+    ?.slice(nombre.length + 1)
+
+/**
+ * Envía el evento al píxel y, con el mismo identificador, al servidor (API de conversiones) para que Meta
+ * no lo cuente dos veces. Solo se llama si la persona aceptó la medición y el píxel está cargado.
+ */
 export function rastrearPixel(estandar: string | undefined, datos?: Record<string, unknown>) {
-  if (estandar && typeof window.fbq === 'function') window.fbq('track', estandar, datos ?? {})
+  if (!estandar || typeof window.fbq !== 'function') return
+  const id = crypto.randomUUID()
+  window.fbq('track', estandar, datos ?? {}, { eventID: id })
+  try {
+    void fetch('/api/meta', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        nombre: estandar,
+        id,
+        url: window.location.href.split('#')[0],
+        fbp: cookie('_fbp'),
+        fbc: cookie('_fbc'),
+      }),
+    })
+  } catch {
+    // Medir nunca debe romper la pantalla.
+  }
 }
 
 type FbqCompleto = Fbq & {

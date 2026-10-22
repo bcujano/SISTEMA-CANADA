@@ -7,4 +7,6 @@ export const CLAVES_AJUSTE = {
   contacto: 'contacto_soporte',
   pagoPayphone: 'pago_payphone',
   pagoTransferencia: 'pago_transferencia',
+  precioIaEntrada: 'precio_ia_entrada',
+  precioIaSalida: 'precio_ia_salida',
 } as const

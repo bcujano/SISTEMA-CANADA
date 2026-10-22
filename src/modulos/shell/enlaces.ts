@@ -5,6 +5,7 @@ import {
   Building,
   Calculator,
   ChartColumn,
+  Coins,
   Compass,
   Funnel,
   ListChecks,
@@ -47,5 +48,6 @@ export const ENLACES_EQUIPO: Enlace[] = [
   { href: '/admin', texto: 'Personas', Icono: Users },
   { href: '/admin/embudo', texto: 'Embudo', Icono: Funnel },
   { href: '/admin/tema', texto: 'Diseño', Icono: Palette },
+  { href: '/admin/costos', texto: 'Costos', Icono: Coins },
   { href: '/admin/configuracion', texto: 'Configuración', Icono: Settings },
 ]
