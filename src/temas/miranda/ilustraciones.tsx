@@ -87,8 +87,8 @@ export function Tren() {
     <Marco titulo="Grabado de un tren cruzando el campo">
       <path d="M14 150h272" stroke={TINTA} strokeWidth="3" />
       <g stroke={TINTA} strokeWidth="1.5">
-        {Array.from({ length: 22 }, (_, i) => (
-          <line key={i} x1={20 + i * 13} x2={14 + i * 13} y1="152" y2="164" />
+        {Array.from({ length: 22 }, (_, i) => i).map((i) => (
+          <line key={`t${i * 13}`} x1={20 + i * 13} x2={14 + i * 13} y1="152" y2="164" />
         ))}
       </g>
       <path d="M20 112l40-44 36 44 30-30 40 30z" fill={HUESO} stroke={TINTA} strokeWidth="2" />
@@ -171,9 +171,9 @@ export function Edificio() {
     <Marco titulo="Grabado de un edificio de oficinas">
       <rect x="84" y="50" width="132" height="130" fill={HUESO} stroke={TINTA} strokeWidth="3" />
       <path d="M72 50h156l-78-26z" fill={TINTA} />
-      {Array.from({ length: 12 }, (_, i) => (
+      {Array.from({ length: 12 }, (_, i) => i).map((i) => (
         <rect
-          key={i}
+          key={`v${i * 7}`}
           x={96 + (i % 4) * 30}
           y={64 + Math.floor(i / 4) * 34}
           width="18"
@@ -202,8 +202,15 @@ export function Sol() {
   return (
     <svg viewBox="0 0 120 120" className="m-sol" aria-hidden>
       <g stroke="#c03f13" strokeWidth="5" strokeLinecap="butt">
-        {Array.from({ length: 16 }, (_, i) => (
-          <line key={i} x1="60" y1="6" x2="60" y2="24" transform={`rotate(${i * 22.5} 60 60)`} />
+        {Array.from({ length: 16 }, (_, i) => i).map((i) => (
+          <line
+            key={`r${i * 22.5}`}
+            x1="60"
+            y1="6"
+            x2="60"
+            y2="24"
+            transform={`rotate(${i * 22.5} 60 60)`}
+          />
         ))}
       </g>
       <circle cx="60" cy="60" r="30" fill="#c03f13" />
