@@ -325,3 +325,20 @@ describe('ajustes del sitio (0006)', () => {
     expect(r.rows).toHaveLength(0)
   })
 })
+
+describe('borrar mi cuenta', () => {
+  it('borra solo a quien la llama y se lleva lo suyo en cascada', async () => {
+    await db.exec('grant execute on function public.borrar_mi_cuenta() to usuario')
+    await db.exec(`reset role; set role usuario; set app.uid = '${U3}'`)
+    await db.query('select public.borrar_mi_cuenta()')
+    await db.exec('reset role')
+    const u = await db.query<{ n: number }>(
+      `select count(*)::int as n from auth.users where id = '${U3}'`,
+    )
+    expect(u.rows[0]?.n).toBe(0)
+    const p = await db.query<{ n: number }>(
+      `select count(*)::int as n from public.perfiles where id = '${U3}'`,
+    )
+    expect(p.rows[0]?.n).toBe(0)
+  })
+})

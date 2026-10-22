@@ -37,7 +37,9 @@ export default async function Privacidad() {
         anuncio o enlace llegaste, y registramos pasos como visitar la página, crear la cuenta o
         armar tu estrategia. No guardamos tu correo ni tu dirección IP en esos registros y solo los
         ve el equipo. Si aceptas la medición de anuncios, también cargamos el píxel de Meta, que
-        recibe esas visitas para medir los anuncios; si eliges «Solo lo necesario», no se carga.
+        recibe esas visitas para medir los anuncios. Con tu permiso, esos mismos eventos también se
+        envían a Meta desde nuestro servidor, con el tipo de navegador y la dirección IP técnica,
+        nunca con tu correo ni tu nombre; si eliges «Solo lo necesario», no se carga.
       </p>
       <h2 className="font-display text-xl font-semibold">El asistente virtual</h2>
       <p>

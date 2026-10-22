@@ -2,12 +2,26 @@
 
 import { useEffect, useState } from 'react'
 import { Aviso, Boton, claseCampo, Tarjeta } from '@/components/ui/primitivos'
-import { contactoValido, enlacePagoValido, pixelValido } from '@/lib/ajustes-sitio'
+import { contactoValido, enlacePagoValido, pixelValido, precioValido } from '@/lib/ajustes-sitio'
 import { useSesion } from '@/lib/nube/sesion'
 import { CLAVES_AJUSTE } from '@/server/claves-ajuste'
 
-type Campos = { pixel: string; contacto: string; payphone: string; transferencia: string }
-const VACIO: Campos = { pixel: '', contacto: '', payphone: '', transferencia: '' }
+type Campos = {
+  pixel: string
+  contacto: string
+  payphone: string
+  transferencia: string
+  precioEntrada: string
+  precioSalida: string
+}
+const VACIO: Campos = {
+  pixel: '',
+  contacto: '',
+  payphone: '',
+  transferencia: '',
+  precioEntrada: '',
+  precioSalida: '',
+}
 
 /** Configuración del negocio que el super administrador cambia sin tocar código: píxel, soporte y cobro. */
 export function PanelConfiguracion() {
@@ -27,6 +41,8 @@ export function PanelConfiguracion() {
         CLAVES_AJUSTE.contacto,
         CLAVES_AJUSTE.pagoPayphone,
         CLAVES_AJUSTE.pagoTransferencia,
+        CLAVES_AJUSTE.precioIaEntrada,
+        CLAVES_AJUSTE.precioIaSalida,
       ])
       .then(({ data }) => {
         const v = (k: string) => String(data?.find((f) => f.clave === k)?.valor ?? '')
@@ -35,6 +51,8 @@ export function PanelConfiguracion() {
           contacto: v(CLAVES_AJUSTE.contacto),
           payphone: v(CLAVES_AJUSTE.pagoPayphone),
           transferencia: v(CLAVES_AJUSTE.pagoTransferencia),
+          precioEntrada: v(CLAVES_AJUSTE.precioIaEntrada),
+          precioSalida: v(CLAVES_AJUSTE.precioIaSalida),
         })
       })
   }, [cliente])
@@ -51,6 +69,17 @@ export function PanelConfiguracion() {
       contacto: contactoValido(c.contacto),
       payphone: enlacePagoValido(c.payphone),
       transferencia: c.transferencia.trim().slice(0, 1500),
+      precioEntrada: String(precioValido(c.precioEntrada) ?? ''),
+      precioSalida: String(precioValido(c.precioSalida) ?? ''),
+    }
+    if (
+      (c.precioEntrada.trim() && !limpio.precioEntrada) ||
+      (c.precioSalida.trim() && !limpio.precioSalida)
+    ) {
+      return setMensaje({
+        tono: 'aviso',
+        texto: 'Los precios son números en dólares, por ejemplo 3.5.',
+      })
     }
     if (c.pixel.trim() && !limpio.pixel) {
       return setMensaje({ tono: 'aviso', texto: 'El ID del píxel son solo números (15 o 16).' })
@@ -70,6 +99,8 @@ export function PanelConfiguracion() {
         [CLAVES_AJUSTE.contacto, limpio.contacto],
         [CLAVES_AJUSTE.pagoPayphone, limpio.payphone],
         [CLAVES_AJUSTE.pagoTransferencia, limpio.transferencia],
+        [CLAVES_AJUSTE.precioIaEntrada, limpio.precioEntrada],
+        [CLAVES_AJUSTE.precioIaSalida, limpio.precioSalida],
       ].map(([clave, valor]) => ({ clave, valor, actualizado_en: ahora })),
       { onConflict: 'clave' },
     )
@@ -157,6 +188,38 @@ export function PanelConfiguracion() {
         <p className="text-xs text-tenue">
           Se muestran en <span className="font-semibold">/pagar</span>. Deja vacío lo que no uses.
           Cuando alguien paga, le das el acceso desde Equipo → Personas.
+        </p>
+      </Tarjeta>
+
+      <Tarjeta className="space-y-3">
+        <h2 className="font-display text-xl font-semibold">Costo del asistente</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label className="block text-sm font-medium" htmlFor="cfg-pe">
+              Dólares por millón de tokens de entrada
+            </label>
+            <input
+              id="cfg-pe"
+              inputMode="decimal"
+              className={claseCampo}
+              {...campo('precioEntrada')}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium" htmlFor="cfg-ps">
+              Dólares por millón de tokens de salida
+            </label>
+            <input
+              id="cfg-ps"
+              inputMode="decimal"
+              className={claseCampo}
+              {...campo('precioSalida')}
+            />
+          </div>
+        </div>
+        <p className="text-xs text-tenue">
+          Cópialos de la página de precios de tu proveedor de IA. Sirven para estimar el costo por
+          persona en Equipo → Costos.
         </p>
       </Tarjeta>
 
