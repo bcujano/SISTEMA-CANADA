@@ -8,7 +8,6 @@ import { cssDelTema, leerAjuste, temaConAjuste } from '@/temas/sistema/css'
 import { TEMAS_SISTEMA, temaSistemaPorId } from '@/temas/sistema/temas'
 import type { AjusteTema, TemaSistema } from '@/temas/sistema/tipos'
 import { EditorTema } from './editor-tema'
-import { SelectorLanding } from './selector-landing'
 
 const ID_PRUEBA = 'sc-tema-prueba'
 
@@ -116,10 +115,13 @@ export function PanelTemas() {
 
       <section className="space-y-4">
         <div>
-          <h2 className="font-display text-2xl font-semibold">Tema del sistema</h2>
+          <h2 className="font-display text-2xl font-semibold">
+            Diseño del sistema y de la página de inicio
+          </h2>
           <p className="text-sm text-tenue">
-            Cambia colores, letras, bordes y sombras de toda la aplicación y de la página de inicio.
-            «Probar» lo aplica solo en tu navegador; «Activar» lo aplica para todos.
+            Cada diseño cambia la aplicación entera y trae su propia página de inicio. «Ver inicio»
+            abre la página de inicio con ese diseño sin activarlo; «Probar» aplica los colores solo
+            en tu navegador; «Activar» lo aplica para todos.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -164,6 +166,14 @@ export function PanelTemas() {
                 >
                   {probando === t.id ? 'Quitar prueba' : 'Probar'}
                 </Boton>
+                <a
+                  href={`/vista-previa/${t.id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center rounded-[var(--r-boton,12px)] border border-borde px-5 text-sm font-semibold hover:bg-superficie-2"
+                >
+                  Ver inicio
+                </a>
                 <Boton
                   onClick={() => activar(t.id)}
                   disabled={!esSuper || guardando || activoId === t.id}
@@ -207,8 +217,6 @@ export function PanelTemas() {
           }}
         />
       )}
-
-      <SelectorLanding esSuper={esSuper} />
     </div>
   )
 }

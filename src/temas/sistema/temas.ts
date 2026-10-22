@@ -1,25 +1,39 @@
 import { CLARO } from './claros'
 import { OSCURO } from './oscuros'
-import type { Fuentes, Radios, TemaSistema, Tokens } from './tipos'
+import type { ConfigLanding, Fuentes, Radios, TemaSistema, Tokens } from './tipos'
+
+type Hero = 'gigante' | 'centrado' | 'dividido'
+type Motivo = 'particulas' | 'puntos' | 'cuadricula' | 'chispas' | 'ninguno'
 
 /** Un tema de un solo modo usa la misma paleta en los dos: así nunca depende de la preferencia del dispositivo. */
-const claro = (
+const unModo = (
+  modo: 'claro' | 'oscuro',
   id: string,
   nombre: string,
   referencia: string,
-  t: Tokens,
+  paleta: Tokens,
   radios: Radios,
   fuentes: Fuentes,
-): TemaSistema => ({ id, nombre, referencia, modo: 'claro', claro: t, oscuro: t, radios, fuentes })
+  landing: ConfigLanding,
+): TemaSistema => ({
+  id,
+  nombre,
+  referencia,
+  modo,
+  claro: paleta,
+  oscuro: paleta,
+  radios,
+  fuentes,
+  landing,
+})
 
-const oscuro = (
-  id: string,
-  nombre: string,
-  referencia: string,
-  t: Tokens,
-  radios: Radios,
-  fuentes: Fuentes,
-): TemaSistema => ({ id, nombre, referencia, modo: 'oscuro', claro: t, oscuro: t, radios, fuentes })
+const g = (hero: Hero, motivo: Motivo, mono = false, banda = false): ConfigLanding => ({
+  tipo: 'generico',
+  hero,
+  motivo,
+  mono,
+  banda,
+})
 
 const f = (titulos: string, texto: string, peso: number, espaciado: number): Fuentes => ({
   titulos,
@@ -27,6 +41,8 @@ const f = (titulos: string, texto: string, peso: number, espaciado: number): Fue
   peso,
   espaciado,
 })
+
+const r = (tarjeta: number, boton: number): Radios => ({ tarjeta, boton })
 
 export const TEMAS_SISTEMA: TemaSistema[] = [
   {
@@ -36,144 +52,179 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     modo: 'ambos',
     claro: CLARO.arce,
     oscuro: OSCURO.arce,
-    radios: { tarjeta: 16, boton: 12 },
+    radios: r(16, 12),
     fuentes: f('Fraunces', 'Inter', 600, -0.025),
+    landing: { tipo: 'sobrio' },
   },
-  claro(
+  unModo(
+    'claro',
     'postal',
     'Postal de Canadá',
     'Karl',
     CLARO.postal,
-    { tarjeta: 0, boton: 9999 },
+    r(0, 9999),
     f('Changa One', 'Inter', 400, 0),
+    { tipo: 'karl' },
   ),
-  oscuro(
+  unModo(
+    'oscuro',
     'atlantic',
     'Observatorio',
     'Atlantic.vc',
     OSCURO.atlantic,
-    { tarjeta: 16, boton: 8 },
+    r(16, 8),
     f('Inter', 'Inter', 400, -0.03),
+    g('centrado', 'particulas', true),
   ),
-  oscuro(
+  unModo(
+    'oscuro',
     'athletics',
     'Monografía',
     'Athletics',
     OSCURO.athletics,
-    { tarjeta: 8, boton: 9999 },
+    r(8, 9999),
     f('Cormorant Garamond', 'Inter', 300, -0.015),
+    g('gigante', 'ninguno', false, true),
   ),
-  oscuro(
+  unModo(
+    'oscuro',
     'oryzo',
     'Cuarto oscuro',
     'ORYZO AI',
     OSCURO.oryzo,
-    { tarjeta: 12, boton: 36 },
+    r(12, 36),
     f('Inter', 'Inter', 500, 0),
+    g('gigante', 'cuadricula', true),
   ),
-  oscuro(
+  unModo(
+    'oscuro',
     'dala',
     'Constelación',
     'Dala',
     OSCURO.dala,
-    { tarjeta: 24, boton: 24 },
+    r(24, 24),
     f('Inter', 'Inter', 400, -0.04),
+    g('centrado', 'particulas'),
   ),
-  oscuro(
+  unModo(
+    'oscuro',
     'auros',
     'Abismo',
     'Auros',
     OSCURO.auros,
-    { tarjeta: 16, boton: 6 },
+    r(16, 6),
     f('DM Sans', 'DM Sans', 500, -0.03),
+    g('centrado', 'puntos'),
   ),
-  claro(
+  unModo(
+    'claro',
     'superhuman',
     'Pergamino',
     'Superhuman',
     CLARO.superhuman,
-    { tarjeta: 16, boton: 16 },
+    r(16, 16),
     f('Inter', 'Inter', 500, -0.028),
+    g('dividido', 'ninguno'),
   ),
-  claro(
+  unModo(
+    'claro',
     'shadcn',
     'Plano clínico',
     'shadcn/ui',
     CLARO.shadcn,
-    { tarjeta: 24, boton: 18 },
+    r(24, 18),
     f('Geist', 'Geist', 600, -0.05),
+    g('dividido', 'cuadricula'),
   ),
-  oscuro(
+  unModo(
+    'oscuro',
     'authkit',
     'Catedral de cristal',
     'AuthKit',
     OSCURO.authkit,
-    { tarjeta: 16, boton: 9999 },
+    r(16, 9999),
     f('Space Grotesk', 'Inter', 500, 0),
+    g('centrado', 'cuadricula'),
   ),
-  claro(
+  unModo(
+    'claro',
     'caldera',
     'Caldera',
     'Caldera',
     CLARO.caldera,
-    { tarjeta: 40, boton: 9999 },
+    r(40, 9999),
     f('Bebas Neue', 'DM Sans', 400, 0.02),
+    g('gigante', 'puntos', false, true),
   ),
-  claro(
+  unModo(
+    'claro',
     'miranda',
     'Periódico',
     'Miranda',
     CLARO.miranda,
-    { tarjeta: 12, boton: 3 },
+    r(12, 3),
     f('Bodoni Moda', 'Source Serif 4', 600, -0.04),
+    g('gigante', 'ninguno', false, true),
   ),
-  claro(
+  unModo(
+    'claro',
     'papeles',
     'Papeles voladores',
     'Flying Papers',
     CLARO.papeles,
-    { tarjeta: 6, boton: 9999 },
+    r(6, 9999),
     f('Archivo Black', 'DM Sans', 400, 0.02),
+    g('gigante', 'chispas', false, true),
   ),
-  oscuro(
+  unModo(
+    'oscuro',
     'doppler',
     'Bóveda violeta',
     'Doppler',
     OSCURO.doppler,
-    { tarjeta: 20, boton: 12 },
+    r(20, 12),
     f('Inter', 'Inter', 600, -0.02),
+    g('dividido', 'particulas'),
   ),
-  claro(
+  unModo(
+    'claro',
     'timescale',
     'Papel milimetrado',
     'Timescale',
     CLARO.timescale,
-    { tarjeta: 12, boton: 9999 },
+    r(12, 9999),
     f('Geist', 'Geist', 600, -0.03),
+    g('dividido', 'cuadricula', true),
   ),
-  claro(
+  unModo(
+    'claro',
     'bigpicture',
     'Prensa',
     'Bigpicture',
     CLARO.bigpicture,
-    { tarjeta: 20, boton: 20 },
+    r(20, 20),
     f('Inter', 'Inter', 700, -0.04),
+    g('gigante', 'ninguno', true, true),
   ),
-  oscuro(
+  unModo(
+    'oscuro',
     'maciej',
     'Galería',
     'Maciej Zadykowicz',
     OSCURO.maciej,
-    { tarjeta: 16, boton: 24 },
+    r(16, 24),
     f('Inter', 'Inter', 400, -0.014),
+    g('gigante', 'chispas', true),
   ),
-  claro(
+  unModo(
+    'claro',
     'cafe',
     'Café',
     'Buy Me a Coffee',
     CLARO.cafe,
-    { tarjeta: 24, boton: 9999 },
+    r(24, 9999),
     f('Plus Jakarta Sans', 'Plus Jakarta Sans', 700, -0.04),
+    g('dividido', 'chispas'),
   ),
 ]
 
