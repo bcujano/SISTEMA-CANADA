@@ -1,0 +1,44 @@
+@media (min-width: 640px) {
+  .atlantic .atl-hero {
+    padding: 0 32px 96px;
+  }
+  .atlantic .atl-nav,
+  .atlantic .atl-seccion,
+  .atlantic .atl-pie {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .atlantic .atl-seccion {
+    padding-top: 100px;
+  }
+  .atlantic .atl-grilla {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .atlantic .atl-planes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .atlantic .atl-garantia {
+    grid-template-columns: 1fr 1fr;
+    padding: 48px;
+  }
+}
+@media (min-width: 900px) {
+  .atlantic .atl-nav-items {
+    display: flex;
+  }
+  .atlantic .atl-pregon {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .atlantic .atl-gigante {
+    font-size: min(5.2vw, 72px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlantic .atl-scroll svg {
+    animation: none;
+  }
+  .atlantic .atl-btn {
+    transition: none;
+  }
+}

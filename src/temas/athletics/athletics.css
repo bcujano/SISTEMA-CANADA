@@ -1,0 +1,157 @@
+/* Diseño «Monografía»: terciopelo negro, serif ligera, hairlines. Solo la hoja lleva color. */
+.athletics {
+  --lienzo: #000;
+  --banda: #1d1d1d;
+  --linea: #d6d5d0;
+  --tenue: rgb(255 255 255 / 0.68);
+  background: var(--lienzo);
+  color: #fff;
+  font-family: var(--fuente-athletics-sans), "Inter", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.55;
+  position: relative;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+.athletics *,
+.athletics *::before,
+.athletics *::after {
+  box-sizing: border-box;
+}
+.athletics a {
+  color: inherit;
+  text-decoration: none;
+}
+.athletics :focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 3px;
+}
+.athletics .ath-tenue {
+  color: var(--tenue);
+}
+.athletics .ath-etiqueta {
+  margin: 0 0 20px;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.athletics .ath-h1,
+.athletics .ath-h2,
+.athletics .ath-h3,
+.athletics .ath-via,
+.athletics .ath-cifra,
+.athletics .ath-precio,
+.athletics .ath-corte {
+  font-family: var(--fuente-athletics-serif), "Cormorant Garamond", "Fraunces", Georgia, serif;
+  font-weight: 300;
+}
+.athletics .ath-h1 {
+  margin: 0;
+  font-size: clamp(44px, 10vw, 116px);
+  line-height: 1.05;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.athletics .ath-h2 {
+  margin: 0;
+  font-size: clamp(38px, 6.2vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.athletics .ath-h3 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+/* Nav */
+.athletics .ath-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 20px;
+}
+.athletics .ath-marca {
+  font-family: var(--fuente-athletics-serif), "Cormorant Garamond", serif;
+  font-size: 26px;
+}
+.athletics .ath-enlaces {
+  display: none;
+  gap: 32px;
+  font-size: 16px;
+}
+.athletics .ath-enlaces a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Botones: píldora blanca con texto negro, o vacía con hairline */
+.athletics .ath-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  min-height: 44px;
+  border: 1px solid #fff;
+  border-radius: 9999px;
+  background: #fff;
+  color: #000;
+  font-size: 16px;
+  font-weight: 400;
+}
+.athletics .ath-boton.ath-vacio {
+  background: transparent;
+  color: #fff;
+  border-color: var(--linea);
+}
+.athletics .ath-boton.ath-vacio:hover {
+  border-color: #fff;
+}
+.athletics .ath-pildora {
+  background: #fff;
+  color: #000;
+  border-radius: 9999px;
+  padding: 4px 14px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Héroe */
+.athletics .ath-hero {
+  min-height: 100vh;
+  padding: 120px 20px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.athletics .ath-hoja {
+  width: min(78vw, 460px);
+  height: auto;
+  margin-bottom: 56px;
+}
+.athletics .ath-hero .ath-h1 {
+  max-width: 14ch;
+}
+.athletics .ath-sub {
+  margin: 28px 0 0;
+  max-width: 480px;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--tenue);
+}
+.athletics .ath-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}

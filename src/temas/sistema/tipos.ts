@@ -35,19 +35,8 @@ export type Fuentes = {
   espaciado: number
 }
 
-/** Cómo se arma la página de inicio de un diseño: una a medida («karl», «sobrio») o la genérica con sus rasgos. */
-export type ConfigLanding =
-  | { tipo: 'karl' }
-  | { tipo: 'sobrio' }
-  | {
-      tipo: 'generico'
-      hero: 'gigante' | 'centrado' | 'dividido'
-      motivo: 'particulas' | 'puntos' | 'cuadricula' | 'chispas' | 'ninguno'
-      /** Etiquetas en tipografía monoespaciada, con mucho espaciado. */
-      mono: boolean
-      /** Franja a todo lo ancho con una palabra enorme. */
-      banda: boolean
-    }
+/** Qué página de inicio lleva un diseño: cada uno tiene la suya, hecha a medida en `src/temas/<id>`. */
+export type ConfigLanding = { tipo: 'karl' } | { tipo: 'sobrio' } | { tipo: 'propia' }
 
 export type TemaSistema = {
   id: string

@@ -2,9 +2,6 @@ import { CLARO } from './claros'
 import { OSCURO } from './oscuros'
 import type { ConfigLanding, Fuentes, Radios, TemaSistema, Tokens } from './tipos'
 
-type Hero = 'gigante' | 'centrado' | 'dividido'
-type Motivo = 'particulas' | 'puntos' | 'cuadricula' | 'chispas' | 'ninguno'
-
 /** Un tema de un solo modo usa la misma paleta en los dos: así nunca depende de la preferencia del dispositivo. */
 const unModo = (
   modo: 'claro' | 'oscuro',
@@ -25,14 +22,6 @@ const unModo = (
   radios,
   fuentes,
   landing,
-})
-
-const g = (hero: Hero, motivo: Motivo, mono = false, banda = false): ConfigLanding => ({
-  tipo: 'generico',
-  hero,
-  motivo,
-  mono,
-  banda,
 })
 
 const f = (titulos: string, texto: string, peso: number, espaciado: number): Fuentes => ({
@@ -74,7 +63,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     OSCURO.atlantic,
     r(16, 8),
     f('Inter', 'Inter', 400, -0.03),
-    g('centrado', 'particulas', true),
+    { tipo: 'propia' },
   ),
   unModo(
     'oscuro',
@@ -84,7 +73,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     OSCURO.athletics,
     r(8, 9999),
     f('Cormorant Garamond', 'Inter', 300, -0.015),
-    g('gigante', 'ninguno', false, true),
+    { tipo: 'propia' },
   ),
   unModo(
     'oscuro',
@@ -94,7 +83,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     OSCURO.oryzo,
     r(12, 36),
     f('Inter', 'Inter', 500, 0),
-    g('gigante', 'cuadricula', true),
+    { tipo: 'propia' },
   ),
   unModo(
     'oscuro',
@@ -104,7 +93,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     OSCURO.dala,
     r(24, 24),
     f('Inter', 'Inter', 400, -0.04),
-    g('centrado', 'particulas'),
+    { tipo: 'propia' },
   ),
   unModo(
     'oscuro',
@@ -114,7 +103,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     OSCURO.auros,
     r(16, 6),
     f('DM Sans', 'DM Sans', 500, -0.03),
-    g('centrado', 'puntos'),
+    { tipo: 'propia' },
   ),
   unModo(
     'claro',
@@ -124,7 +113,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     CLARO.superhuman,
     r(16, 16),
     f('Inter', 'Inter', 500, -0.028),
-    g('dividido', 'ninguno'),
+    { tipo: 'propia' },
   ),
   unModo(
     'claro',
@@ -134,7 +123,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     CLARO.shadcn,
     r(24, 18),
     f('Geist', 'Geist', 600, -0.05),
-    g('dividido', 'cuadricula'),
+    { tipo: 'propia' },
   ),
   unModo(
     'oscuro',
@@ -144,7 +133,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     OSCURO.authkit,
     r(16, 9999),
     f('Space Grotesk', 'Inter', 500, 0),
-    g('centrado', 'cuadricula'),
+    { tipo: 'propia' },
   ),
   unModo(
     'claro',
@@ -154,7 +143,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     CLARO.caldera,
     r(40, 9999),
     f('Bebas Neue', 'DM Sans', 400, 0.02),
-    g('gigante', 'puntos', false, true),
+    { tipo: 'propia' },
   ),
   unModo(
     'claro',
@@ -164,7 +153,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     CLARO.miranda,
     r(12, 3),
     f('Bodoni Moda', 'Source Serif 4', 600, -0.04),
-    g('gigante', 'ninguno', false, true),
+    { tipo: 'propia' },
   ),
   unModo(
     'claro',
@@ -174,7 +163,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     CLARO.papeles,
     r(6, 9999),
     f('Archivo Black', 'DM Sans', 400, 0.02),
-    g('gigante', 'chispas', false, true),
+    { tipo: 'propia' },
   ),
   unModo(
     'oscuro',
@@ -184,7 +173,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     OSCURO.doppler,
     r(20, 12),
     f('Inter', 'Inter', 600, -0.02),
-    g('dividido', 'particulas'),
+    { tipo: 'propia' },
   ),
   unModo(
     'claro',
@@ -194,7 +183,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     CLARO.timescale,
     r(12, 9999),
     f('Geist', 'Geist', 600, -0.03),
-    g('dividido', 'cuadricula', true),
+    { tipo: 'propia' },
   ),
   unModo(
     'claro',
@@ -204,7 +193,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     CLARO.bigpicture,
     r(20, 20),
     f('Inter', 'Inter', 700, -0.04),
-    g('gigante', 'ninguno', true, true),
+    { tipo: 'propia' },
   ),
   unModo(
     'oscuro',
@@ -214,7 +203,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     OSCURO.maciej,
     r(16, 24),
     f('Inter', 'Inter', 400, -0.014),
-    g('gigante', 'chispas', true),
+    { tipo: 'propia' },
   ),
   unModo(
     'claro',
@@ -224,7 +213,7 @@ export const TEMAS_SISTEMA: TemaSistema[] = [
     CLARO.cafe,
     r(24, 9999),
     f('Plus Jakarta Sans', 'Plus Jakarta Sans', 700, -0.04),
-    g('dividido', 'chispas'),
+    { tipo: 'propia' },
   ),
 ]
 

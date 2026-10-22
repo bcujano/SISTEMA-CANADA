@@ -1,0 +1,477 @@
+.miranda {
+  --parchment: #e2dedb;
+  --bone: #cdc6be;
+  --ink: #1d1d1b;
+  --charcoal: #69645f;
+  --black: #000;
+  --ember: #c03f13;
+  --hueco: 43px;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--fuente-serif), "Source Serif 4", Georgia, serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  overflow-x: clip;
+  position: relative;
+}
+.miranda *,
+.miranda *::before,
+.miranda *::after {
+  box-sizing: border-box;
+}
+.miranda p,
+.miranda ul,
+.miranda ol,
+.miranda h1,
+.miranda h2,
+.miranda h3 {
+  margin: 0;
+}
+.miranda a {
+  color: inherit;
+}
+.miranda :focus-visible {
+  outline: 3px solid var(--ember);
+  outline-offset: 3px;
+}
+.m-pagina {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  gap: calc(var(--hueco) * 1.5);
+}
+/* Titulares pesados con letras casi tocándose */
+.m-titular,
+.m-h2,
+.m-banner p,
+.m-precio,
+.m-corte {
+  font-family: var(--fuente-bodoni), "Bodoni Moda", "Playfair Display", serif;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.85;
+}
+.m-titular {
+  font-size: clamp(56px, 9.4vw, 122px);
+  line-height: 0.8;
+  letter-spacing: -0.089em;
+}
+.m-h2 {
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: 0.9;
+}
+.m-sec,
+.m-h3 {
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.m-sec {
+  font-size: 19px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.m-h3 {
+  font-size: 28px;
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.m-estrella {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+/* Barra superior */
+.m-barra {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--ink);
+  padding: 14px 20px;
+  position: relative;
+}
+.m-lugar {
+  font-size: 16px;
+}
+.m-marca {
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
+  font-weight: 900;
+  font-size: 19px;
+  text-decoration: none;
+  letter-spacing: -0.03em;
+}
+.m-menu {
+  justify-self: end;
+}
+.m-menu summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+.m-menu summary::-webkit-details-marker {
+  display: none;
+}
+.m-menu nav {
+  position: absolute;
+  right: 20px;
+  top: 100%;
+  z-index: 5;
+  background: var(--parchment);
+  border: 1px solid var(--ink);
+  padding: 16px 24px;
+  display: grid;
+  gap: 10px;
+}
+/* Franja de tres columnas */
+.m-franja {
+  display: grid;
+  gap: var(--hueco);
+  padding-top: var(--hueco);
+  align-items: center;
+}
+.m-centro {
+  display: grid;
+  gap: 20px;
+  text-align: center;
+  justify-items: center;
+  order: -1;
+}
+.m-lado {
+  display: grid;
+  gap: var(--hueco);
+}
+.m-grabado {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+.m-sub {
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
+  font-weight: 500;
+  font-size: 19px;
+}
+/* Banners */
+.m-banner {
+  background: var(--ink);
+  color: var(--parchment);
+  overflow: hidden;
+  padding: 12px 0 0;
+  text-align: center;
+  white-space: nowrap;
+}
+.m-banner p {
+  margin: 0 auto;
+}
+.m-banner-canada {
+  font-size: clamp(64px, 23vw, 446px);
+  text-transform: uppercase;
+}
+.m-banner-ruta {
+  font-size: clamp(64px, 30vw, 446px);
+  text-transform: uppercase;
+}
+/* Presentación con capitular */
+.m-presenta {
+  display: grid;
+  gap: var(--hueco);
+  padding-top: var(--hueco);
+}
+.m-columnas {
+  columns: 1;
+  column-gap: var(--hueco);
+  font-size: 19px;
+}
+.m-columnas p:first-child::first-letter {
+  float: left;
+  font-family: var(--fuente-bodoni), "Bodoni Moda", serif;
+  font-weight: 900;
+  font-size: 5.6em;
+  line-height: 0.78;
+  padding: 4px 8px 0 0;
+  letter-spacing: 0;
+}
+.m-columnas p + p {
+  margin-top: 12px;
+}
+.m-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 24px;
+}
+.m-enlace,
+.m-pie a,
+.m-menu a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.m-enlace {
+  font-size: 19px;
+}
+.m-enlace:hover {
+  color: var(--ember);
+}
+/* Tarjetas de proyecto */
+.m-seccion {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.m-grilla {
+  display: grid;
+  gap: var(--hueco);
+  grid-template-columns: 1fr;
+}
+.m-proyecto {
+  background: var(--bone);
+  border: 1px solid var(--black);
+  border-radius: 11.52px;
+  box-shadow: rgba(29, 29, 27, 0.2) -4px 4px 6px 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.m-proyecto-cuerpo {
+  padding: 20px 20px 16px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.m-proyecto-cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+.m-proyecto h3 {
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 0;
+}
+.m-nuevo {
+  background: var(--ember);
+  color: #fff;
+  border-radius: 2.88px;
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  flex: none;
+}
+.m-meta {
+  list-style: none;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  background: var(--parchment);
+  color: var(--charcoal);
+  border-top: 1px solid var(--ink);
+  font-size: 15px;
+}
+.m-nota {
+  font-size: 14px;
+  color: var(--charcoal);
+}
+.m-rondas {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+.m-rondas li {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.m-corte {
+  font-size: clamp(48px, 7vw, 65px);
+  min-width: 2.4em;
+}
+.m-rondas small {
+  font-size: 15px;
+  color: var(--charcoal);
+}
+/* Ventaja con destello gótico */
+.m-ventaja {
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: var(--hueco);
+  padding: var(--hueco) 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.m-gotica {
+  font-family: var(--fuente-gotica), "Pirata One", serif;
+  font-size: clamp(72px, 11vw, 158px);
+  line-height: 0.9;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.m-lista {
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.m-dos {
+  display: grid;
+  gap: var(--hueco);
+  grid-template-columns: 1fr;
+}
+.m-caja {
+  background: var(--bone);
+  border: 1px solid var(--ink);
+  border-radius: 11.52px;
+  padding: 28px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.m-precio {
+  font-size: 56px;
+  line-height: 0.9;
+}
+.m-faq {
+  border-top: 1px solid var(--ink);
+}
+.m-faq details {
+  border-bottom: 1px solid var(--ink);
+  padding: 16px 0;
+}
+.m-faq summary {
+  cursor: pointer;
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
+  font-weight: 500;
+  font-size: 22px;
+}
+.m-faq details p {
+  margin-top: 10px;
+  max-width: 760px;
+}
+/* Sello postal */
+.m-cierre {
+  grid-template-columns: 1fr;
+  gap: var(--hueco);
+  align-items: center;
+  padding-bottom: var(--hueco);
+}
+.m-sello {
+  position: relative;
+  background: var(--bone);
+  padding: 36px 32px;
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+  justify-self: center;
+  width: 100%;
+}
+.m-sello::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 9px dotted var(--parchment);
+  pointer-events: none;
+}
+.m-sol {
+  width: 96px;
+  height: 96px;
+  justify-self: center;
+}
+.m-sello-t {
+  text-align: center;
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+}
+.m-firma {
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 30px;
+  text-align: center;
+}
+.m-fila {
+  border-bottom: 1px solid var(--ink);
+  min-height: 34px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: end;
+}
+/* Pie */
+.m-pie {
+  margin-top: var(--hueco);
+  border-top: 1px solid var(--ink);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 28px 20px 40px;
+  display: grid;
+  gap: var(--hueco);
+  grid-template-columns: 1fr;
+  font-size: 15px;
+}
+.m-pie svg {
+  width: 36px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+@media (min-width: 760px) {
+  .m-pagina,
+  .m-pie,
+  .m-barra {
+    padding-inline: 43px;
+  }
+  .m-grilla {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .m-dos,
+  .m-pie,
+  .m-cierre {
+    grid-template-columns: 1fr 1fr;
+  }
+  .m-franja {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .m-centro {
+    order: 0;
+  }
+  .m-presenta {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+  .m-columnas {
+    columns: 2;
+  }
+  .m-ventaja {
+    grid-template-columns: 1fr 1.4fr;
+  }
+}
+@media (max-width: 759px) {
+  .m-franja .m-lado:last-child .m-grabado:nth-child(2) {
+    display: none;
+  }
+  .m-franja {
+    grid-template-columns: 1fr;
+  }
+}

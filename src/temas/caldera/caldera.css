@@ -1,0 +1,417 @@
+.caldera {
+  --pumice: #e2e2df;
+  --limestone: #f7f6f2;
+  --obsidian: #070607;
+  --ember: #fc5000;
+  --plasma: #524ae9;
+  --sulfur: #f5f28e;
+  --chalk: #fff;
+  background: var(--pumice);
+  color: var(--obsidian);
+  font-family: var(--fuente-dmsans), "DM Sans", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+  position: relative;
+}
+.caldera *,
+.caldera *::before,
+.caldera *::after {
+  box-sizing: border-box;
+}
+.caldera b,
+.caldera strong,
+.caldera summary,
+.caldera h1,
+.caldera h2,
+.caldera h3 {
+  font-weight: 500;
+}
+.caldera p,
+.caldera ul,
+.caldera h1,
+.caldera h2,
+.caldera h3 {
+  margin: 0;
+}
+.caldera a {
+  color: inherit;
+}
+.caldera :focus-visible {
+  outline: 3px solid var(--plasma);
+  outline-offset: 3px;
+}
+.c-pagina {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 16px 80px;
+  display: grid;
+  gap: 80px;
+}
+/* Titulares condensados */
+.c-display,
+.c-h2,
+.c-h3,
+.c-cifra,
+.c-corte,
+.c-precio {
+  font-family: var(--fuente-anton), "Anton", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.c-display {
+  font-size: clamp(56px, 14.8vw, 189px);
+  line-height: 0.94;
+}
+.c-display-e {
+  color: var(--ember);
+}
+.c-h2 {
+  font-size: clamp(48px, 7.5vw, 80px);
+  line-height: 1;
+}
+.c-h3 {
+  font-size: 48px;
+  line-height: 1;
+  margin: 12px 0;
+}
+.c-sub {
+  font-size: 18px;
+  max-width: 560px;
+}
+.c-cap {
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  margin-top: 16px;
+}
+.c-blanco {
+  color: var(--chalk);
+}
+/* Nav */
+.c-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--limestone);
+  border-radius: 800px;
+  padding: 10px 10px 10px 24px;
+}
+.c-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 18px;
+}
+.c-logo-i {
+  width: 28px;
+  height: 28px;
+  color: var(--ember);
+}
+.c-nav-enlaces {
+  display: none;
+  gap: 32px;
+}
+.c-nav-enlaces a {
+  text-decoration: none;
+  font-size: 16px;
+}
+.c-nav-enlaces a:hover {
+  text-decoration: underline;
+}
+/* Botones y etiquetas */
+.c-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  border-radius: 800px;
+  padding: 14px 28px;
+  font: inherit;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.c-boton-chico {
+  padding: 10px 20px;
+}
+.c-boton-ember {
+  background: var(--ember);
+  color: var(--obsidian);
+}
+.c-boton-ember:hover {
+  background: #ff6a22;
+}
+.c-boton-obs {
+  background: var(--obsidian);
+  color: var(--chalk);
+}
+.c-boton-borde {
+  border-color: var(--obsidian);
+  background: transparent;
+}
+.c-boton-borde:hover {
+  background: var(--limestone);
+}
+.c-tag {
+  display: inline-block;
+  width: fit-content;
+  border-radius: 800px;
+  padding: 4px 16px;
+  font-size: 14px;
+  background: var(--limestone);
+}
+.c-sulfur {
+  background: var(--sulfur);
+  color: var(--obsidian);
+}
+.c-enlace {
+  display: inline-block;
+  margin-top: 16px;
+  text-underline-offset: 4px;
+}
+/* Héroe */
+.c-heroe {
+  display: grid;
+  gap: 32px;
+  padding-top: 16px;
+}
+.c-heroe .c-tag {
+  justify-self: start;
+}
+.c-heroe-fila {
+  display: grid;
+  gap: 40px;
+  align-items: stretch;
+}
+.c-heroe-txt {
+  display: grid;
+  gap: 32px;
+  align-content: start;
+}
+.c-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.c-halftone {
+  position: relative;
+  min-height: 320px;
+  border-radius: 40px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--plasma) 0%, #a94bb0 45%, var(--ember) 100%);
+}
+.c-ht-puntos {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--ember) 38%, transparent 41%);
+  background-size: 14px 14px;
+  -webkit-mask-image: linear-gradient(to top right, transparent 10%, #000 85%);
+  mask-image: linear-gradient(to top right, transparent 10%, #000 85%);
+}
+.c-ht-sol {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 100% 0%, var(--ember) 0 30%, transparent 62%);
+}
+/* Tira de vías */
+.c-vias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 18px;
+}
+.c-vias p {
+  padding: 8px 24px;
+}
+.c-vias p + p {
+  border-left: 1.5px dotted var(--obsidian);
+}
+/* Secciones y tarjetas */
+.c-seccion {
+  display: grid;
+  gap: 32px;
+  align-content: start;
+}
+.c-tarjeta {
+  border-radius: 40px;
+  padding: 40px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.c-lima {
+  background: var(--limestone);
+}
+.c-ember {
+  background: var(--ember);
+  color: var(--chalk);
+}
+.c-ember .c-boton-ember {
+  background: var(--obsidian);
+  color: var(--chalk);
+}
+.c-violeta {
+  background: var(--plasma);
+  color: var(--chalk);
+}
+.c-cuatro,
+.c-tres,
+.c-dos {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+}
+.c-cifra {
+  font-size: clamp(64px, 9vw, 96px);
+  line-height: 1;
+}
+.c-corte {
+  font-size: 80px;
+  line-height: 1;
+}
+.c-precio {
+  font-size: 48px;
+  line-height: 1;
+  margin-top: 8px;
+}
+.c-lista {
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+.c-ventaja {
+  position: relative;
+  overflow: hidden;
+}
+.c-ventaja-in {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  max-width: 760px;
+}
+.c-ht-blanco {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.55) 30%, transparent 34%);
+  background-size: 12px 12px;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 60%);
+  mask-image: linear-gradient(to left, #000, transparent 60%);
+}
+.c-garantia {
+  gap: 32px;
+}
+.c-faq {
+  display: grid;
+  gap: 16px;
+}
+.c-faq details {
+  padding: 24px 40px;
+  border-radius: 40px;
+}
+.c-faq summary {
+  cursor: pointer;
+  font-size: 18px;
+}
+.c-faq details p {
+  margin-top: 12px;
+}
+/* Sección oscura */
+.c-oscura {
+  background: var(--obsidian);
+  color: var(--chalk);
+  border-radius: 40px 40px 0 0;
+  padding: 80px 16px 40px;
+  display: grid;
+  gap: 32px;
+  justify-items: center;
+  text-align: center;
+}
+.c-arce {
+  width: 56px;
+  color: var(--ember);
+}
+.c-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+}
+.c-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  border: 2px solid var(--chalk);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--chalk);
+  font: inherit;
+  font-size: 16px;
+  padding: 14px 24px;
+}
+.c-input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+.c-pie {
+  margin-top: 40px;
+  display: grid;
+  gap: 8px;
+  max-width: 720px;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+}
+@media (min-width: 760px) {
+  .c-pagina {
+    padding: 24px 32px 120px;
+  }
+  .c-nav-enlaces {
+    display: flex;
+  }
+  .c-cuatro {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .c-dos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .c-heroe-fila {
+    grid-template-columns: 1fr 1fr;
+  }
+  .c-garantia {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+}
+@media (min-width: 1100px) {
+  .c-cuatro {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .c-tres {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .c-tres {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .c-tarjeta {
+    padding: 32px 24px;
+  }
+  .c-faq details {
+    padding: 20px 24px;
+  }
+  .c-vias p + p {
+    border-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-boton {
+    transition: none;
+  }
+}
