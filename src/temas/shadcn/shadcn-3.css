@@ -1,104 +1,254 @@
-/* Secciones */
-.shadcn .seccion {
-  padding-top: 80px;
+.shadcn .ent {
+  animation: sh-sube 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 70ms + 150ms);
+}
+.shadcn .heroe .botones {
+  justify-content: center;
+}
+.shadcn .botones {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-.shadcn .fila {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.shadcn .ventana-ent {
+  width: 100%;
+  margin-top: 28px;
+  text-align: left;
+  animation: sh-ventana 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 70ms + 150ms);
 }
-.shadcn .lista {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.shadcn .lista li::before {
-  content: "— ";
-  color: var(--medio);
-}
-.shadcn .seccion .btn {
-  align-self: flex-start;
-  margin-top: 8px;
-}
-.shadcn .faq {
-  gap: 0;
-  padding: 8px 20px;
-}
-.shadcn .faq details {
-  padding: 14px 0;
-  border-top: 1px solid var(--linea);
-}
-.shadcn .faq details:first-child {
-  border-top: 0;
-}
-.shadcn summary {
-  cursor: pointer;
-  font-weight: 500;
-  list-style: none;
-}
-.shadcn summary::-webkit-details-marker {
-  display: none;
-}
-.shadcn .faq details p {
-  margin-top: 8px;
-}
-.shadcn .cierre {
-  padding-top: 80px;
-  padding-bottom: 80px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  text-align: center;
-}
-.shadcn .pie {
-  background: var(--alt);
-  border-top: 1px solid var(--linea);
-  padding: 32px 0;
-  color: var(--medio);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 13px;
-}
-.shadcn .pie a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+@keyframes sh-ventana {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(14deg) translateY(50px);
+  }
 }
 
-@media (max-width: 960px) {
-  .shadcn .tres,
-  .shadcn .dos,
-  .shadcn .bento {
-    grid-template-columns: 1fr;
-  }
-  .shadcn .lateral {
-    display: none;
-  }
+/* Cinta */
+.shadcn .cinta {
+  border-block: 1px solid var(--linea);
+  background: var(--alt);
+  padding: 14px 0;
+  --mq-t: 40s;
 }
-@media (max-width: 640px) {
-  .shadcn h1 {
-    font-size: 36px;
-  }
-  .shadcn h2 {
-    font-size: 28px;
-  }
-  .shadcn .heroe {
-    padding-top: 48px;
-  }
-  .shadcn .cab-nav a:not(.btn) {
-    display: none;
-  }
+.shadcn .cinta-g {
+  display: inline-flex;
+  gap: 40px;
+  padding-right: 40px;
+  font-weight: 500;
+  color: var(--medio);
 }
-@media (prefers-reduced-motion: reduce) {
-  .shadcn * {
-    transition: none;
-    animation: none;
-  }
+.shadcn .cinta-g span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.shadcn .cinta .arce-sm {
+  color: var(--acento);
+  width: 14px;
+  height: 14px;
+}
+.shadcn .cmd-cierra {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+.shadcn .cmd {
+  position: relative;
+}
+/* Ventana del producto */
+.shadcn .tarjeta,
+.shadcn .ventana,
+.shadcn .stat,
+.shadcn .tabla-c,
+.shadcn .plan,
+.shadcn .sim,
+.shadcn .chat,
+.shadcn .mock,
+.shadcn .paso-c {
+  background: var(--carta);
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+}
+/* Cursor con brillo */
+.shadcn .glow {
+  position: relative;
+}
+.shadcn .glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--acento) 14%, transparent),
+    transparent 65%
+  );
+}
+.shadcn .glow:hover::after {
+  opacity: 1;
+}
+
+.shadcn .ventana {
+  overflow: hidden;
+  box-shadow:
+    0 30px 80px -30px rgba(0, 0, 0, 0.3),
+    var(--sombra);
+}
+.shadcn .vt-barra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--linea);
+  background: var(--alt);
+}
+.shadcn .vt-barra i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--linea);
+}
+.shadcn .vt-barra span {
+  margin-left: 10px;
+  font-size: 12px;
+  color: var(--medio);
+}
+.shadcn .vt-cuerpo {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  min-height: 340px;
+}
+.shadcn .vt-lat {
+  border-right: 1px solid var(--linea);
+  padding: 14px 10px;
+  background: var(--alt);
+}
+.shadcn .marca-lat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  padding: 0 8px 12px;
+}
+.shadcn .vt-lat ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.shadcn .vt-lat button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--medio);
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    transform 0.15s;
+}
+.shadcn .vt-lat button:hover {
+  background: var(--lienzo);
+  color: var(--tinta);
+  transform: translateX(2px);
+}
+.shadcn .vt-lat button.activo {
+  background: var(--lienzo);
+  color: var(--tinta);
+  font-weight: 500;
+}
+.shadcn .vt-main {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+.shadcn .vt-cab,
+.shadcn .vt-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.shadcn .tabs {
+  display: inline-flex;
+  background: var(--lienzo);
+  border-radius: 10px;
+  padding: 3px;
+}
+.shadcn .tabs button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--medio);
+  padding: 5px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.shadcn .tabs button.on {
+  background: var(--carta);
+  color: var(--tinta);
+  box-shadow: var(--sombra);
+}
+.shadcn .vt-panel {
+  flex: 1;
+  animation: sh-sube 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.shadcn .stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.shadcn .stats.uno {
+  grid-template-columns: 1fr;
+}
+.shadcn .stat {
+  padding: 16px;
+  box-shadow: none;
+  border: 1px solid var(--linea);
+  display: grid;
+  gap: 4px;
+}
+.shadcn .valor {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.shadcn .valor small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--medio);
+  letter-spacing: 0;
+}
+.shadcn .compacto .stat {
+  padding: 8px 12px;
+}
+.shadcn .compacto .valor {
+  font-size: 22px;
+}
+.shadcn .compacto .vt-cuerpo {
+  min-height: 260px;
+}
+.shadcn .grafica {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 200px;
+  padding-top: 6px;
 }

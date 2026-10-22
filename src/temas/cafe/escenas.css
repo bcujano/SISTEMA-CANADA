@@ -1,0 +1,357 @@
+/* Tramo pegajoso: riel horizontal que avanza con el scroll */
+.cafe .cf-tramo {
+  background: var(--cafe);
+  color: var(--crema);
+  height: 300vh;
+  position: relative;
+  --p: 0;
+}
+.cafe .cf-pega {
+  position: relative;
+  height: 100vh;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+  overflow: hidden;
+}
+.cafe .cf-tramo-cab {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 20px;
+}
+.cafe .cf-tramo h2,
+.cafe .cf-tramo .cf-etiqueta {
+  color: var(--oro);
+}
+.cafe .cf-riel {
+  display: flex;
+  gap: 32px;
+  padding: 0 max(20px, calc(50vw - 600px));
+  width: max-content;
+  transform: translate3d(calc(var(--p) * (100vw - 100%) * 1), 0, 0);
+}
+.cafe .cf-paso {
+  position: relative;
+  width: min(420px, 78vw);
+  min-height: 340px;
+  background: var(--crema);
+  color: #222;
+  border-radius: 28px;
+  padding: 44px 28px 28px;
+  box-shadow: var(--sombra);
+  rotate: calc((var(--i) - 1) * 2.2deg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+.cafe .cf-paso h3 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #000;
+}
+.cafe .cf-paso-n {
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--terra);
+}
+.cafe .cf-cinta-adh {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 84px;
+  height: 22px;
+  margin-left: -42px;
+  background: var(--oro);
+  opacity: 0.9;
+  border-radius: 4px;
+  rotate: -3deg;
+}
+.cafe .cf-paso-ilu {
+  position: absolute;
+  right: 18px;
+  top: 40px;
+  width: 80px;
+}
+.cafe .cf-mapa {
+  width: 140px;
+}
+.cafe .cf-paso .cf-giro {
+  color: var(--terra);
+}
+.cafe .cf-ruta {
+  animation: cf-marcha 1.2s linear infinite;
+}
+@keyframes cf-marcha {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.cafe .cf-barra {
+  width: min(360px, 70vw);
+  height: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 0 auto;
+  overflow: hidden;
+}
+.cafe .cf-barra span {
+  display: block;
+  height: 100%;
+  background: var(--oro);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+.cafe .cf-tramo + .cf-asistente .cf-ola-arriba {
+  display: block;
+}
+
+/* Garantía */
+.cafe .cf-garantia {
+  padding: 110px 0;
+  background: var(--crema);
+}
+.cafe .cf-garantia h2 {
+  margin: 12px 0 16px;
+}
+.cafe .cf-sello {
+  display: grid;
+  place-items: center;
+}
+.cafe .cf-sello-in {
+  width: min(320px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--oro);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  position: relative;
+}
+.cafe .cf-sello-in::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 6px dashed var(--cafe);
+  animation: cf-gira 40s linear infinite;
+}
+.cafe .cf-sello-in b {
+  font-size: 120px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--cafe);
+}
+.cafe .cf-sello-in span {
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+.cafe .cf-sello-g {
+  position: absolute;
+  top: 18%;
+  width: 60px;
+}
+.cafe .cf-lista {
+  margin: 20px 0;
+}
+.cafe .cf-lista li {
+  padding: 10px 0 10px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+}
+.cafe .cf-lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 19px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--terra);
+}
+
+/* Preguntas */
+.cafe .cf-faq-sec {
+  padding: 40px 0 110px;
+}
+.cafe .cf-faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 56px;
+  align-items: start;
+}
+.cafe .cf-faq-cab {
+  position: sticky;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cafe .cf-faq-taza {
+  width: 110px;
+}
+.cafe .cf-faq details {
+  background: #fff;
+  border-radius: 20px;
+  padding: 18px 24px;
+  margin-bottom: 12px;
+  box-shadow: var(--sombra);
+  transition: background 0.2s;
+}
+.cafe .cf-faq details[open] {
+  background: #fff7d1;
+}
+.cafe .cf-faq summary {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 18px;
+  color: #000;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cafe .cf-faq summary::-webkit-details-marker {
+  display: none;
+}
+.cafe .cf-faq summary::after {
+  content: "+";
+  font-size: 26px;
+  line-height: 1;
+  color: var(--terra);
+  transition: rotate 0.25s;
+}
+.cafe .cf-faq details[open] summary::after {
+  rotate: 45deg;
+}
+.cafe .cf-faq details p {
+  margin-top: 10px;
+}
+
+/* Cierre */
+.cafe .cf-cierre {
+  background: var(--oro);
+  color: var(--cafe);
+  position: relative;
+}
+.cafe .cf-mont-arriba {
+  color: var(--oro);
+  background: var(--crema);
+  height: 140px;
+  margin-top: -1px;
+}
+.cafe .cf-cierre-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  padding: 24px 20px 72px;
+}
+.cafe .cf-cierre h2 {
+  color: var(--cafe);
+  font-size: clamp(44px, 9vw, 120px);
+}
+.cafe .cf-cierre-taza {
+  width: 150px;
+  background: var(--cafe);
+  border-radius: 50%;
+  padding: 28px 24px 24px;
+  animation: cf-flota 5s ease-in-out infinite;
+}
+.cafe .cf-oscuro {
+  background: var(--cafe);
+  color: var(--oro);
+  box-shadow: 0 4px 0 #000;
+}
+.cafe .cf-pie {
+  background: var(--cafe);
+  color: #d8cfc0;
+  padding: 28px 20px 36px;
+  text-align: center;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cafe .cf-pie a {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .cafe .cf-cifras,
+  .cafe .cf-recibos ul,
+  .cafe .cf-faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .cafe .cf-faq-cab {
+    position: static;
+  }
+  .cafe .cf-pop {
+    max-width: 200px;
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  .cafe .cf-pop-0 {
+    left: -4px;
+    top: -34px;
+  }
+  .cafe .cf-pop-1 {
+    right: -4px;
+    top: auto;
+    bottom: 30%;
+  }
+  .cafe .cf-pop-2 {
+    left: -4px;
+    bottom: 6px;
+  }
+  .cafe .cf-modal {
+    padding: 24px 18px;
+  }
+  .cafe .cf-total b {
+    font-size: 44px;
+  }
+  .cafe .cf-garantia,
+  .cafe .cf-planes-sec {
+    padding: 72px 0;
+  }
+  .cafe .cf-paso-ilu {
+    width: 64px;
+  }
+  .cafe .cf-mapa {
+    width: 110px;
+  }
+}
+/* Sin movimiento: los pasos se apilan quietos y visibles */
+@media (prefers-reduced-motion: reduce) {
+  .cafe .cf-tramo {
+    height: auto;
+    padding: 72px 0;
+  }
+  .cafe .cf-pega {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .cafe .cf-riel {
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    transform: none;
+    padding: 0 20px;
+  }
+  .cafe .cf-barra {
+    display: none;
+  }
+  .cafe .cf-pop {
+    display: none;
+  }
+}

@@ -1,0 +1,235 @@
+/* Planes, garantía, preguntas y cierre */
+.dala .da-planes-sec,
+.dala .da-garantia,
+.dala .da-preguntas {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 120px 24px;
+}
+.dala .da-planes-sec > div:first-child,
+.dala .da-preguntas-cab {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.dala .da-aviso {
+  max-width: 620px;
+}
+.dala .da-planes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  margin-top: 56px;
+}
+.dala .da-plan-in {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  justify-items: start;
+  padding: 36px 0 12px;
+  border-top: 1px solid #333;
+  transition:
+    border-color 0.3s,
+    padding 0.4s;
+}
+.dala .da-plan-in:hover {
+  border-color: var(--iris);
+  padding-inline: 20px;
+}
+.dala .da-plan-dest {
+  border-top: 2px solid var(--azafran);
+}
+.dala .da-plan-in ul {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 16px;
+  list-style: none;
+}
+.dala .da-plan-in li::before {
+  content: "▲ ";
+  color: var(--azafran);
+  font-size: 9px;
+  vertical-align: middle;
+}
+
+.dala .da-garantia {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 64px;
+}
+.dala .da-anillo-caja {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+.dala .da-anillo {
+  display: block;
+  width: 100%;
+}
+.dala .da-anillo-p {
+  stroke-dashoffset: var(--circ);
+  transition: stroke-dashoffset 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+.dala .rv-ya .da-anillo-p {
+  stroke-dashoffset: var(--llen);
+}
+.dala .da-anillo-n {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: clamp(72px, 12vw, 140px);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.dala .da-garantia-texto {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.dala .da-garantia-texto .da-cuerpo {
+  max-width: 560px;
+}
+
+.dala .da-faq {
+  display: grid;
+  max-width: 900px;
+  margin-top: 40px;
+  border-top: 1px solid #222;
+}
+.dala .da-faq details {
+  border-bottom: 1px solid #222;
+  padding: 26px 0;
+}
+.dala .da-faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: clamp(22px, 3.2vw, 36px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  transition: color 0.2s;
+}
+.dala .da-faq summary::-webkit-details-marker {
+  display: none;
+}
+.dala .da-faq summary:hover {
+  color: var(--azafran);
+}
+.dala .da-faq summary svg {
+  flex: none;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dala .da-faq details[open] summary svg {
+  transform: rotate(180deg);
+  color: var(--azafran);
+}
+.dala .da-faq details p {
+  margin-top: 16px;
+  max-width: 680px;
+  animation: da-aparece 0.5s ease both;
+}
+
+.dala .da-cierre {
+  position: relative;
+  min-height: 90svh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  padding: 140px 24px 200px;
+  border-top: 1px solid #1d1d1d;
+}
+.dala .da-cierre-in {
+  position: relative;
+  z-index: 2;
+  max-width: 1312px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.dala .da-montanas {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 260px;
+  pointer-events: none;
+}
+.dala .da-capa {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 100%;
+  opacity: 0.8;
+}
+.dala .da-capa svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dala .da-pie {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  display: grid;
+  gap: 16px;
+}
+.dala .da-pie .da-cuerpo {
+  max-width: 640px;
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .dala .da-planes-sec,
+  .dala .da-garantia,
+  .dala .da-preguntas {
+    padding: 72px 20px;
+  }
+  .dala .da-garantia {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .dala .da-cierre {
+    padding: 100px 20px 160px;
+  }
+  .dala .da-pie {
+    padding: 32px 20px 48px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .dala .da-preguntas {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    column-gap: 80px;
+    align-items: start;
+  }
+  .dala .da-preguntas-cab {
+    grid-column: 1;
+  }
+  .dala .da-faq {
+    grid-column: 1;
+  }
+  .dala .da-faq-visual {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 140px;
+  }
+}
+@media (max-width: 999px) {
+  .dala .da-faq-visual {
+    display: none;
+  }
+}
+.dala .da-faq-visual .da-orbita {
+  width: 100%;
+}

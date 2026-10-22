@@ -1,0 +1,139 @@
+.timescale .precio {
+  font-family: var(--fuente-geist-mono), monospace;
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--naranja);
+  margin: 0;
+}
+.timescale .dest {
+  border-color: var(--naranja);
+  position: relative;
+}
+.timescale .cinta-plan {
+  position: absolute;
+  right: 16px;
+  top: -12px;
+  background: var(--lima);
+  border: 1px solid #000;
+  padding: 2px 10px;
+  font:
+    600 12px var(--fuente-geist-mono),
+    monospace;
+  text-transform: uppercase;
+}
+.timescale .tarjeta .btn {
+  width: 100%;
+}
+.timescale .destacado {
+  background: var(--lima);
+  border: 1px solid #000;
+  border-radius: 12px;
+  padding: 32px 20px;
+}
+.timescale .destacado .cifra-xl {
+  color: #000;
+  font-size: clamp(3.5rem, 14vw, 7rem);
+}
+.timescale .regla-dias {
+  display: flex;
+  gap: 3px;
+  height: 26px;
+  margin: 12px 0 20px;
+  align-items: flex-end;
+}
+.timescale .regla-dias i {
+  flex: 1;
+  background: #000;
+  height: 40%;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.05s + 0.4s);
+}
+.timescale .regla-dias i:nth-child(7n) {
+  height: 100%;
+}
+.timescale .rv-ya .regla-dias i {
+  transform: none;
+}
+.timescale .faq details {
+  border-top: 1px solid #000;
+  padding: 16px 0;
+}
+.timescale .faq details:last-child {
+  border-bottom: 1px solid #000;
+}
+.timescale .faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 18px;
+  list-style: none;
+}
+.timescale .faq summary::-webkit-details-marker {
+  display: none;
+}
+.timescale .faq summary::after {
+  content: "+";
+  float: right;
+  font-family: var(--fuente-geist-mono), monospace;
+  transition: transform 0.3s;
+}
+.timescale .faq details[open] summary::after {
+  content: "−";
+}
+.timescale .faq summary:hover {
+  color: var(--naranja);
+}
+.timescale .cierre {
+  text-align: center;
+  overflow: hidden;
+  padding: 140px 0 120px;
+}
+.timescale .capa-m {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  pointer-events: none;
+}
+.timescale .monte {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.timescale .cierre-txt {
+  position: relative;
+  z-index: 2;
+}
+.timescale .gigante {
+  font-size: clamp(2.6rem, 11vw, 6.5rem);
+  letter-spacing: -0.04em;
+}
+.timescale .hoja-gira {
+  width: 56px;
+  height: 64px;
+  display: block;
+  margin: 0 auto 16px;
+  animation: gira 14s linear infinite;
+}
+.timescale .hoja-gira path {
+  stroke: var(--naranja);
+  fill: var(--naranja);
+}
+.timescale .cierre .botones {
+  justify-content: center;
+  margin-top: 24px;
+}
+.timescale .pie {
+  border-top: 1px solid #000;
+  padding: 32px 0 48px;
+  font-size: 14px;
+  color: var(--acero);
+}
+.timescale .pie a {
+  text-decoration: underline;
+}
+@media (min-width: 900px) {
+  .timescale .destacado {
+    padding: 48px;
+  }
+}

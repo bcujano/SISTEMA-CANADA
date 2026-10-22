@@ -1,0 +1,255 @@
+/* Diseño «Flying Papers»: cartulina riso, plano, sin sombras ni degradados. Todo cuelga de .papeles. */
+.papeles {
+  --dusk: #8584bd;
+  --hivis: #f4ed36;
+  --buttery: #f9cc73;
+  --lilac: #61609a;
+  --bub: #f8c1ba;
+  --mat: #b5c995;
+  --mag: #ac4f98;
+  --fire: #c94245;
+  --bone: #f9f5f2;
+  --ink: #1a1a1a;
+  --mx: 0;
+  --my: 0;
+  --sy: 0;
+  background: var(--dusk);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: clip;
+  font-family: var(--fuente-mono-papeles), "Space Mono", monospace;
+  font-size: 12px;
+  line-height: 1;
+  position: relative;
+}
+.papeles *,
+.papeles *::before,
+.papeles *::after {
+  box-sizing: border-box;
+}
+.papeles a {
+  color: inherit;
+}
+.papeles .pa-y {
+  color: var(--hivis);
+}
+.papeles .pa-b {
+  color: var(--buttery);
+}
+.papeles .pa-ink {
+  color: var(--ink);
+}
+.papeles .pa-fire {
+  color: var(--fire);
+}
+.papeles .pa-lila {
+  color: var(--lilac);
+}
+.papeles .pa-bone {
+  color: var(--bone);
+}
+.papeles .pa-mono {
+  font-family: var(--fuente-mono-papeles), "Space Mono", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+.papeles .pa-titular,
+.papeles .pa-h2,
+.papeles .pa-wordmark {
+  font-family: var(--fuente-anton), "Anton", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.papeles .pa-h2 {
+  font-size: clamp(64px, 13vw, 184px);
+  line-height: 0.85;
+  margin-bottom: 40px;
+}
+.papeles .pa-h2 span {
+  display: inline-block;
+}
+.papeles .pa-h3 {
+  font:
+    400 28px / 0.95 var(--fuente-anton),
+    "Anton",
+    Impact,
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 12px 0;
+}
+.papeles .pa-etiqueta {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.papeles .pa-cifra {
+  font:
+    400 clamp(48px, 6vw, 72px) / 0.9 var(--fuente-anton),
+    "Anton",
+    Impact,
+    sans-serif;
+  letter-spacing: 0.02em;
+  margin: 8px 0 12px;
+  word-break: break-word;
+}
+.papeles .pa-boton {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: var(--fuente-dm-papeles), "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding: 16px 28px;
+  border-radius: 100px;
+  text-decoration: none;
+  display: inline-block;
+  border: 3px solid transparent;
+  transition:
+    transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1),
+    color 0.2s;
+}
+.papeles .pa-boton::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  background: var(--hivis);
+  border-radius: 100px;
+  transform: translateY(101%) scale(1.2, 1.4);
+  transition: transform 0.35s cubic-bezier(0.7, 0, 0.2, 1);
+  z-index: -1;
+}
+.papeles .pa-boton:hover {
+  transform: translateY(-3px) rotate(-2deg) scale(1.04);
+  color: #000;
+}
+.papeles .pa-boton:hover::before {
+  transform: translateY(0) scale(1);
+}
+.papeles .pa-crema {
+  background: var(--bone);
+  color: #000;
+  border-color: var(--bone);
+}
+.papeles .pa-contorno {
+  background: transparent;
+  color: var(--hivis);
+  border-color: var(--hivis);
+}
+.papeles .pa-contorno::before {
+  background: var(--bone);
+}
+.papeles .pa-mini {
+  padding: 10px 18px;
+  font-size: 14px;
+  border-color: #000;
+}
+.papeles .pa-grande {
+  font-size: 24px;
+  padding: 22px 44px;
+  border-color: #000;
+}
+.papeles .pa-enlace {
+  color: var(--bone);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.papeles .pa-boton:focus-visible,
+.papeles .pa-enlace:focus-visible,
+.papeles summary:focus-visible,
+.papeles .pa-nav a:focus-visible,
+.papeles .pa-mascota-b:focus-visible {
+  outline: 3px solid var(--hivis);
+  outline-offset: 3px;
+}
+.papeles .pa-lista {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.papeles .pa-lista li {
+  padding: 8px 0 8px 20px;
+  position: relative;
+}
+.papeles .pa-lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid currentColor;
+  border-radius: 100px;
+}
+.papeles .pa-carta {
+  padding: 22px;
+  border-radius: 6px;
+  border: 3px solid #000;
+  color: var(--ink);
+  transform: rotate(var(--giro, 0deg));
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  position: relative;
+}
+.papeles .pa-carta:hover {
+  transform: rotate(0deg) translateY(-10px) scale(1.03);
+}
+.papeles .pa-bub {
+  background: var(--bub);
+}
+.papeles .pa-mat {
+  background: var(--mat);
+}
+.papeles .pa-bon {
+  background: var(--bone);
+}
+.papeles .pa-mag {
+  background: var(--mag);
+  color: var(--bone);
+}
+/* Bordes rasgados entre secciones */
+.papeles .pa-corte-sec {
+  position: relative;
+}
+.papeles .pa-rasgado {
+  position: absolute;
+  left: 0;
+  top: -39px;
+  width: 100%;
+  height: 40px;
+  display: block;
+  z-index: 3;
+  pointer-events: none;
+}
+.papeles .pa-sec-datos {
+  background: var(--dusk);
+}
+.papeles .pa-sec-asist {
+  background: var(--buttery);
+}
+.papeles .pa-sec-planes {
+  background: var(--lilac);
+}
+.papeles .pa-sec-preg {
+  background: var(--bone);
+}
+.papeles .pa-sec-final {
+  background: var(--fire);
+}
+.papeles .pa-pie {
+  background: #375027;
+  color: var(--bone);
+  padding: 40px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+.papeles .pa-pie a {
+  color: var(--bone);
+}

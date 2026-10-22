@@ -1,0 +1,186 @@
+/* Tarjetas de vidrio que flotan */
+.superhuman .s-vidrio {
+  position: absolute;
+  bottom: 96px;
+  width: 280px;
+  z-index: 2;
+  translate: calc(var(--mx) * -14px) calc(var(--my) * -10px);
+  transition: translate 0.3s ease-out;
+  animation: s-aparece 1s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both;
+}
+.superhuman .s-flota {
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(41, 40, 39, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: s-bob 6s ease-in-out infinite alternate;
+}
+.superhuman .s-flota-2 {
+  animation-delay: -2s;
+}
+.superhuman .s-flota-3 {
+  animation-delay: -4s;
+}
+@keyframes s-bob {
+  to {
+    transform: translateY(-10px);
+  }
+}
+.superhuman .s-vidrio-izq {
+  left: max(24px, calc(50% - 640px));
+}
+.superhuman .s-vidrio-der {
+  right: max(24px, calc(50% - 640px));
+  bottom: 140px;
+  width: 300px;
+}
+.superhuman .s-vidrio-chip {
+  right: max(24px, calc(50% - 360px));
+  bottom: 40px;
+  width: 250px;
+  animation-delay: 1.5s;
+}
+.superhuman .s-vidrio-t {
+  font-weight: 500;
+}
+.superhuman .s-vidrio-cifra {
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.032em;
+}
+.superhuman .s-vivo {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2e9b6a;
+  margin-right: 4px;
+  animation: s-pulso 1.8s ease-in-out infinite;
+}
+@keyframes s-pulso {
+  50% {
+    box-shadow: 0 0 0 6px rgba(46, 155, 106, 0);
+    transform: scale(0.8);
+  }
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 155, 106, 0.6);
+  }
+}
+.superhuman .s-vidrio ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.superhuman .s-vidrio li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.superhuman .s-check {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 1px solid var(--tinta);
+  border-radius: 5px;
+  background: var(--lila);
+  position: relative;
+}
+.superhuman .s-check::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  opacity: 0;
+  animation: s-marca 9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 2.4s + 2s);
+}
+@keyframes s-marca {
+  8%,
+  60% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+.superhuman .s-teclea {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--tinta);
+  vertical-align: -2px;
+  animation: s-parpadea 1s steps(2) infinite;
+}
+@keyframes s-parpadea {
+  50% {
+    opacity: 0;
+  }
+}
+@media (max-width: 1100px) {
+  .superhuman .s-vidrio-chip {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .superhuman .s-heroe {
+    flex-direction: column;
+    align-items: center;
+    min-height: 0;
+    padding-bottom: 140px;
+  }
+  .superhuman .s-heroe-texto {
+    margin-top: 120px;
+    padding-bottom: 32px;
+  }
+  .superhuman .s-vidrio,
+  .superhuman .s-vidrio-der,
+  .superhuman .s-vidrio-izq {
+    position: relative;
+    inset: auto;
+    width: min(340px, calc(100% - 32px));
+    margin-top: 16px;
+    bottom: auto;
+  }
+  .superhuman .s-vidrio-izq {
+    align-self: flex-start;
+    margin-left: 16px;
+  }
+  .superhuman .s-vidrio-der {
+    align-self: flex-end;
+    margin-right: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .superhuman .s-pal > span,
+  .superhuman .s-entra,
+  .superhuman .s-vidrio,
+  .superhuman .s-flota,
+  .superhuman .s-sol,
+  .superhuman .s-niebla,
+  .superhuman .s-reflejo,
+  .superhuman .s-ondas path,
+  .superhuman .s-arce-sway,
+  .superhuman .s-pajaro,
+  .superhuman .s-vivo,
+  .superhuman .s-teclea {
+    animation: none;
+  }
+  .superhuman .s-check::after {
+    animation: none;
+    opacity: 0;
+  }
+  .superhuman li:first-child .s-check::after {
+    opacity: 1;
+  }
+}

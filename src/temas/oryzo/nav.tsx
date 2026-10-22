@@ -3,10 +3,10 @@
 import { useEffect, useState } from 'react'
 
 const ITEMS = [
-  { id: 'intro', t: 'Intro' },
-  { id: 'features', t: 'Features' },
-  { id: 'producto', t: 'Product' },
-  { id: 'contacto', t: 'Contact' },
+  { id: 'intro', t: 'Inicio' },
+  { id: 'features', t: 'Recorrido' },
+  { id: 'producto', t: 'Producto' },
+  { id: 'contacto', t: 'Contacto' },
 ]
 
 /** Navegación fija transparente: el punto subrayado sigue a la sección que estás viendo. */

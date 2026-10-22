@@ -1,0 +1,211 @@
+.doppler .dp-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 88px 24px 0;
+  text-align: center;
+}
+.doppler .dp-hero-txt {
+  position: relative;
+  z-index: 3;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.doppler .dp-hero h1 {
+  font-size: clamp(34px, 6.4vw, 88px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin: 20px 0 28px;
+}
+.doppler .dp-pal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-right: 0.26em;
+}
+.doppler .dp-pal > span {
+  display: inline-block;
+  animation: dp-sube 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.15s + var(--i) * 0.07s);
+}
+@keyframes dp-sube {
+  from {
+    transform: translateY(110%) rotate(5deg);
+    opacity: 0;
+  }
+}
+.doppler .dp-entra {
+  animation: dp-aparece 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.15s + var(--i) * 0.07s);
+}
+@keyframes dp-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.doppler .dp-punto {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--verde);
+  margin-right: 6px;
+  box-shadow: 0 0 0 0 rgb(0 245 117 / 0.6);
+  animation: dp-onda 2s infinite;
+}
+@keyframes dp-onda {
+  to {
+    box-shadow: 0 0 0 10px rgb(0 245 117 / 0);
+  }
+}
+.doppler .dp-sub {
+  color: var(--ceniza);
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.doppler .dp-acc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.doppler .dp-aurora i {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: dp-deriva 16s ease-in-out infinite alternate;
+}
+.doppler .dp-aurora i:nth-child(1) {
+  width: 520px;
+  height: 520px;
+  left: -8%;
+  top: -12%;
+  background: #6b13f5;
+}
+.doppler .dp-aurora i:nth-child(2) {
+  width: 440px;
+  height: 440px;
+  right: -6%;
+  top: 8%;
+  background: #ff5632;
+  opacity: 0.28;
+  animation-delay: -6s;
+}
+.doppler .dp-aurora i:nth-child(3) {
+  width: 380px;
+  height: 380px;
+  left: 38%;
+  top: 38%;
+  background: #ff9efa;
+  opacity: 0.2;
+  animation-delay: -11s;
+}
+@keyframes dp-deriva {
+  to {
+    transform: translate(60px, 40px) scale(1.15);
+  }
+}
+.doppler .dp-cursor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    380px circle at var(--mx) var(--my),
+    rgb(185 151 255 / 0.22),
+    transparent 70%
+  );
+}
+.doppler .dp-hero-hojas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.doppler .dp-hoja {
+  position: absolute;
+  color: var(--lav);
+  opacity: 0.2;
+  animation: dp-cae 14s ease-in-out infinite;
+}
+.doppler .dp-hoja.h1 {
+  width: 54px;
+  left: 9%;
+  top: 22%;
+}
+.doppler .dp-hoja.h2 {
+  width: 34px;
+  right: 11%;
+  top: 14%;
+  color: var(--coral);
+  animation-delay: -5s;
+}
+.doppler .dp-hoja.h3 {
+  width: 44px;
+  right: 6%;
+  top: 52%;
+  animation-delay: -9s;
+}
+@keyframes dp-cae {
+  50% {
+    transform: translate(18px, 34px) rotate(40deg);
+  }
+}
+.doppler .dp-escena {
+  position: relative;
+  max-width: 980px;
+  margin: 72px auto 0;
+  perspective: 1400px;
+}
+.doppler .dp-montes {
+  position: absolute;
+  left: -50vw;
+  right: -50vw;
+  bottom: -90px;
+  height: 340px;
+  z-index: 0;
+}
+.doppler .dp-montes svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.doppler .dp-inclina {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  transform: rotateY(calc(var(--rx) * 5deg)) rotateX(calc(var(--ry) * -4deg));
+  transition: transform 0.25s ease-out;
+  margin-bottom: -4px;
+}
+@media (max-width: 560px) {
+  .doppler .dp-hero {
+    padding: 56px 16px 0;
+  }
+  .doppler .dp-sub {
+    font-size: 16px;
+  }
+  .doppler .dp-montes {
+    height: 220px;
+    bottom: -50px;
+  }
+  .doppler .dp-escena {
+    margin-top: 48px;
+  }
+}
+.doppler .dp-pal.dp-grad {
+  background: none;
+  animation: none;
+}
+.doppler .dp-pal.dp-grad > span {
+  background: linear-gradient(91deg, #855aff 15%, #ff5632 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.04em;
+}

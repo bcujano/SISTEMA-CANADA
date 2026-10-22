@@ -1,0 +1,280 @@
+.maciej .mm-heroe {
+  position: relative;
+  background: #25262d;
+  padding-top: 24px;
+}
+.maciej .mm-nav {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  font-size: 16px;
+  --d: 0s;
+}
+.maciej .mm-desc {
+  flex: 1;
+}
+.maciej .mm-enlaces {
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  color: #858893;
+}
+.maciej .mm-enlaces a:hover {
+  color: #f2f2f3;
+}
+.maciej .mm-h1 {
+  margin: 28px 0 8px;
+  line-height: 0;
+}
+.maciej .mm-mural {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: mm-arma 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+@keyframes mm-arma {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(0.94);
+    filter: blur(14px);
+  }
+}
+.maciej .mm-bajo {
+  display: grid;
+  grid-template-columns: minmax(0, 620px) 1fr;
+  gap: 32px;
+  align-items: start;
+  padding-bottom: 230px;
+}
+.maciej .mm-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+.maciej .mm-acciones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.maciej .mm-abierto {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #384270;
+  border-radius: 64px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.maciej .mm-abierto i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3cae5c;
+  animation: mm-late 1.8s ease-in-out infinite;
+}
+@keyframes mm-late {
+  50% {
+    box-shadow: 0 0 0 7px rgba(60, 174, 92, 0);
+    transform: scale(1.25);
+  }
+  0% {
+    box-shadow: 0 0 0 0 rgba(60, 174, 92, 0.6);
+  }
+}
+/* Elementos flotantes: sello giratorio, píldoras y hojas */
+.maciej .mm-flota {
+  position: relative;
+  min-height: 300px;
+}
+.maciej .mm-insignia {
+  position: absolute;
+  right: 6%;
+  top: 0;
+  width: 220px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+}
+.maciej .mm-gira {
+  position: absolute;
+  inset: 0;
+  animation: mm-vuelta 26s linear infinite;
+}
+@keyframes mm-vuelta {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.maciej .mm-insignia-arce {
+  width: 76px;
+  color: #e0443e;
+  animation: mm-mece 5s ease-in-out infinite;
+}
+@keyframes mm-mece {
+  50% {
+    transform: rotate(8deg) scale(1.06);
+  }
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+}
+.maciej .mm-chip {
+  position: absolute;
+  padding: 10px 18px;
+  border-radius: 64px;
+  font-size: 15px;
+  color: #25262d;
+  animation: mm-flota 6s ease-in-out infinite;
+}
+.maciej .mm-chip1 {
+  left: 4%;
+  top: 40px;
+  background: #f2c230;
+  rotate: -8deg;
+}
+.maciej .mm-chip2 {
+  right: 26%;
+  top: 220px;
+  background: #ee7fb2;
+  rotate: 6deg;
+  animation-delay: -2s;
+}
+.maciej .mm-chip3 {
+  left: 24%;
+  top: 150px;
+  background: #3cae5c;
+  rotate: -3deg;
+  animation-delay: -4s;
+}
+@keyframes mm-flota {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.maciej .mm-arce-v {
+  position: absolute;
+  color: #2f6fe0;
+  animation: mm-cae 9s ease-in-out infinite;
+}
+.maciej .mm-arce-v1 {
+  width: 34px;
+  left: 50%;
+  top: 0;
+}
+.maciej .mm-arce-v2 {
+  width: 22px;
+  color: #ff8a2b;
+  left: 12%;
+  top: 240px;
+  animation-delay: -4s;
+}
+@keyframes mm-cae {
+  50% {
+    transform: translate(18px, 26px) rotate(40deg);
+  }
+}
+/* Montañas con paralaje */
+.maciej .mm-montes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 52px;
+  height: 230px;
+  pointer-events: none;
+}
+.maciej .mm-pl,
+.maciej .mm-monte {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.maciej .mm-monte {
+  display: block;
+}
+.maciej .mm-cinta {
+  position: relative;
+  background: #1b1c22;
+  padding: 18px 0;
+  font-size: 28px;
+}
+.maciej .mm-cinta-g {
+  display: flex;
+}
+.maciej .mm-cinta-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  color: #858893;
+}
+.maciej .mm-cinta-arce {
+  width: 22px;
+  color: #e0443e;
+}
+.maciej .mm-cinta-i:nth-child(3n + 2) .mm-cinta-arce {
+  color: #f2c230;
+}
+.maciej .mm-cinta-i:nth-child(3n) .mm-cinta-arce {
+  color: #3cae5c;
+}
+@media (max-width: 900px) {
+  .maciej .mm-bajo {
+    grid-template-columns: 1fr;
+    padding-bottom: 170px;
+  }
+  .maciej .mm-flota {
+    min-height: 250px;
+  }
+  .maciej .mm-insignia {
+    left: 0;
+    right: auto;
+  }
+  .maciej .mm-insignia {
+    width: 190px;
+    height: 190px;
+  }
+  .maciej .mm-chip1 {
+    left: auto;
+    right: 0;
+    top: 10px;
+  }
+  .maciej .mm-chip3 {
+    left: auto;
+    right: 18px;
+    top: 90px;
+  }
+  .maciej .mm-chip2 {
+    right: 0;
+    top: 170px;
+  }
+  .maciej .mm-montes {
+    height: 150px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maciej .mm-mural,
+  .maciej .mm-abierto i,
+  .maciej .mm-gira,
+  .maciej .mm-insignia-arce,
+  .maciej .mm-chip,
+  .maciej .mm-arce-v {
+    animation: none;
+  }
+}
+
+.maciej .mm-h1 .mm-solo-m {
+  display: none;
+}
+@media (max-width: 700px) {
+  .maciej .mm-h1 .mm-solo-d {
+    display: none;
+  }
+  .maciej .mm-h1 .mm-solo-m {
+    display: block;
+  }
+}

@@ -1,0 +1,288 @@
+/* Recorrido horizontal */
+.bigpicture .horiz {
+  position: relative;
+}
+.bigpicture .horiz-fijo {
+  position: relative;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.bigpicture .horiz-fijo[data-modo="antes"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.bigpicture .horiz-fijo[data-modo="fijo"] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+.bigpicture .horiz-fijo[data-modo="fin"] {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+.bigpicture .horiz-pista {
+  display: flex;
+  gap: 24px;
+  padding: 0 4vw;
+  will-change: transform;
+}
+.bigpicture .panel {
+  flex: none;
+  height: min(78svh, 640px);
+}
+.bigpicture .panel-intro {
+  width: min(92vw, 1500px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.bigpicture .panel-intro .display {
+  text-align: left;
+  font-size: min(150px, calc(120vw / var(--c)));
+}
+.bigpicture .desliza {
+  font-family: var(--fuente-jb), monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.bigpicture .desliza i {
+  transform: rotate(-45deg);
+  animation: empuja 1.4s ease-in-out infinite;
+}
+.bigpicture .pilar {
+  position: relative;
+  width: min(84vw, 460px);
+  padding: 28px;
+  background: var(--blanco);
+  border: 1px solid var(--tinta);
+  border-radius: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+.bigpicture .pilar:nth-of-type(even) {
+  background: var(--foil);
+}
+.bigpicture .pilar-svg {
+  width: 100%;
+  max-height: 54%;
+  margin: auto;
+  display: block;
+}
+.bigpicture .pilar-n {
+  position: absolute;
+  top: 18px;
+  left: 28px;
+  font-size: clamp(64px, 8vw, 110px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--tinta);
+}
+.bigpicture .pilar p {
+  margin: 0;
+  max-width: 36ch;
+}
+.bigpicture .h3 {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.05;
+  margin: 18px 0 10px;
+}
+.bigpicture .panel-fin {
+  width: min(70vw, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px dashed var(--tinta);
+  border-radius: 56px;
+}
+.bigpicture .fin-hoja {
+  width: 120px;
+  animation: balancea 4s ease-in-out infinite;
+}
+.bigpicture .horiz-barra {
+  position: absolute;
+  left: 4vw;
+  right: 4vw;
+  bottom: 22px;
+  height: 3px;
+  background: var(--mute);
+}
+.bigpicture .horiz-barra i {
+  display: block;
+  height: 100%;
+  background: var(--tinta);
+  transform-origin: left;
+  transform: scaleX(var(--avance, 0));
+}
+/* Secciones oscuras: el fondo cambia con una esquina enorme */
+.bigpicture .oscura {
+  background: var(--tinta);
+  color: var(--papel);
+  border-radius: var(--esq) var(--esq) 0 0;
+  padding: 96px 20px 72px;
+  margin-top: -2px;
+}
+.bigpicture .oscura > .etq {
+  text-align: center;
+}
+.bigpicture .datos-cab,
+.bigpicture .datos-cuerpo,
+.bigpicture .rondas,
+.bigpicture .rondas-t,
+.bigpicture .fuente {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.bigpicture .datos-cuerpo {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1fr;
+  align-items: center;
+  margin-top: 24px;
+}
+.bigpicture .cifras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bigpicture .cifra {
+  position: relative;
+  padding: 22px 0;
+  border-top: 1px solid var(--mute);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bigpicture .cifra::after,
+.bigpicture .valla::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 255 255 / 0.14),
+    transparent 70%
+  );
+}
+.bigpicture .cifra:hover::after,
+.bigpicture .valla:hover::after {
+  opacity: 1;
+}
+.bigpicture .cifra .num {
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  font-size: clamp(3rem, 11vw, 140px);
+}
+.bigpicture .cifra-t {
+  font-family: var(--fuente-jb), monospace;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.bigpicture .datos-mapa {
+  max-width: 560px;
+  margin: 0 auto;
+  width: 100%;
+}
+.bigpicture .mapa-svg {
+  width: 100%;
+  display: block;
+}
+.bigpicture .rondas-t {
+  margin-top: 56px;
+  margin-bottom: 20px;
+}
+.bigpicture .rondas {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+.bigpicture .valla {
+  position: relative;
+  overflow: hidden;
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 40px;
+  padding: 28px;
+  transform: perspective(900px) rotate(var(--giro, 0deg)) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    opacity 0.8s var(--curva);
+}
+.bigpicture .valla-corte {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  font-size: clamp(4rem, 9vw, 120px);
+}
+.bigpicture .valla-pie {
+  margin: 8px 0 0;
+}
+.bigpicture .oscura .fuente {
+  margin-top: 40px;
+  color: var(--mute);
+}
+/* Cinta entre secciones */
+.bigpicture .banda {
+  background: var(--tinta);
+  color: var(--papel);
+  transform: rotate(-2deg) scale(1.04);
+  margin: 40px 0;
+  padding: 18px 0;
+  border-block: 1px solid var(--papel);
+}
+.bigpicture .banda-tira {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding-right: 40px;
+  font-weight: 700;
+  font-size: clamp(28px, 5vw, 64px);
+  letter-spacing: -0.02em;
+}
+.bigpicture .banda-tira svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+@media (min-width: 900px) {
+  .bigpicture .datos-cuerpo {
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .bigpicture .rondas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 799px) {
+  .bigpicture .oscura {
+    padding-top: 72px;
+  }
+  .bigpicture .pilar {
+    border-radius: 36px;
+  }
+}

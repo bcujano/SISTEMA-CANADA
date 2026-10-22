@@ -1,0 +1,259 @@
+/* Cinta de funciones */
+.authkit .cinta {
+  position: relative;
+  z-index: 3;
+  border-block: 1px solid var(--linea);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  padding: 18px 0;
+  --mq-t: 40s;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.authkit .cinta-it {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 40px;
+  color: var(--tx2);
+  font:
+    400 14px var(--fuente-mono),
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.authkit .cinta-it svg {
+  color: var(--gb);
+}
+.authkit .cinta-it i {
+  font-style: normal;
+  color: var(--tx3);
+  margin-left: 28px;
+}
+
+/* Datos */
+.authkit .datos-malla {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+.authkit .datos-mapa {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.authkit .mapa {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.authkit .mapa .cota {
+  stroke: var(--cam);
+  stroke-width: 1;
+}
+.authkit .mapa-forma {
+  fill: color-mix(in srgb, var(--gb) 12%, transparent);
+  stroke: var(--gb);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.authkit .mapa-ruta {
+  fill: none;
+  stroke: var(--gb);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 6;
+  animation: marcha 1.6s linear infinite;
+}
+@keyframes marcha {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+.authkit .punto {
+  fill: var(--tx);
+}
+.authkit .onda {
+  fill: none;
+  stroke: var(--gb);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: onda 2.8s ease-out infinite;
+}
+@keyframes onda {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+.authkit .mapa-t {
+  fill: var(--tx2);
+  font:
+    400 10px var(--fuente-mono),
+    monospace;
+}
+.authkit .datos-col {
+  display: grid;
+  gap: 16px;
+}
+.authkit .cifra-c {
+  padding: 22px 26px;
+  height: 100%;
+}
+.authkit .esq {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--linea-f);
+}
+.authkit .e1 {
+  top: 8px;
+  left: 8px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.authkit .e2 {
+  bottom: 8px;
+  right: 8px;
+  border-left: 0;
+  border-top: 0;
+}
+.authkit .registro {
+  margin-top: 24px;
+  padding: 24px;
+}
+.authkit .rondas {
+  display: grid;
+  margin-top: 8px;
+}
+.authkit .rondas li {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--linea);
+  transition:
+    background 0.25s,
+    padding 0.25s;
+}
+.authkit .rondas li:hover {
+  background: var(--cam);
+  padding-inline: 10px;
+}
+.authkit .rondas li:first-child {
+  border-top: 0;
+}
+.authkit .rondas li div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.authkit .etq {
+  margin-bottom: 8px;
+}
+.authkit .datos .ayuda {
+  margin-top: 20px;
+}
+
+/* Seis vías: bento */
+.authkit .bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+.authkit .bento > li {
+  grid-column: span 2;
+}
+.authkit .bento > .bento-0,
+.authkit .bento > .bento-1 {
+  grid-column: span 3;
+}
+.authkit .bento > .bento-5 {
+  grid-column: span 6;
+}
+.authkit .bento-5 .bento-c {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: 20px;
+  align-items: center;
+}
+.authkit .bento-5 .circulo {
+  grid-row: span 3;
+  margin: 0;
+}
+.authkit .bento-c {
+  height: 100%;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.authkit .bento-c:hover {
+  transform: translateY(-6px);
+}
+.authkit .circulo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gb);
+  box-shadow: inset 0 0 0 1px var(--linea-f);
+  background: var(--cam);
+  margin-bottom: 10px;
+  transition:
+    transform 0.5s,
+    box-shadow 0.3s;
+}
+.authkit .bento-c:hover .circulo {
+  transform: rotate(-12deg) scale(1.1);
+  box-shadow:
+    inset 0 0 0 1px var(--gb),
+    0 0 24px var(--cam-v);
+}
+.authkit .bento-c small {
+  font:
+    500 12px var(--fuente-mono),
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+@media (max-width: 900px) {
+  .authkit .datos-malla {
+    grid-template-columns: 1fr;
+  }
+  .authkit .bento > li,
+  .authkit .bento > .bento-0,
+  .authkit .bento > .bento-1 {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 600px) {
+  .authkit .bento > li,
+  .authkit .bento > .bento-0,
+  .authkit .bento > .bento-1,
+  .authkit .bento > .bento-5 {
+    grid-column: span 6;
+  }
+  .authkit .rondas li {
+    grid-template-columns: 1fr auto;
+  }
+  .authkit .r-n {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .authkit .mapa-ruta,
+  .authkit .onda {
+    animation: none;
+  }
+}

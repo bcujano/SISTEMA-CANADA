@@ -1,0 +1,40 @@
+.timescale .regla {
+  height: 28px;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+  background:
+    repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 12px) bottom / 100% 8px no-repeat,
+    repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 60px) bottom / 100% 16px no-repeat,
+    var(--lima);
+}
+.timescale .btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.timescale .btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--naranja);
+  transform: translateY(101%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+.timescale .btn:hover::before {
+  transform: none;
+}
+.timescale .btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #000;
+  color: #000 !important;
+}
+.timescale .inv.btn:hover {
+  box-shadow: 4px 4px 0 var(--naranja);
+}
+.timescale .btn.peq:hover {
+  box-shadow: 2px 2px 0 #000;
+}

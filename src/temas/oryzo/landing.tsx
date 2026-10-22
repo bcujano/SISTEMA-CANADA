@@ -1,16 +1,23 @@
 import Link from 'next/link'
-import { fechaLarga, miles } from '@/lib/formato'
 import { MARCA } from '@/lib/marca'
 import { categoriaEnEspanol } from '@/lib/rondas'
 import type { DatosLanding } from '../tipos'
+import { Brillo } from './brillo'
+import { Datos } from './datos'
+import { Escena, type Paso } from './escena'
 import { inter } from './fuente'
 import { Hoja3D } from './hoja'
 import './oryzo.css'
+import './hoja.css'
+import './oryzo-2.css'
+import './oryzo-3.css'
+import './oryzo-4.css'
+import './oryzo-5.css'
 import { Mesa } from './mesa'
 import { Nav } from './nav'
-import { Cierre, Garantia, Pie, Planes, Preguntas, Ventaja } from './secciones'
+import { Asistente, Cierre, Garantia, Pie, Planes, Preguntas } from './secciones'
 
-const PASOS = [
+const PASOS: Paso[] = [
   {
     n: '01',
     t: 'Cuenta tu historia',
@@ -28,14 +35,50 @@ const PASOS = [
   },
 ]
 
+const TITULAR = 'Tu camino a Canadá, con las reglas oficiales y sin inventos.'
+
+function Letras({ texto }: { texto: string }) {
+  let n = 0
+  return (
+    <>
+      {texto.split(' ').map((w) => (
+        <span key={w} className="oz-palabra-bloque">
+          {w.split('').map((c) => (
+            <span
+              key={`${w}${c}${n}`}
+              className="oz-letra"
+              style={{ animationDelay: `${0.1 + n++ * 0.05}s` }}
+            >
+              {c}
+            </span>
+          ))}{' '}
+        </span>
+      ))}
+    </>
+  )
+}
+
 function Heroe({ datos }: { datos: DatosLanding }) {
   const r = datos.rondas[0]
   return (
     <header className="oz-heroe" id="intro">
       <Mesa />
-      <p className="oz-wordmark">{MARCA}</p>
+      <p className="oz-wordmark">
+        <Letras texto={MARCA} />
+      </p>
       <div className="oz-tarjeta">
-        <h1 className="oz-h1">Tu camino a Canadá, con las reglas oficiales y sin inventos.</h1>
+        <h1 className="oz-h1">
+          {TITULAR.split(' ').map((w, i) => (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: texto fijo
+              key={`${w}${i}`}
+              className="oz-palabra"
+              style={{ animationDelay: `${0.7 + i * 0.07}s` }}
+            >
+              {w}
+            </span>
+          ))}
+        </h1>
         <hr />
         <p className="oz-etq">
           {r
@@ -60,60 +103,10 @@ function Heroe({ datos }: { datos: DatosLanding }) {
           Cómo funciona
         </span>
       </a>
-    </header>
-  )
-}
-
-function Datos({ datos }: { datos: DatosLanding }) {
-  const { cifras } = datos
-  return (
-    <section className="oz-seccion oz-datos" aria-label="Datos reales">
-      <p className="oz-etq">Datos reales, no promesas</p>
-      <div className="oz-cifras">
-        {[
-          [miles(datos.rondasTotal), 'rondas de Express Entry registradas'],
-          [miles(cifras.empleadores), 'empleadores con permiso para contratar del extranjero'],
-          [miles(cifras.avisos), `avisos de empleo en ${cifras.meses} meses`],
-        ].map(([n, t]) => (
-          <div key={t}>
-            <p className="oz-num">{n}</p>
-            <p className="oz-etq">{t}</p>
-          </div>
-        ))}
-      </div>
-      {datos.rondas.length > 0 && (
-        <ul className="oz-rondas">
-          {datos.rondas.map((x) => (
-            <li key={x.etiqueta}>
-              <span>{categoriaEnEspanol(x.categoria)}</span>
-              <span>
-                {fechaLarga(x.fecha)} · {miles(x.invitaciones)} invitaciones
-              </span>
-              <span className="oz-corte">{x.corte}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      <p className="oz-etq oz-fuente">
-        Fuente: Datos abiertos del Gobierno de Canadá
-        {datos.copiaDel ? ` · copia del ${fechaLarga(datos.copiaDel)}` : ''}
+      <p className="oz-baja" aria-hidden>
+        Desliza para continuar
       </p>
-    </section>
-  )
-}
-
-/** Sección «vacío»: 100vh, la hoja al centro, titular a la izquierda y cuerpo a la derecha. */
-function Vacio({ p, i }: { p: (typeof PASOS)[number]; i: number }) {
-  return (
-    <section className="oz-vacio" id={i === 0 ? 'features' : undefined}>
-      <h2 className="oz-h2">
-        <span className="oz-etq">Paso {p.n}</span>
-        <br />
-        {p.t}
-      </h2>
-      <Hoja3D id={`oz-p${i}`} />
-      <p className="oz-cuerpo">{p.d}</p>
-    </section>
+    </header>
   )
 }
 
@@ -121,14 +114,13 @@ function Vacio({ p, i }: { p: (typeof PASOS)[number]; i: number }) {
 export function LandingOryzo({ datos }: { datos: DatosLanding }) {
   return (
     <div className={`oryzo ${inter.variable}`}>
+      <Brillo />
       <Nav marca={MARCA} />
       <main>
         <Heroe datos={datos} />
         <Datos datos={datos} />
-        {PASOS.map((p, i) => (
-          <Vacio key={p.n} p={p} i={i} />
-        ))}
-        <Ventaja />
+        <Escena pasos={PASOS} />
+        <Asistente />
         <Planes />
         <Garantia />
         <Preguntas />

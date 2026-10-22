@@ -1,0 +1,250 @@
+/* Garantía: sello que se estampa */
+.m-garantia {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: calc(var(--hueco) * 1.6) 20px;
+  display: grid;
+  gap: var(--hueco);
+  align-items: center;
+  border-top: 1px solid var(--ink);
+}
+.m-estampa {
+  --rv-s: 2.2;
+  --rv-y: 0px;
+  position: relative;
+  justify-self: center;
+  width: min(100%, 340px);
+  transform: rotate(-14deg) scale(2.2);
+  transition:
+    opacity 0.35s,
+    transform 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) var(--rv-d, 0s);
+}
+.m-estampa.rv-ya {
+  transform: rotate(-8deg);
+}
+.m-giro {
+  display: block;
+  width: 100%;
+  animation: m-gira 40s linear infinite;
+}
+.m-giro-t {
+  font-family: var(--playf);
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+}
+.m-estampa-n {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--parchment);
+  font-family: var(--titulo);
+  font-weight: 900;
+  font-size: 88px;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+}
+.m-estampa-n small {
+  font-family: var(--playf);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.m-garantia-t {
+  display: grid;
+  gap: 14px;
+}
+/* Preguntas */
+.m-preguntas {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: calc(var(--hueco) * 1.6) 20px calc(var(--hueco) * 2);
+  display: grid;
+  gap: 28px;
+}
+.m-faq {
+  border-top: 1px solid var(--ink);
+}
+.m-faq details {
+  border-bottom: 1px solid var(--ink);
+  padding: 18px 0;
+}
+.m-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--playf);
+  font-weight: 500;
+  font-size: 22px;
+}
+.m-faq summary::-webkit-details-marker {
+  display: none;
+}
+.m-faq summary:hover {
+  color: var(--ember);
+}
+.m-mas {
+  flex: none;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  transition: transform 0.35s;
+}
+.m-mas::before,
+.m-mas::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  inset: 10px 0 auto;
+  height: 2px;
+}
+.m-mas::after {
+  transform: rotate(90deg);
+}
+.m-faq details[open] .m-mas {
+  transform: rotate(135deg);
+}
+.m-faq details[open] summary {
+  color: var(--ember);
+}
+.m-faq details p {
+  margin-top: 12px;
+  max-width: 760px;
+  animation: m-fade 0.4s ease both;
+}
+/* Cierre */
+.m-cierre {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--parchment);
+  padding: calc(var(--hueco) * 2.4) 20px calc(var(--hueco) * 1.4);
+  text-align: center;
+  display: grid;
+  gap: 40px;
+  justify-items: center;
+}
+.m-cierre-in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+}
+.m-cierre .m-h2 {
+  font-size: clamp(48px, 8.4vw, 130px);
+}
+.m-cierre .m-boton {
+  justify-self: center;
+}
+.m-firma {
+  position: relative;
+  z-index: 1;
+  font-family: var(--playf);
+  font-style: italic;
+  font-size: 30px;
+  border-top: 1px solid var(--parchment);
+  padding-top: 12px;
+  min-width: 240px;
+}
+.m-hojas span {
+  position: absolute;
+  top: -60px;
+  width: 54px;
+  opacity: 0.85;
+  animation: m-cae 18s linear infinite;
+}
+@keyframes m-cae {
+  to {
+    transform: translate3d(60px, 720px, 0) rotate(300deg);
+  }
+}
+/* Pie */
+.m-pie {
+  max-width: 1440px;
+  margin: 0 auto;
+  border-top: 1px solid var(--ink);
+  padding: 28px 20px 40px;
+  display: grid;
+  gap: var(--hueco);
+  font-size: 15px;
+}
+.m-pie svg {
+  width: 56px;
+  margin-bottom: 8px;
+}
+@media (min-width: 900px) {
+  .m-garantia {
+    grid-template-columns: 1fr 1.3fr;
+    padding-inline: 43px;
+  }
+  .m-preguntas {
+    padding-inline: 43px;
+  }
+  .m-pie {
+    grid-template-columns: 1fr 1fr;
+    padding-inline: 43px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-pal,
+  .m-entra,
+  .m-imprime,
+  .m-flota,
+  .m-humo,
+  .m-rueda,
+  .m-ruta-p,
+  .m-giro,
+  .m-sol-esc,
+  .m-hojas span,
+  .m-faq details p {
+    animation: none;
+  }
+  .m-hojas span {
+    top: 20px;
+  }
+  .m-estampa {
+    transform: rotate(-8deg);
+    transition: none;
+  }
+  .m-boton,
+  .m-boton::before,
+  .m-proyecto,
+  .m-caja {
+    transition: none;
+  }
+}
+
+/* Ilustraciones vivas */
+.m-humo {
+  animation: m-humo 3s ease-in-out infinite;
+}
+@keyframes m-humo {
+  50% {
+    transform: translate(5px, -7px);
+    opacity: 0.35;
+  }
+}
+.m-rueda {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-gira 3s linear infinite;
+}
+.m-ruta-p {
+  animation: m-marcha 1.6s linear infinite;
+}
+@keyframes m-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes m-marcha {
+  to {
+    stroke-dashoffset: -18;
+  }
+}

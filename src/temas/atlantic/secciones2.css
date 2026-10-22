@@ -1,0 +1,160 @@
+/* Escena pegajosa */
+.atlantic .atl-escena {
+  position: relative;
+  height: 400vh;
+  --p: 0;
+}
+.atlantic .atl-escena-fijo {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.atlantic .atl-escena-hoja {
+  position: absolute;
+  width: min(86vw, 80vh);
+  right: -8vw;
+  top: 50%;
+  translate: 0 -50%;
+  rotate: calc(var(--p) * 40deg - 10deg);
+  opacity: 0.85;
+  z-index: 0;
+}
+.atlantic .atl-escena-hoja path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--p) * 1.15);
+}
+.atlantic .atl-escena-pal {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1400px;
+  height: 60vh;
+}
+.atlantic .atl-escena-pal li {
+  position: absolute;
+  inset: 0 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(8px);
+  transition:
+    opacity 0.6s,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s;
+}
+.atlantic .atl-escena[data-fase="0"] li[data-i="0"],
+.atlantic .atl-escena[data-fase="1"] li[data-i="1"],
+.atlantic .atl-escena[data-fase="2"] li[data-i="2"],
+.atlantic .atl-escena[data-fase="3"] li[data-i="3"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.atlantic .atl-escena[data-fase="1"] li[data-i="0"],
+.atlantic .atl-escena[data-fase="2"] li[data-i="1"],
+.atlantic .atl-escena[data-fase="3"] li[data-i="2"] {
+  transform: translateY(-40px);
+}
+.atlantic .atl-gigante {
+  margin: 0;
+  font-size: clamp(52px, 17vw, 200px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+.atlantic li[data-i="3"] .atl-gigante,
+.atlantic li[data-i="1"] .atl-gigante {
+  color: var(--cobalto);
+}
+.atlantic .atl-escena-pie {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 20px;
+  color: var(--hielo);
+}
+.atlantic .atl-escena-barra {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 32px;
+  height: 1px;
+  background: var(--linea);
+}
+.atlantic .atl-escena-barra i {
+  display: block;
+  height: 1px;
+  background: var(--cobalto);
+  transform-origin: left;
+  transform: scaleX(var(--p));
+}
+/* Pioneros */
+.atlantic .atl-pioneros {
+  display: grid;
+  gap: 56px;
+}
+.atlantic .atl-pionero {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  border-top: 1px solid var(--linea);
+  padding-top: 32px;
+}
+.atlantic .atl-retrato-caja {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  color: var(--hielo);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--carbon);
+}
+.atlantic .atl-retrato {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atlantic .atl-flash {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
+  scale: 0.2;
+  transition:
+    opacity 0.4s,
+    scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atlantic .atl-pionero:hover .atl-flash {
+  opacity: 1;
+  scale: 1.6;
+}
+.atlantic .atl-pionero:hover .atl-retrato {
+  transform: scale(1.08) rotate(-4deg);
+}
+.atlantic .atl-cita {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 24ch;
+}
+/* Enfoque */
+.atlantic .atl-enfoque {
+  display: grid;
+  gap: 0;
+}
+.atlantic .atl-enfoque > div {
+  padding: 28px 0;
+  border-top: 1px solid var(--linea);
+}
+.atlantic .atl-sep {
+  margin-bottom: 16px;
+}

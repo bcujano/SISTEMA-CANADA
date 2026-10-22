@@ -1,0 +1,115 @@
+/* Asistente */
+.superhuman .s-asistente {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.superhuman .s-asis-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.superhuman .s-reglas {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.superhuman .s-reglas li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: transform 0.3s;
+}
+.superhuman .s-reglas li:hover {
+  transform: translateX(6px);
+}
+.superhuman .s-tilde {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--lila);
+  border: 1px solid var(--tinta);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+.superhuman .s-chat {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 30px 60px rgba(41, 40, 39, 0.12);
+  min-height: 380px;
+}
+.superhuman .s-burbuja {
+  max-width: 84%;
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 4px;
+  background: #f1ecff;
+  font-size: 15px;
+  opacity: 0;
+  transform: translateY(14px);
+}
+.superhuman .s-yo {
+  align-self: flex-end;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--vino);
+  color: #fff;
+}
+.superhuman .rv-ya .s-burbuja {
+  animation: s-burbuja 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.superhuman .rv-ya .s-b1 {
+  animation-delay: 0.4s;
+}
+.superhuman .rv-ya .s-b2 {
+  animation-delay: 1.6s;
+}
+.superhuman .rv-ya .s-b3 {
+  animation-delay: 3s;
+}
+.superhuman .rv-ya .s-b4 {
+  animation-delay: 4.6s;
+}
+@keyframes s-burbuja {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.superhuman .s-puntos {
+  display: inline-flex;
+  gap: 5px;
+}
+.superhuman .s-puntos i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--violeta);
+  animation: s-rebota 1.2s ease-in-out infinite;
+}
+.superhuman .s-puntos i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.superhuman .s-puntos i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes s-rebota {
+  40% {
+    transform: translateY(-5px);
+  }
+}
+.superhuman .s-mano {
+  position: absolute;
+  right: 20px;
+  bottom: 10px;
+  font-size: 30px;
+  color: var(--violeta);
+  transform: rotate(-6deg);
+}

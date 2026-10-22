@@ -1,0 +1,164 @@
+/* Pasos pegajosos, datos, asistente y planes. */
+.papeles .pa-pasos {
+  background: var(--lilac);
+  position: relative;
+  padding-top: 30px;
+}
+.papeles .pa-reco {
+  position: relative;
+}
+.papeles .pa-reco-fijo {
+  padding: 70px 0 60px;
+}
+.papeles .pa-carril {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  padding: 0 24px;
+  align-items: center;
+}
+.papeles .pa-reco-titulo {
+  flex: 1 1 100%;
+}
+.papeles .pa-reco-titulo .pa-h2 {
+  margin-bottom: 16px;
+}
+.papeles .pa-reco-titulo .pa-h2 span {
+  display: block;
+}
+.papeles .pa-paso {
+  flex: 1 1 280px;
+  max-width: 420px;
+  background: var(--bone);
+  border: 3px solid #000;
+  border-radius: 6px;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  transform: rotate(var(--giro));
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.papeles .pa-paso.pa-bub {
+  background: var(--bub);
+}
+.papeles .pa-paso.pa-mat {
+  background: var(--mat);
+}
+.papeles .pa-paso:hover {
+  transform: rotate(0) translateY(-8px);
+}
+.papeles .pa-num {
+  position: absolute;
+  right: 12px;
+  top: -6px;
+  font:
+    400 150px / 1 var(--fuente-anton),
+    "Anton",
+    Impact,
+    sans-serif;
+  color: rgb(0 0 0 / 0.1);
+}
+.papeles .pa-ilu {
+  width: 100%;
+  max-height: 200px;
+  display: block;
+  margin-bottom: 10px;
+  position: relative;
+}
+.papeles .pa-paso:hover .pa-ilu {
+  animation: pa-menea 0.6s ease-in-out;
+}
+.papeles .pa-camino {
+  animation: pa-marcha 1.2s linear infinite;
+}
+.papeles .pa-linea-reco,
+.papeles .pa-avion-reco {
+  display: none;
+}
+/* Con scroll pegajoso */
+.papeles .pa-pegajoso {
+  height: 340vh;
+}
+.papeles .pa-pegajoso .pa-reco-fijo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100vh - 62px);
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.papeles .pa-pegajoso .pa-carril {
+  flex-wrap: nowrap;
+  width: max-content;
+  transform: translate3d(calc(var(--h, 0) * (100vw - 100%)), 0, 0);
+  padding-bottom: 60px;
+}
+.papeles .pa-pegajoso .pa-reco-titulo {
+  flex: none;
+  width: min(88vw, 520px);
+}
+.papeles .pa-pegajoso .pa-paso {
+  flex: none;
+  width: min(80vw, 400px);
+}
+.papeles .pa-pegajoso .pa-linea-reco {
+  display: block;
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 28px;
+  height: 16px;
+  border: 3px solid #000;
+  border-radius: 9px;
+  background: var(--dusk);
+}
+.papeles .pa-linea-prog {
+  display: block;
+  height: 100%;
+  width: calc(var(--h, 0) * 100%);
+  background: var(--hivis);
+}
+.papeles .pa-pegajoso .pa-avion-reco {
+  display: block;
+  position: absolute;
+  width: 56px;
+  top: -34px;
+  left: calc(var(--h, 0) * (100% - 56px));
+  transform: rotate(calc(var(--h, 0) * 14deg - 4deg));
+}
+
+.papeles .pa-pegajoso.pa-f-dentro .pa-reco-fijo {
+  position: fixed;
+  top: 62px;
+  z-index: 5;
+  background: var(--lilac);
+}
+.papeles .pa-pegajoso.pa-f-fin .pa-reco-fijo {
+  top: auto;
+  bottom: 0;
+}
+
+.papeles .pa-fondo-montes {
+  position: absolute;
+  left: -10%;
+  bottom: 0;
+  width: 120%;
+  height: 46%;
+  pointer-events: none;
+}
+.papeles .pa-pegajoso .pa-fondo-montes {
+  transform: translateX(calc(var(--h, 0) * -9%));
+}
+.papeles .pa-pegajoso .pa-fm2 {
+  transform: translateX(calc(var(--h, 0) * 7%));
+  height: 64%;
+}
+.papeles .pa-carril,
+.papeles .pa-linea-reco {
+  position: relative;
+  z-index: 1;
+}

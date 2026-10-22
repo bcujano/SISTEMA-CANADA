@@ -1,0 +1,375 @@
+/* Datos: franja amarilla */
+.cafe .cf-datos {
+  background: var(--oro);
+  color: var(--cafe);
+  position: relative;
+}
+.cafe .cf-ola-arriba {
+  color: var(--crema);
+  transform: scaleY(-1);
+  margin-top: -1px;
+}
+.cafe .cf-cinta {
+  background: var(--cafe);
+  color: var(--crema);
+  padding: 14px 0;
+  font-weight: 700;
+  font-size: 22px;
+  rotate: -1.2deg;
+  margin: 24px -20px 56px;
+  width: calc(100% + 40px);
+}
+.cafe .cf-cinta-fila {
+  display: inline-flex;
+  gap: 28px;
+  padding-right: 28px;
+  align-items: center;
+}
+.cafe .cf-cinta-fila > span {
+  display: inline-flex;
+  gap: 28px;
+  align-items: center;
+}
+.cafe .cf-cinta-arce {
+  width: 22px;
+  color: var(--terra);
+}
+.cafe .cf-datos h2,
+.cafe .cf-datos .cf-etiqueta {
+  color: var(--cafe);
+}
+.cafe .cf-cifras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.cafe .cf-cifra .cf-tarjeta {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s;
+}
+.cafe .cf-cifra .cf-tarjeta:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+.cafe .cf-deco {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 56px;
+}
+.cafe .cf-num {
+  font-size: clamp(44px, 5.4vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.042em;
+  line-height: 1;
+  color: #000;
+  margin-bottom: 8px;
+}
+.cafe .cf-recibos {
+  margin-top: 56px;
+}
+.cafe .cf-recibos ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+}
+.cafe .cf-recibo {
+  background: #fff;
+  padding: 24px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--sombra);
+  transition:
+    rotate 0.3s,
+    transform 0.3s;
+  -webkit-mask: radial-gradient(circle 8px at 8px 100%, #0000 98%, #000) 0 0 / 16px 100% repeat-x;
+  mask: radial-gradient(circle 8px at 8px 100%, #0000 98%, #000) 0 0 / 16px 100% repeat-x;
+}
+.cafe .cf-recibo:hover {
+  rotate: 0deg !important;
+  transform: translateY(-6px);
+}
+.cafe .cf-recibo b {
+  font-size: 18px;
+  font-weight: 500;
+}
+.cafe .cf-recibo small {
+  color: #717171;
+  font-size: 14px;
+}
+.cafe .cf-corte {
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--terra);
+  margin-top: 8px;
+}
+.cafe .cf-corte-et {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #717171;
+}
+.cafe .cf-fuente {
+  margin-top: 32px;
+  color: var(--cafe);
+  text-align: center;
+}
+.cafe .cf-mont-abajo {
+  color: var(--cafe);
+  height: 140px;
+  margin-top: 40px;
+  margin-bottom: -1px;
+}
+
+/* Asistente: terracota */
+.cafe .cf-asistente {
+  background: var(--terra);
+  color: #fff;
+  padding-bottom: 96px;
+  position: relative;
+}
+.cafe .cf-ola-crema {
+  color: var(--cafe);
+}
+.cafe .cf-asistente h2 {
+  color: #fff;
+  margin: 12px 0 16px;
+}
+.cafe .cf-asistente .cf-dos {
+  padding-top: 24px;
+}
+.cafe .cf-asist-arce {
+  width: 72px;
+  margin-top: 32px;
+  color: var(--oro);
+  display: block;
+}
+.cafe .cf-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fff;
+  color: #222;
+  border-radius: 32px;
+  padding: 28px;
+  box-shadow: var(--sombra);
+  rotate: 1.2deg;
+}
+.cafe .cf-burbuja {
+  max-width: 88%;
+  padding: 12px 18px;
+  border-radius: 20px 20px 20px 4px;
+  background: #f4efe0;
+  font-size: 15px;
+}
+.cafe .cf-b-yo {
+  align-self: flex-end;
+  background: var(--oro);
+  border-radius: 20px 20px 4px 20px;
+  font-weight: 500;
+}
+.cafe.js .cf-burbuja {
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+}
+.cafe.js .cf-dentro .cf-burbuja {
+  animation: cf-burb 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 0.9s);
+}
+@keyframes cf-burb {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Planes */
+.cafe .cf-planes-sec {
+  padding: 110px 0 100px;
+  background: var(--crema);
+  position: relative;
+}
+.cafe .cf-apoyo-caja {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.cafe .cf-modal {
+  background: #fff;
+  border-radius: 32px;
+  padding: 32px;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cafe .cf-modal-cab {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cafe .cf-modal h3 {
+  font-size: 30px;
+  font-weight: 500;
+  color: #000;
+}
+.cafe .cf-modal-taza {
+  width: 64px;
+}
+.cafe .cf-meses {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.cafe .cf-meses legend {
+  margin-bottom: 8px;
+}
+.cafe .cf-meses label {
+  border: 2px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 12px 4px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s;
+  position: relative;
+}
+.cafe .cf-meses label:hover {
+  border-color: var(--terra);
+  transform: translateY(-3px);
+}
+.cafe .cf-meses input {
+  position: absolute;
+  opacity: 0;
+}
+.cafe .cf-meses label:has(input:focus-visible) {
+  outline: 3px solid #000;
+}
+.cafe .cf-meses .cf-on {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: #fff;
+}
+.cafe .cf-meses-n {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.cafe .cf-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cafe .cf-total b {
+  font-size: 56px;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: #000;
+  animation: cf-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes cf-pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0.4;
+  }
+}
+.cafe .cf-ahorro {
+  font-size: 14px;
+  font-weight: 700;
+  color: #167a3e;
+}
+.cafe .cf-incluye li {
+  font-size: 14px;
+  padding: 6px 0 6px 22px;
+  border-top: 1px solid #e5e7eb;
+  position: relative;
+}
+.cafe .cf-incluye li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 13px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--oro);
+}
+.cafe .cf-apoyo {
+  background: var(--terra);
+  color: #fff;
+  border-radius: 9999px;
+  padding: 16px 24px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+.cafe .cf-apoyo:hover {
+  filter: brightness(0.93);
+  transform: scale(1.02);
+}
+/* Popovers de actividad que aparecen en secuencia */
+.cafe .cf-pop {
+  position: absolute;
+  z-index: 2;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--sombra);
+  border: 1px solid #f5d5cf;
+  max-width: 250px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  opacity: 0;
+  animation: cf-aparece 12s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 3.2s);
+}
+.cafe .cf-pop-punto {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+.cafe .cf-pop-0 {
+  top: -20px;
+  left: -60px;
+  rotate: -3deg;
+}
+.cafe .cf-pop-1 {
+  top: 38%;
+  right: -90px;
+  rotate: 2deg;
+}
+.cafe .cf-pop-2 {
+  bottom: 60px;
+  left: -70px;
+  rotate: 2deg;
+}
+@keyframes cf-aparece {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+  }
+  6%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  36%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+}

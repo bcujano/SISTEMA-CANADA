@@ -1,13 +1,13 @@
-import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { type CSSProperties, Fragment } from 'react'
 import { fechaLarga, miles } from '@/lib/formato'
-import { CONTACTOS_MIN, DIAS_ACTIVOS_MIN, VENTANA_DIAS } from '@/lib/garantia'
-import { ahorroAnual, PLANES, porDia } from '@/lib/planes'
 import { categoriaEnEspanol } from '@/lib/rondas'
-import { PREGUNTAS } from '@/modulos/inicio/preguntas'
+import { Contador } from '../comun/contador'
+import { Revelar } from '../comun/revelar'
 import type { DatosLanding } from '../tipos'
+import { HojaLinea, HojaTextura } from './hoja'
+import { Escena } from './movimiento'
 
-const usd = (n: number) => `US$${n.toLocaleString('es', { maximumFractionDigits: 2 })}`
+const i = (n: number) => ({ '--i': n }) as CSSProperties
 
 const PASOS = [
   {
@@ -28,224 +28,199 @@ const PASOS = [
 ]
 
 const VIAS = [
-  { l: 'A', t: 'Express Entry', d: 'Puntaje, rondas y cortes oficiales' },
-  { l: 'B', t: 'Provincias', d: 'Las nominaciones provinciales' },
-  { l: 'C', t: 'Estudio y trabajo', d: 'Permisos para empezar desde adentro' },
-  { l: 'D', t: 'Vías poco comunes', d: 'Las que casi nadie te cuenta' },
+  {
+    l: 'A',
+    t: 'Express Entry',
+    d: 'Puntaje, rondas y cortes oficiales',
+    f: 'M4 40 40 4m0 0H16m24 0v24',
+  },
+  {
+    l: 'B',
+    t: 'Provincias',
+    d: 'Las nominaciones provinciales',
+    f: 'M6 30 14 8 30 4 42 16 34 40 12 42Z',
+  },
+  {
+    l: 'C',
+    t: 'Estudio y trabajo',
+    d: 'Permisos para empezar desde adentro',
+    f: 'M2 18 24 6l22 12-22 12ZM12 24v10c6 6 18 6 24 0V24',
+  },
+  {
+    l: 'D',
+    t: 'Vías poco comunes',
+    d: 'Las que casi nadie te cuenta',
+    f: 'M24 3l6 14 15 1-11 10 4 15-14-8-14 8 4-15L3 18l15-1Z',
+  },
 ]
 
-const VENTAJAS = [
-  'Se presenta siempre como asistente virtual automático y puedes pasar con una persona.',
-  'Usa tus datos y los cálculos oficiales; no inventa números.',
-  'Cita la fuente oficial y dice qué debe revisar un profesional regulado.',
-  'Nunca te ayuda a falsear información: eso cierra todas las puertas.',
-]
+const CINTA = ['Express Entry', 'Provincias', 'Estudio', 'Trabajo', 'Francés', 'Vías poco comunes']
 
-/** Sección de dos columnas: etiqueta y titular a la izquierda, cuerpo a la derecha. */
-function Dos({
-  id,
-  etiqueta,
-  titular,
-  banda,
-  children,
-}: {
-  id?: string
-  etiqueta: string
-  titular: ReactNode
-  banda?: boolean
-  children: ReactNode
-}) {
-  return (
-    <section id={id} className={`ath-seccion${banda ? ' ath-banda' : ''}`}>
-      <div className="ath-dos">
-        <div className="ath-izq">
-          <p className="ath-etiqueta">{etiqueta}</p>
-          <h2 className="ath-h2">{titular}</h2>
-        </div>
-        <div className="ath-der">{children}</div>
+/** Palabras que suben desde una máscara, una tras otra, al cargar la página. */
+export function Palabras({ texto, desde = 0 }: { texto: string; desde?: number }) {
+  return texto.split(' ').map((w, k) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: las palabras son fijas y pueden repetirse
+    <Fragment key={`${w}${k}`}>
+      <span className="ath-m">
+        <span className="ath-p" style={i(k + desde)}>
+          {w}
+        </span>
+      </span>{' '}
+    </Fragment>
+  ))
+}
+
+/** Cinta doble: dos líneas de serif gigante que corren en sentidos contrarios. */
+export function Cinta() {
+  const fila = (clase: string) => (
+    <div className={`mq ath-cinta ${clase}`} aria-hidden>
+      <div className="mq-pista">
+        {[0, 1].map((c) => (
+          <span key={c} className="ath-cinta-bloque">
+            {CINTA.map((x) => (
+              <span key={x}>
+                {x}
+                <HojaLinea className="ath-cinta-hoja" />
+              </span>
+            ))}
+          </span>
+        ))}
       </div>
-    </section>
+    </div>
+  )
+  return (
+    <div className="ath-cintas">
+      {fila('')}
+      {fila('ath-inversa')}
+    </div>
   )
 }
 
+/** Índice A/B/C/D: filas enormes que se rellenan con la textura de la hoja al pasar el mouse. */
 export function Indice() {
   return (
-    <section id="vias" className="ath-seccion">
-      <p className="ath-etiqueta">Tus puertas</p>
+    <section id="vias" className="ath-seccion ath-indice-sec">
+      <Revelar>
+        <p className="ath-etiqueta">Tus puertas · índice</p>
+      </Revelar>
       <ol className="ath-indice">
-        {VIAS.map((v) => (
-          <li key={v.l}>
+        {VIAS.map((v, k) => (
+          <Revelar como="li" key={v.l} retraso={k * 0.08} className="ath-fila-via ath-glow">
             <span className="ath-letra">{v.l}</span>
             <span className="ath-via">{v.t}</span>
             <span className="ath-via-d">{v.d}</span>
-          </li>
+            <svg className="ath-via-i" viewBox="0 0 48 48" fill="none" aria-hidden>
+              <path d={v.f} stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+            </svg>
+          </Revelar>
         ))}
       </ol>
     </section>
   )
 }
 
-export function Datos({ datos }: { datos: DatosLanding }) {
-  const { cifras } = datos
-  const filas = [
-    { n: miles(datos.rondasTotal), t: 'rondas de Express Entry registradas' },
-    { n: miles(cifras.empleadores), t: 'empleadores con permiso para contratar del extranjero' },
-    { n: miles(cifras.avisos), t: `avisos de empleo leídos en ${cifras.meses} meses` },
-  ]
-  return (
-    <Dos id="datos" etiqueta="Datos reales" titular="Lo que ya pasó, sin promesas.">
-      <ul className="ath-cifras">
-        {filas.map((f) => (
-          <li key={f.t}>
-            <span className="ath-cifra">{f.n}</span>
-            <span>{f.t}</span>
-          </li>
-        ))}
-      </ul>
-      {datos.rondas.length > 0 && (
-        <div className="ath-rondas">
-          <p className="ath-etiqueta">Últimas rondas de Express Entry · IRCC</p>
-          <ul>
-            {datos.rondas.map((x) => (
-              <li key={x.etiqueta}>
-                <div>
-                  <p>{categoriaEnEspanol(x.categoria)}</p>
-                  <p className="ath-tenue">
-                    {fechaLarga(x.fecha)} · {miles(x.invitaciones)} invitaciones
-                  </p>
-                </div>
-                <span className="ath-corte">{x.corte}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <p className="ath-tenue ath-fuente">
-        Datos abiertos del Gobierno de Canadá
-        {datos.copiaDel ? ` · copia del ${fechaLarga(datos.copiaDel)}` : ''}.
-      </p>
-    </Dos>
-  )
-}
-
+/** Escena pegajosa: una montaña se dibuja y una hoja la recorre mientras cambian los pasos. */
 export function Pasos() {
   return (
-    <Dos id="como" etiqueta="Cómo funciona" titular="Tres pasos, un solo viaje.">
-      <ol className="ath-pasos">
-        {PASOS.map((p) => (
-          <li key={p.n}>
-            <span className="ath-etiqueta">{p.n}</span>
-            <h3 className="ath-h3">{p.t}</h3>
-            <p>{p.d}</p>
-          </li>
-        ))}
-      </ol>
-    </Dos>
-  )
-}
-
-export function Ventaja() {
-  return (
-    <Dos etiqueta="Tu ventaja" titular="Un asistente que conoce tu caso.">
-      <ul className="ath-etiquetas">
-        {VENTAJAS.map((v) => (
-          <li key={v}>{v}</li>
-        ))}
-      </ul>
-    </Dos>
-  )
-}
-
-export function Planes() {
-  return (
-    <section id="planes" className="ath-seccion ath-banda">
-      <div className="ath-dos">
-        <div className="ath-izq">
-          <p className="ath-etiqueta">Planes</p>
-          <h2 className="ath-h2">Menos de lo que cuesta equivocarte una vez.</h2>
+    <Escena id="como" pasos={3} className="ath-pasos-esc">
+      <div className="ath-fijo">
+        <p className="ath-etiqueta ath-ancla">Cómo funciona · tres pasos</p>
+        <div className="ath-pasos-txt">
+          {PASOS.map((p, k) => (
+            <article key={p.n} className="ath-paso" data-k={k}>
+              <span className="ath-paso-n">{p.n}</span>
+              <h2 className="ath-h2">{p.t}</h2>
+              <p>{p.d}</p>
+            </article>
+          ))}
         </div>
-        <p className="ath-der">
-          Estamos en acceso por invitación: hoy entras sin pagar. Estos son los precios de
-          lanzamiento y se avisa con tiempo antes de cobrar.
-        </p>
+        <svg
+          className="ath-cordillera"
+          viewBox="0 0 800 300"
+          fill="none"
+          preserveAspectRatio="xMidYMax slice"
+          aria-hidden
+        >
+          <path
+            id="ath-ruta"
+            className="ath-trazo"
+            pathLength={1}
+            d="M0 270 90 180 160 230 290 70 380 170 450 120 560 210 650 110 800 250"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path d="M0 290H800" stroke="currentColor" strokeWidth="0.6" opacity="0.4" />
+          <g className="ath-marcador">
+            <path
+              d="M0 -14 4 -6 11 -9 9 1 17 -2 14 5 22 7 12 12 14 17 3 15 3 24H-3V15L-14 17-12 12-22 7-14 5-17-2-9 1-11-9-4-6Z"
+              fill="#d4163c"
+            />
+          </g>
+        </svg>
+        <div className="ath-progreso" aria-hidden>
+          <span />
+        </div>
       </div>
-      <div className="ath-planes">
-        {PLANES.map((p) => (
-          <article key={p.id} className="ath-tarjeta">
-            <div className="ath-fila">
-              <h3 className="ath-h3">{p.nombre}</h3>
-              {p.destacado && <span className="ath-pildora">El que más se usa</span>}
+    </Escena>
+  )
+}
+
+/** Recorrido horizontal: la página avanza de lado con las cifras y las rondas reales. */
+export function Datos({ datos }: { datos: DatosLanding }) {
+  const { cifras, rondas } = datos
+  const filas = [
+    { n: datos.rondasTotal, t: 'rondas de Express Entry registradas' },
+    { n: cifras.empleadores, t: 'empleadores con permiso para contratar del extranjero' },
+    { n: cifras.avisos, t: `avisos de empleo leídos en ${cifras.meses} meses` },
+  ]
+  return (
+    <Escena id="datos" className="ath-datos-esc">
+      <div className="ath-fijo">
+        <div className="ath-pista">
+          <div className="ath-panel ath-panel-t">
+            <p className="ath-etiqueta">Datos reales</p>
+            <h2 className="ath-h2">Lo que ya pasó, sin promesas.</h2>
+            <p className="ath-tenue">Desliza hacia abajo y el recorrido avanza de lado.</p>
+          </div>
+          {filas.map((f) => (
+            <div className="ath-panel" key={f.t}>
+              <span className="ath-cifra">
+                <Contador valor={f.n} />
+              </span>
+              <span className="ath-cifra-t">{f.t}</span>
             </div>
-            <p className="ath-tenue">{p.para}</p>
-            {p.anual === 0 ? (
-              <p className="ath-precio">Gratis</p>
-            ) : (
-              <div>
-                <p className="ath-precio">
-                  {usd(p.anual)} <span className="ath-tenue">al año</span>
-                </p>
-                <p className="ath-tenue">
-                  ≈ {usd(porDia(p))} al día · o {usd(p.mensual)} al mes. Pagando al año ahorras{' '}
-                  {usd(ahorroAnual(p))}.
-                </p>
-              </div>
-            )}
-            <ul className="ath-lista">
-              {p.incluye.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <Link
-              href="/ingresar"
-              data-evento={`clic_cta:plan_${p.id}`}
-              className={p.destacado ? 'ath-boton' : 'ath-boton ath-vacio'}
-            >
-              {p.anual === 0 ? 'Empezar gratis' : 'Crear mi cuenta'}
-            </Link>
-          </article>
-        ))}
+          ))}
+          {rondas.length > 0 && (
+            <div className="ath-panel ath-panel-r">
+              <p className="ath-etiqueta">Últimas rondas de Express Entry · IRCC</p>
+              <ul>
+                {rondas.map((x) => (
+                  <li key={x.etiqueta}>
+                    <div>
+                      <p className="ath-ronda-c">{categoriaEnEspanol(x.categoria)}</p>
+                      <p className="ath-tenue">
+                        {fechaLarga(x.fecha)} · {miles(x.invitaciones)} invitaciones
+                      </p>
+                    </div>
+                    <span className="ath-corte">{x.corte}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div className="ath-panel ath-panel-f">
+            <HojaTextura uid="d" className="ath-hoja-mini" />
+            <p className="ath-tenue">
+              Datos abiertos del Gobierno de Canadá
+              {datos.copiaDel ? ` · copia del ${fechaLarga(datos.copiaDel)}` : ''}.
+            </p>
+          </div>
+        </div>
+        <div className="ath-progreso" aria-hidden>
+          <span />
+        </div>
       </div>
-    </section>
-  )
-}
-
-export function Garantia() {
-  return (
-    <Dos
-      etiqueta={`Garantía de ${VENTANA_DIAS} días`}
-      titular="Si trabajas de verdad, te respaldamos."
-    >
-      <p>
-        Si trabajas de verdad y no ves resultados, te devolvemos tu dinero. No es una garantía de
-        visa: nadie puede prometerla. Es una garantía de que la herramienta funciona cuando la usas
-        a fondo.
-      </p>
-      <p className="ath-etiqueta ath-sep">Para pedirla, el sistema debe mostrar que</p>
-      <ul className="ath-lista">
-        <li>Completaste tu perfil y tu mapa, sin datos pendientes.</li>
-        <li>
-          Trabajaste en él al menos {DIAS_ACTIVOS_MIN} de los {VENTANA_DIAS} días.
-        </li>
-        <li>Contactaste a {CONTACTOS_MIN} empleadores o más, en varias provincias.</li>
-      </ul>
-      <Link href="/garantia" className="ath-boton ath-vacio ath-sep">
-        Leer las condiciones
-      </Link>
-    </Dos>
-  )
-}
-
-export function Preguntas() {
-  return (
-    <Dos id="preguntas" etiqueta="Preguntas frecuentes" titular="Lo que casi todos preguntan.">
-      <div className="ath-preguntas">
-        {PREGUNTAS.map((x) => (
-          <details key={x.p}>
-            <summary>{x.p}</summary>
-            <p>{x.r}</p>
-          </details>
-        ))}
-      </div>
-    </Dos>
+    </Escena>
   )
 }

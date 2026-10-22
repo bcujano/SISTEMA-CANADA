@@ -1,10 +1,17 @@
 import Link from 'next/link'
 import { MARCA } from '@/lib/marca'
+import { categoriaEnEspanol } from '@/lib/rondas'
 import type { DatosLanding } from '../tipos'
 import { bodoni, gotica, playfair, serif } from './fuente'
-import { Arce, Estrella, Maleta, Mapa, Tren } from './ilustraciones'
+import { Estrella, Maleta, Mapa, Tren } from './ilustraciones'
 import './miranda.css'
-import { Garantia, Planes, Preguntas, Proyectos, Rondas, Sello, Ventaja } from './secciones'
+import './miranda-b.css'
+import './miranda-c.css'
+import './miranda-d.css'
+import { BannerPisado, Brillo } from './movimiento'
+import { Noche, Pasos, Presentacion } from './secciones'
+import { Cierre, Garantia, Pie, Planes, Preguntas, Ventaja } from './secciones2'
+import { SelloGiro } from './sello'
 
 function Barra() {
   return (
@@ -13,60 +20,51 @@ function Barra() {
       <Link href="/" className="m-marca">
         {MARCA}
       </Link>
-      <details className="m-menu">
-        <summary aria-label="Menú">
-          <span aria-hidden>☰</span>
-        </summary>
-        <nav aria-label="Principal">
-          <a href="#como">Cómo funciona</a>
-          <a href="#planes">Planes</a>
-          <a href="#preguntas">Preguntas</a>
-          <Link href="/ingresar">Ingresar</Link>
-        </nav>
-      </details>
+      <nav aria-label="Principal" className="m-nav">
+        <a href="#como">Cómo funciona</a>
+        <a href="#planes">Planes</a>
+        <a href="#preguntas">Preguntas</a>
+        <Link href="/ingresar">Ingresar</Link>
+      </nav>
     </header>
   )
 }
 
+const PALABRAS = ['Tu', 'camino', 'a', 'Canadá']
+
+/** Portada de periódico: el titular se compone palabra por palabra y los grabados se imprimen. */
 function Portada() {
   return (
-    <section className="m-franja">
-      <div className="m-lado">
-        <Maleta />
+    <Brillo className="m-franja">
+      <div className="m-lado m-lado-i">
+        <div className="m-imprime" style={{ '--d': '0.9s' } as React.CSSProperties}>
+          <div className="m-flota">
+            <Maleta />
+          </div>
+        </div>
       </div>
       <div className="m-centro">
-        <p className="m-sec">
+        <p className="m-sec m-entra" style={{ '--d': '0.1s' } as React.CSSProperties}>
           <Estrella className="m-estrella" /> De cero hasta aterrizar en Canadá
         </p>
-        <h1 className="m-titular">Tu camino a Canadá</h1>
-        <p className="m-sub">Con las reglas oficiales y sin inventos.</p>
-      </div>
-      <div className="m-lado">
-        <Mapa />
-        <Tren />
-      </div>
-    </section>
-  )
-}
-
-function Presentacion() {
-  return (
-    <section className="m-seccion m-presenta">
-      <div className="m-columnas">
-        <p>
-          Descubre cuántos puntos tienes hoy, qué puertas se abren para tu perfil, también las poco
-          comunes, y qué hacer primero. Cada número sale de las tablas oficiales con su fuente y su
-          fecha, y ninguno lo inventa una máquina.
+        <h1 className="m-titular">
+          <span className="m-sr">Tu camino a Canadá</span>
+          {PALABRAS.map((p, i) => (
+            <span
+              key={p}
+              aria-hidden
+              className="m-pal"
+              style={{ '--d': `${0.25 + i * 0.18}s` } as React.CSSProperties}
+            >
+              {p}
+            </span>
+          ))}
+        </h1>
+        <p className="m-sub m-entra" style={{ '--d': '1.1s' } as React.CSSProperties}>
+          Con las reglas oficiales y sin inventos.
         </p>
-        <p>
-          Si tu perfil es difícil, nunca verás un simple «no calificas»: verás la escalera de pasos
-          para subir. Y si prefieres hablar con una persona, el asistente te pasa con ella.
-        </p>
-      </div>
-      <div>
-        <h2 className="m-h2">Tu ruta, hoja por hoja</h2>
-        <p className="m-enlaces">
-          <Link href="/ingresar" className="m-enlace" data-evento="clic_cta:miranda_hero">
+        <p className="m-ctas m-entra" style={{ '--d': '1.3s' } as React.CSSProperties}>
+          <Link href="/ingresar" className="m-boton" data-evento="clic_cta:miranda_hero">
             Crear mi cuenta
           </Link>
           <Link href="/puntaje" className="m-enlace">
@@ -74,34 +72,48 @@ function Presentacion() {
           </Link>
         </p>
       </div>
-    </section>
+      <div className="m-lado m-lado-d">
+        <div className="m-imprime" style={{ '--d': '1.1s' } as React.CSSProperties}>
+          <div className="m-flota m-flota-2">
+            <Mapa />
+          </div>
+        </div>
+        <div className="m-imprime m-tren-w" style={{ '--d': '1.4s' } as React.CSSProperties}>
+          <div className="m-flota">
+            <Tren />
+          </div>
+        </div>
+      </div>
+      <SelloGiro
+        id="m-g0"
+        texto="RUTA CANADÁ · SIN INVENTOS · REGLAS OFICIALES · "
+        className="m-sello-hero"
+      />
+    </Brillo>
   )
 }
 
-function Banner({ palabra, clase }: { palabra: string; clase: string }) {
+/** Cinta de teletipo: las rondas reales si hay, y el lema siempre. */
+function Cinta({ datos }: { datos: DatosLanding }) {
+  const items = [
+    'Reglas oficiales',
+    ...datos.rondas.map((r) => `${categoriaEnEspanol(r.categoria)} · corte ${r.corte}`),
+    'Con su fuente y su fecha',
+    'Información, no representación',
+  ]
+  const una = items.map((t) => (
+    <span key={t} className="m-cinta-i">
+      {t}
+      <Estrella className="m-estrella" />
+    </span>
+  ))
   return (
-    <div className="m-banner" aria-hidden>
-      <p className={clase}>{palabra}</p>
+    <div className="m-cinta mq" aria-hidden>
+      <div className="mq-pista" style={{ '--mq-t': '38s' } as React.CSSProperties}>
+        <span className="m-cinta-g">{una}</span>
+        <span className="m-cinta-g">{una}</span>
+      </div>
     </div>
-  )
-}
-
-function Pie() {
-  return (
-    <footer className="m-pie">
-      <div>
-        <Arce />
-        <p>
-          {MARCA} es una herramienta de información, no asesoría migratoria ni representación legal.
-        </p>
-      </div>
-      <div>
-        <p>No estamos afiliados al Gobierno de Canadá ni a IRCC.</p>
-        <p>
-          <Link href="/aviso-legal">Aviso legal</Link> · <Link href="/privacidad">Privacidad</Link>
-        </p>
-      </div>
-    </footer>
   )
 }
 
@@ -112,23 +124,20 @@ export function LandingMiranda({ datos }: { datos: DatosLanding }) {
       className={`miranda ${bodoni.variable} ${playfair.variable} ${serif.variable} ${gotica.variable}`}
     >
       <Barra />
-      <main className="m-pagina">
+      <main>
         <Portada />
-      </main>
-      <Banner palabra="Canadá" clase="m-banner-canada" />
-      <div className="m-pagina">
-        <Presentacion />
-        <Proyectos datos={datos} />
-        <Rondas datos={datos} />
-      </div>
-      <Banner palabra="Ruta" clase="m-banner-ruta" />
-      <div className="m-pagina">
+        <BannerPisado lineas={['Canadá', 'Ruta']} />
+        <Cinta datos={datos} />
+        <Presentacion datos={datos} />
+        <Pasos />
+        <Noche datos={datos} />
         <Ventaja />
+        <BannerPisado lineas={['Sin', 'Inventos']} clase="m-banner-2" />
         <Planes />
         <Garantia />
         <Preguntas />
-        <Sello />
-      </div>
+        <Cierre />
+      </main>
       <Pie />
     </div>
   )

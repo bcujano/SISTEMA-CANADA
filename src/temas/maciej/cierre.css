@@ -1,0 +1,206 @@
+/* Preguntas */
+.maciej .mm-preguntas {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 64px;
+  padding-top: 40px;
+  padding-bottom: 110px;
+}
+.maciej .mm-preg-cab {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+}
+.maciej .mm-faq {
+  display: flex;
+  flex-direction: column;
+}
+.maciej .mm-faq details {
+  border-top: 1px solid #383a42;
+  padding: 22px 0;
+}
+.maciej .mm-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  transition:
+    color 0.2s,
+    padding 0.3s;
+}
+.maciej .mm-faq summary:hover {
+  padding-left: 12px;
+}
+.maciej .mm-faq summary::-webkit-details-marker {
+  display: none;
+}
+.maciej .mm-faq summary:focus-visible {
+  outline: 2px solid #f2c230;
+  outline-offset: 6px;
+}
+.maciej .mm-mas {
+  flex: none;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #858893;
+  transition:
+    transform 0.4s,
+    background 0.3s;
+}
+.maciej .mm-mas::before,
+.maciej .mm-mas::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  top: 13px;
+  height: 1px;
+  background: #f2f2f3;
+}
+.maciej .mm-mas::after {
+  transform: rotate(90deg);
+}
+.maciej .mm-faq details[open] .mm-mas {
+  transform: rotate(135deg);
+  background: #e0443e;
+  border-color: #e0443e;
+}
+.maciej .mm-faq details p {
+  margin-top: 14px;
+  max-width: 720px;
+  line-height: 1.35;
+  animation: mm-sube 0.5s both;
+}
+
+/* Cierre y pie */
+.maciej .mm-cierre {
+  position: relative;
+  background: #25262d;
+  padding: 80px 0 330px;
+  overflow: hidden;
+}
+.maciej .mm-cierre .mm-c {
+  position: relative;
+  z-index: 2;
+}
+.maciej .mm-mural-c {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 12px 0 32px;
+}
+.maciej .mm-cierre-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.maciej .mm-montes-pie {
+  bottom: 0;
+  height: 260px;
+}
+.maciej .mm-pie {
+  background: #1b1c22;
+  padding: 36px 0 48px;
+}
+.maciej .mm-pie .mm-c {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.maciej .mm-arce {
+  width: 36px;
+  color: #e0443e;
+  margin-bottom: 8px;
+}
+.maciej .mm-pie a {
+  border-bottom: 1px solid #54565f;
+}
+@media (max-width: 900px) {
+  .maciej .mm-planes-g,
+  .maciej .mm-preguntas {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .maciej .mm-preg-cab {
+    position: static;
+  }
+  .maciej .mm-hitos {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 36px;
+  }
+  .maciej .mm-riel {
+    right: 0;
+  }
+}
+@media (max-width: 600px) {
+  .maciej .mm-hitos {
+    grid-template-columns: 1fr;
+  }
+  .maciej .mm-riel {
+    left: 9px;
+    right: auto;
+    top: 8px;
+    bottom: 40px;
+    width: 3px;
+    height: auto;
+  }
+  .maciej .mm-relleno {
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+  }
+  .maciej .rv-ya .mm-relleno {
+    transform: scaleY(1);
+  }
+  .maciej .mm-hitos li {
+    padding-top: 0;
+    padding-left: 40px;
+  }
+  .maciej .mm-punto {
+    top: 2px;
+  }
+  .maciej .mm-plan {
+    padding: 28px 22px;
+  }
+  .maciej .mm-cierre {
+    padding-bottom: 240px;
+  }
+  .maciej .mm-montes-pie {
+    height: 180px;
+  }
+  .maciej .mm-faq summary {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maciej .mm-relleno {
+    transform: scale(1);
+    transition: none;
+  }
+  .maciej .mm-punto {
+    transform: scale(1);
+    transition: none;
+  }
+  .maciej .mm-inclina,
+  .maciej .mm-faq details p {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}
+
+.maciej .mm-plan-d .mm-meta {
+  color: #c9cdea;
+}
+
+.maciej .mm-garantia > .rv:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.maciej .mm-garantia .mm-t56 {
+  margin-top: 0;
+}

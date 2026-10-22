@@ -1,0 +1,296 @@
+/* Planes, garantía, preguntas, cierre, pie y movimiento reducido */
+.athletics .ath-planes {
+  display: grid;
+  gap: 20px;
+  margin-top: 64px;
+}
+.athletics .ath-planes > .rv {
+  display: flex;
+}
+.athletics .ath-tarjeta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      circle 280px at var(--mx, 50%) var(--my, -20%),
+      rgb(212 22 60 / 0.4),
+      transparent 70%
+    ),
+    #0c0c0c;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.3s;
+}
+.athletics .ath-tarjeta:hover {
+  transform: translateY(-8px);
+  border-color: #fff;
+}
+.athletics .ath-tarjeta p {
+  margin: 0;
+}
+.athletics .ath-tarjeta .ath-boton {
+  margin-top: auto;
+}
+.athletics .ath-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.athletics .ath-precio {
+  font-size: 44px;
+  line-height: 1.1;
+}
+.athletics .ath-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.athletics .ath-lista li {
+  position: relative;
+  padding-left: 22px;
+}
+.athletics .ath-lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 10px;
+  height: 1px;
+  background: var(--rojo);
+}
+.athletics .ath-sep {
+  margin-top: 28px;
+}
+@media (min-width: 1000px) {
+  .athletics .ath-planes {
+    grid-template-columns: repeat(var(--n, 3), 1fr);
+  }
+}
+
+/* Garantía */
+.athletics .ath-banda {
+  background: var(--banda);
+}
+.athletics .ath-anillo-c {
+  position: relative;
+  width: min(78vw, 420px);
+  aspect-ratio: 1;
+}
+.athletics .ath-anillo {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+}
+.athletics .ath-a-fondo {
+  stroke: rgb(255 255 255 / 0.25);
+  stroke-width: 0.8;
+}
+.athletics .ath-a-arco {
+  stroke: var(--rojo);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+}
+.athletics .rv-ya .ath-a-arco {
+  stroke-dashoffset: calc(1 - var(--f, 0));
+}
+.athletics .ath-anillo-n {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.athletics .ath-anillo-n .ath-cifra {
+  font-size: clamp(90px, 20vw, 150px);
+}
+.athletics .ath-anillo-n .ath-etiqueta {
+  margin: 0;
+}
+
+/* Preguntas */
+.athletics .ath-preguntas details {
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+.athletics .ath-preguntas .rv:last-child details {
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+}
+.athletics .ath-preguntas summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+  font-family: var(--fuente-athletics-serif), "Cormorant Garamond", serif;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.2;
+  transition: color 0.3s;
+}
+.athletics .ath-preguntas summary::-webkit-details-marker {
+  display: none;
+}
+.athletics .ath-preguntas summary::after {
+  content: "+";
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 50%;
+  font-family: var(--fuente-athletics-sans), sans-serif;
+  font-size: 22px;
+  transition:
+    transform 0.4s,
+    background 0.3s;
+}
+.athletics .ath-preguntas summary:hover {
+  color: #ff7c8e;
+}
+.athletics .ath-preguntas details[open] summary::after {
+  transform: rotate(135deg);
+  background: var(--rojo);
+  border-color: var(--rojo);
+}
+.athletics .ath-preguntas details p {
+  margin: 0 0 24px;
+  max-width: 60ch;
+  color: var(--tenue);
+  animation: ath-entra 0.5s ease both;
+}
+
+/* Cierre y pie */
+.athletics .ath-cierre {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 120px 20px;
+  text-align: center;
+}
+.athletics .ath-cierre-hoja {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0.55;
+}
+.athletics .ath-hoja-gigante {
+  width: min(120vw, 1000px);
+  height: auto;
+  animation: ath-flota 18s ease-in-out infinite alternate;
+}
+.athletics .ath-cierre > :not(.ath-cierre-hoja) {
+  position: relative;
+  z-index: 1;
+}
+.athletics .ath-cierre .ath-h1 {
+  max-width: 11ch;
+  font-size: clamp(52px, 11vw, 150px);
+}
+.athletics .ath-hoja-pie {
+  display: none;
+}
+.athletics .ath-pie {
+  padding: 56px 20px 48px;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  text-align: center;
+  font-size: 14px;
+  color: var(--tenue);
+}
+.athletics .ath-pie p {
+  margin: 0;
+  max-width: 64ch;
+}
+.athletics .ath-hoja-pie-ico {
+  width: 34px;
+  height: 34px;
+  color: #fff;
+}
+.athletics .ath-pie-enlaces {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.athletics .ath-pie-enlaces a:hover {
+  text-decoration: underline;
+}
+
+/* Movimiento reducido: todo visible y quieto */
+@media (prefers-reduced-motion: reduce) {
+  .athletics .ath-p,
+  .athletics .ath-entra,
+  .athletics .ath-hoja-c,
+  .athletics .ath-hoja,
+  .athletics .ath-giro,
+  .athletics .ath-sello,
+  .athletics .ath-hoja-mini,
+  .athletics .ath-hoja-gigante {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .athletics .ath-escena,
+  .athletics .ath-datos-esc {
+    height: auto;
+  }
+  .athletics .ath-fijo {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding: 80px 20px;
+  }
+  .athletics .ath-ancla {
+    position: static;
+  }
+  .athletics .ath-pasos-txt,
+  .athletics .ath-paso {
+    position: static;
+    opacity: 1;
+    transform: none;
+    margin-bottom: 40px;
+  }
+  .athletics .ath-cordillera {
+    position: static;
+    width: 100%;
+  }
+  .athletics .ath-trazo {
+    stroke-dashoffset: 0;
+  }
+  .athletics .ath-marcador,
+  .athletics .ath-progreso {
+    display: none;
+  }
+  .athletics .ath-pista {
+    flex-wrap: wrap;
+    width: auto;
+    transform: none;
+    padding: 0;
+  }
+  .athletics .ath-a-arco {
+    transition: none;
+    stroke-dashoffset: calc(1 - var(--f, 0));
+  }
+}

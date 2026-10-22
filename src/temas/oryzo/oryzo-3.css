@@ -1,0 +1,247 @@
+/* Entrada del héroe */
+.oryzo .oz-letra {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.4em) rotateX(-70deg);
+  animation: oz-letra 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.oryzo .oz-palabra {
+  display: inline-block;
+  margin-right: 0.26em;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: oz-pal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.oryzo .oz-tarjeta {
+  animation: oz-pal 0.8s 0.5s both;
+}
+.oryzo .mesa {
+  animation: oz-mesa 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.oryzo .oz-baja {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 14px;
+  font-size: 11px;
+  transform: translateX(-50%);
+  animation: oz-late 2.2s ease-in-out infinite;
+}
+@keyframes oz-letra {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes oz-pal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes oz-mesa {
+  from {
+    transform: scale(1.12);
+    filter: brightness(0.3);
+  }
+}
+@keyframes oz-late {
+  50% {
+    opacity: 0.35;
+    transform: translate(-50%, 6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oryzo .oz-letra,
+  .oryzo .oz-palabra {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .oryzo .oz-tarjeta,
+  .oryzo .mesa,
+  .oryzo .oz-baja {
+    animation: none;
+  }
+}
+
+/* Planes */
+.oryzo .oz-planes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.oryzo .oz-plan {
+  position: relative;
+  height: 100%;
+  padding: 26px;
+  border-radius: 14px;
+  border: 1px dashed var(--madera);
+  background: linear-gradient(160deg, rgba(56, 36, 22, 0.55), transparent 70%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease-out,
+    border-color 0.3s;
+}
+.oryzo .oz-plan:hover {
+  border-color: var(--brasa);
+}
+.oryzo .oz-dest {
+  border-style: solid;
+  border-color: var(--crema);
+}
+.oryzo .oz-plan-hoja {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 110px;
+  opacity: 0.12;
+  transition: transform 0.8s;
+}
+.oryzo .oz-plan-hoja path {
+  fill: var(--crema);
+}
+.oryzo .oz-plan:hover .oz-plan-hoja {
+  transform: rotate(40deg) scale(1.2);
+  opacity: 0.25;
+}
+.oryzo .oz-puntos {
+  margin: 14px 0 20px;
+  display: grid;
+  gap: 8px;
+}
+.oryzo .oz-plan .oz-btn {
+  margin-top: auto;
+}
+.oryzo .oz-puntos li {
+  padding-left: 14px;
+  border-left: 1px dashed var(--madera);
+}
+
+/* Garantía */
+.oryzo .oz-garantia {
+  position: relative;
+  overflow: hidden;
+  padding: 120px 24px 100px;
+  background: linear-gradient(180deg, var(--nogal), var(--corteza));
+}
+.oryzo .oz-monte {
+  position: absolute;
+  inset: auto 0 -40px 0;
+  height: 66%;
+}
+.oryzo .oz-monte svg {
+  width: 100%;
+  height: 100%;
+}
+.oryzo .oz-garantia-in {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 32px;
+  justify-items: start;
+}
+.oryzo .oz-dias > span:last-child {
+  font-size: 0.28em;
+}
+.oryzo .oz-garantia .oz-cuerpo {
+  max-width: 520px;
+  margin-top: 14px;
+}
+.oryzo .oz-hitos {
+  display: grid;
+  gap: 14px;
+  max-width: 620px;
+  padding: 0;
+  list-style: none;
+}
+.oryzo .oz-hitos li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 18px;
+  background: rgba(16, 9, 4, 0.7);
+  border-left: 2px solid var(--brasa);
+}
+.oryzo .oz-hito-n {
+  flex: none;
+  font-size: 28px;
+  color: var(--brasa);
+}
+
+/* Preguntas */
+.oryzo .oz-faq {
+  margin-top: 32px;
+  max-width: 900px;
+}
+.oryzo .oz-faq details {
+  border-top: 1px dashed var(--madera);
+  padding: 18px 0;
+}
+.oryzo .oz-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  font-size: 18px;
+  line-height: 1.1;
+}
+.oryzo .oz-faq summary::-webkit-details-marker {
+  display: none;
+}
+.oryzo .oz-faq summary b {
+  margin-left: auto;
+  font-weight: 500;
+  font-size: 26px;
+  transition: transform 0.3s;
+}
+.oryzo .oz-faq details[open] summary b {
+  transform: rotate(45deg);
+  color: var(--brasa);
+}
+.oryzo .oz-faq details p {
+  margin-top: 12px;
+  padding-left: 34px;
+}
+
+/* Cierre */
+.oryzo .oz-cierre {
+  position: relative;
+  min-height: 90svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 100px 24px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 100%, rgba(220, 80, 0, 0.28), transparent 60%);
+}
+.oryzo .oz-cierre-hoja {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0.22;
+}
+.oryzo .oz-cierre-hoja .hoja {
+  width: min(90vw, 640px);
+}
+.oryzo .oz-cierre .rv {
+  position: relative;
+}
+.oryzo .oz-fin-h {
+  max-width: 900px;
+}
+.oryzo .oz-centro {
+  justify-content: center;
+}

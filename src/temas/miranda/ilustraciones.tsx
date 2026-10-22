@@ -76,6 +76,7 @@ export function Mapa() {
         strokeWidth="3"
         strokeDasharray="2 7"
         strokeLinecap="round"
+        className="m-ruta-p"
       />
       <path d="M242 38l6 14h14l-11 9 4 14-13-8-13 8 4-14-11-9h14z" fill={TINTA} />
     </Marco>
@@ -101,9 +102,13 @@ export function Tren() {
         fill="none"
         stroke={CARBON}
         strokeWidth="3"
+        className="m-humo"
       />
       {[84, 130, 176, 220].map((x) => (
-        <circle key={x} cx={x} cy="146" r="12" fill={PERGAMINO} stroke={TINTA} strokeWidth="4" />
+        <g key={x} className="m-rueda">
+          <circle cx={x} cy="146" r="12" fill={PERGAMINO} stroke={TINTA} strokeWidth="4" />
+          <path d={`M${x - 9} 146h18M${x} 137v18`} stroke={TINTA} strokeWidth="2" />
+        </g>
       ))}
       <path d="M236 126h22l-10 20h-12z" fill={TINTA} />
     </Marco>

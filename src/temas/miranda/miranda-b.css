@@ -1,0 +1,293 @@
+/* Banners con letras que se pisan */
+.m-banner {
+  --p: 0.5;
+  background: var(--ink);
+  color: var(--parchment);
+  overflow: hidden;
+  padding: 0.05em 0 0.1em;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--titulo);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(60px, 19.5vw, 380px);
+  letter-spacing: -0.08em;
+}
+.m-bl {
+  margin: 0;
+  line-height: 0.72;
+  transform: translateX(calc((var(--p) - 0.5) * -8vw));
+}
+.m-bl span {
+  display: inline-block;
+  transform: translateY(calc((var(--p) - 0.5) * var(--k) * 0.34em));
+}
+.m-bl-1 {
+  color: var(--ember);
+  margin-top: -0.06em;
+  transform: translateX(calc((var(--p) - 0.5) * 8vw));
+  -webkit-text-stroke: 0.025em var(--ink);
+  paint-order: stroke fill;
+}
+.m-banner-2 {
+  font-size: clamp(60px, 15vw, 260px);
+  background: var(--ember);
+  color: var(--ink);
+}
+.m-banner-2 .m-bl-1 {
+  color: var(--parchment);
+  -webkit-text-stroke-color: var(--ember);
+}
+/* Cinta */
+.m-cinta {
+  background: var(--parchment);
+  border-block: 1px solid var(--ink);
+  padding: 12px 0;
+  font-family: var(--playf);
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.m-cinta .mq-pista {
+  min-width: max-content;
+}
+.m-cinta-g {
+  display: inline-flex;
+}
+.m-cinta-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+}
+/* Presentación y recortes */
+.m-presenta {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: calc(var(--hueco) * 1.6) 20px calc(var(--hueco) * 1.6);
+  display: grid;
+  gap: calc(var(--hueco) * 1.4);
+}
+.m-texto {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.m-pt {
+  width: 34px;
+  height: 3px;
+  background: var(--ember);
+}
+.m-columnas {
+  columns: 1;
+  column-gap: var(--hueco);
+  column-rule: 1px solid var(--ink);
+  font-size: 19px;
+}
+.m-columnas p:first-child::first-letter {
+  float: left;
+  font-family: var(--titulo);
+  font-weight: 900;
+  font-size: 5.6em;
+  line-height: 0.78;
+  padding: 4px 8px 0 0;
+  letter-spacing: 0;
+  color: var(--ember);
+}
+.m-columnas p + p {
+  margin-top: 12px;
+}
+.m-recortes {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.m-proyecto {
+  background: var(--bone);
+  border: 1px solid var(--black);
+  border-radius: 11.52px;
+  box-shadow: rgba(29, 29, 27, 0.2) -4px 4px 6px 0;
+  overflow: hidden;
+  display: grid;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1),
+    box-shadow 0.35s;
+}
+.m-rec-0 .m-proyecto {
+  transform: rotate(-1.4deg);
+}
+.m-rec-1 .m-proyecto {
+  transform: rotate(1deg);
+}
+.m-rec-2 .m-proyecto {
+  transform: rotate(-0.6deg);
+}
+.m-proyecto:hover {
+  transform: rotate(0) translateY(-8px) scale(1.02);
+  box-shadow: -14px 14px 0 var(--ink);
+}
+.m-proyecto .m-grabado {
+  max-height: 170px;
+  object-fit: cover;
+}
+.m-proyecto-cuerpo {
+  padding: 18px 20px 14px;
+  display: grid;
+  gap: 6px;
+}
+.m-proyecto h3 {
+  font-family: var(--playf);
+  font-weight: 500;
+  font-size: 22px;
+  margin: 0;
+}
+.m-cifra {
+  font-size: clamp(48px, 5vw, 72px);
+  color: var(--ink);
+}
+.m-meta {
+  padding: 10px 20px;
+  background: var(--parchment);
+  color: var(--charcoal);
+  border-top: 1px solid var(--ink);
+  font-size: 14px;
+}
+.m-nota {
+  font-size: 14px;
+  color: var(--charcoal);
+}
+/* Pasos: recorrido horizontal pegajoso */
+.m-pasos {
+  background: var(--bone);
+  border-block: 1px solid var(--ink);
+}
+.m-hz-pista {
+  display: grid;
+  gap: 40px;
+  padding: 56px 20px;
+}
+.m-hz-barra {
+  display: none;
+}
+.m-hz.activo .m-hz-marco {
+  background: var(--bone);
+}
+.m-paso-intro {
+  display: grid;
+  gap: 14px;
+  align-content: center;
+}
+.m-guia {
+  font-family: var(--playf);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 14px;
+}
+.m-paso {
+  position: relative;
+  background: var(--parchment);
+  border: 1px solid var(--ink);
+  border-radius: 11.52px;
+  box-shadow: -8px 8px 0 var(--ink);
+  padding: 28px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  overflow: hidden;
+}
+.m-num {
+  font-size: 110px;
+  color: var(--ember);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+}
+.m-decor {
+  width: min(78%, 360px);
+  margin-top: 28px;
+  transform-origin: 50% 100%;
+}
+.m-decor .m-grabado {
+  transform: rotate(-4deg);
+  box-shadow: -8px 8px 0 var(--ink);
+}
+.m-paso > *:not(.m-num) {
+  position: relative;
+  z-index: 1;
+}
+.m-paso-img {
+  border: 1px solid var(--ink);
+}
+.m-hz.activo {
+  position: relative;
+}
+.m-hz.activo .m-hz-marco {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.m-hz[data-fase="dentro"] .m-hz-marco {
+  position: fixed;
+}
+.m-hz[data-fase="despues"] .m-hz-marco {
+  top: auto;
+  bottom: 0;
+}
+.m-hz.activo .m-hz-pista {
+  display: flex;
+  gap: 56px;
+  padding: 0 43px;
+  align-items: center;
+  will-change: transform;
+}
+.m-hz.activo .m-paso-intro {
+  flex: none;
+  width: min(42vw, 520px);
+}
+.m-hz.activo .m-paso {
+  flex: none;
+  width: min(36vw, 480px);
+}
+.m-hz.activo .m-hz-barra {
+  display: block;
+  position: absolute;
+  left: 43px;
+  right: 43px;
+  bottom: 36px;
+  height: 3px;
+  background: var(--charcoal);
+}
+.m-hz.activo .m-hz-barra i {
+  display: block;
+  height: 100%;
+  background: var(--ember);
+  transform-origin: left;
+  transform: scaleX(var(--h, 0));
+}
+@media (min-width: 900px) {
+  .m-presenta {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+    padding-inline: 43px;
+  }
+  .m-columnas {
+    columns: 2;
+  }
+  .m-recortes {
+    gap: 40px;
+  }
+  .m-proyecto {
+    grid-template-columns: 38% 1fr;
+    align-items: center;
+  }
+  .m-proyecto .m-grabado {
+    max-height: none;
+  }
+  .m-meta {
+    grid-column: 1 / -1;
+  }
+}

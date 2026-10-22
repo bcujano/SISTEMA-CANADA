@@ -1,14 +1,13 @@
 import Link from 'next/link'
 import { fechaLarga, miles } from '@/lib/formato'
-import { CONTACTOS_MIN, DIAS_ACTIVOS_MIN, VENTANA_DIAS } from '@/lib/garantia'
-import { MARCA } from '@/lib/marca'
-import { ahorroAnual, PLANES, porDia } from '@/lib/planes'
 import { categoriaEnEspanol } from '@/lib/rondas'
-import { PREGUNTAS } from '@/modulos/inicio/preguntas'
+import { Contador } from '../comun/contador'
+import { Paralaje } from '../comun/paralaje'
+import { Revelar } from '../comun/revelar'
 import type { DatosLanding } from '../tipos'
-import { Arce, Aviso, Edificio, Estrella, Maleta, Mapa, Sol, Tren } from './ilustraciones'
-
-const usd = (n: number) => `US$${n.toLocaleString('es', { maximumFractionDigits: 2 })}`
+import { Arce, Aviso, Edificio, Maleta, Mapa, Tren } from './ilustraciones'
+import { Horizontal } from './movimiento'
+import { Cresta, Escena } from './paisaje'
 
 const PASOS = [
   {
@@ -28,229 +27,152 @@ const PASOS = [
   },
 ]
 
-type Ficha = { t: string; d: string; meta: string[]; Img: () => React.ReactNode; nuevo?: boolean }
-
-function Tarjeta({ f }: { f: Ficha }) {
-  return (
-    <article className="m-proyecto">
-      <f.Img />
-      <div className="m-proyecto-cuerpo">
-        <div className="m-proyecto-cab">
-          <h3>{f.t}</h3>
-          {f.nuevo && <span className="m-nuevo">Nuevo</span>}
-        </div>
-        <p>{f.d}</p>
-      </div>
-      <ul className="m-meta">
-        {f.meta.map((x) => (
-          <li key={x}>{x}</li>
-        ))}
-      </ul>
-    </article>
-  )
-}
-
-export function Proyectos({ datos }: { datos: DatosLanding }) {
+/** Presentación: texto con capitular a la izquierda y tres recortes de periódico con cifras vivas. */
+export function Presentacion({ datos }: { datos: DatosLanding }) {
   const { cifras } = datos
-  const pasos: Ficha[] = PASOS.map((p, i) => ({
-    t: p.t,
-    d: p.d,
-    Img: p.Img,
-    meta: [`Paso ${i + 1} de 3`, 'Reglas oficiales'],
-  }))
-  const lecturas: Ficha[] = [
+  const recortes = [
     {
-      t: `${miles(datos.rondasTotal)} rondas de Express Entry`,
-      d: 'Cada ronda registrada, con su categoría, sus invitaciones y su puntaje de corte.',
+      n: datos.rondasTotal,
+      t: 'rondas de Express Entry',
+      d: 'Cada una con su categoría, invitaciones y puntaje de corte.',
       Img: Arce,
-      meta: ['Fuente: IRCC', 'Datos abiertos'],
-      nuevo: true,
     },
     {
-      t: `${miles(cifras.empleadores)} empleadores`,
-      d: 'Con permiso para contratar del extranjero, para que sepas a quién escribir primero.',
+      n: cifras.empleadores,
+      t: 'empleadores',
+      d: 'Con permiso para contratar del extranjero: sabes a quién escribir primero.',
       Img: Edificio,
-      meta: ['Gobierno de Canadá', 'Datos abiertos'],
-      nuevo: true,
     },
     {
-      t: `${miles(cifras.avisos)} avisos de empleo`,
-      d: `Leídos en ${cifras.meses} meses para mostrarte el mercado por ocupación, provincia y ciudad.`,
+      n: cifras.avisos,
+      t: 'avisos de empleo',
+      d: `Leídos en ${cifras.meses} meses, por ocupación, provincia y ciudad.`,
       Img: Aviso,
-      meta: [`${cifras.meses} meses`, 'Datos abiertos'],
-      nuevo: true,
     },
   ]
   return (
-    <section className="m-seccion" id="como">
-      <h2 className="m-h2">Tres pasos, y los datos que los sostienen</h2>
-      <div className="m-grilla">
-        {[...pasos, ...lecturas].map((f) => (
-          <Tarjeta key={f.t} f={f} />
+    <section className="m-presenta" id="como">
+      <Revelar desde="izq" className="m-texto">
+        <p className="m-sec">
+          <span className="m-pt" aria-hidden />
+          La edición de hoy
+        </p>
+        <h2 className="m-h2">Tu ruta, hoja por hoja</h2>
+        <div className="m-columnas">
+          <p>
+            Descubre cuántos puntos tienes hoy, qué puertas se abren para tu perfil, también las
+            poco comunes, y qué hacer primero. Cada número sale de las tablas oficiales con su
+            fuente y su fecha, y ninguno lo inventa una máquina.
+          </p>
+          <p>
+            Si tu perfil es difícil, nunca verás un simple «no calificas»: verás la escalera de
+            pasos para subir. Y si prefieres hablar con una persona, el asistente te pasa con ella.
+          </p>
+        </div>
+        <p className="m-enlaces">
+          <Link href="/puntaje" className="m-enlace">
+            Calcula tu puntaje gratis
+          </Link>
+        </p>
+        <Paralaje velocidad={0.08} className="m-decor">
+          <Arce />
+        </Paralaje>
+      </Revelar>
+      <div className="m-recortes">
+        {recortes.map((r, i) => (
+          <Revelar key={r.t} desde="der" retraso={i * 0.12} className={`m-recorte m-rec-${i}`}>
+            <article className="m-proyecto">
+              <r.Img />
+              <div className="m-proyecto-cuerpo">
+                <p className="m-cifra">
+                  <Contador valor={r.n} />
+                </p>
+                <h3>{r.t}</h3>
+                <p>{r.d}</p>
+              </div>
+              <p className="m-meta">Fuente: Datos abiertos del Gobierno de Canadá</p>
+            </article>
+          </Revelar>
         ))}
+        <p className="m-nota">
+          Fuente: Datos abiertos del Gobierno de Canadá
+          {datos.copiaDel ? ` · copia del ${fechaLarga(datos.copiaDel)}` : ''}.
+        </p>
       </div>
-      <p className="m-nota">
-        Fuente: Datos abiertos del Gobierno de Canadá
-        {datos.copiaDel ? ` · copia del ${fechaLarga(datos.copiaDel)}` : ''}.
-      </p>
     </section>
   )
 }
 
-export function Rondas({ datos }: { datos: DatosLanding }) {
-  if (datos.rondas.length === 0) return null
+/** Tres pasos en recorrido horizontal pegajoso, con numerales gigantes detrás de cada grabado. */
+export function Pasos() {
   return (
-    <section className="m-seccion">
-      <h2 className="m-sec">Últimas rondas</h2>
-      <ol className="m-rondas">
-        {datos.rondas.map((x) => (
-          <li key={x.etiqueta}>
-            <span className="m-corte">{x.corte}</span>
-            <span>
-              {categoriaEnEspanol(x.categoria)}
-              <br />
-              <small>
-                {fechaLarga(x.fecha)} · {miles(x.invitaciones)} invitaciones
-              </small>
+    <section className="m-pasos" aria-labelledby="m-pasos-t">
+      <Horizontal>
+        <div className="m-paso-intro">
+          <h2 className="m-h2" id="m-pasos-t">
+            Tres pasos
+          </h2>
+          <p className="m-sub">De la primera pregunta al primer empleador.</p>
+          <p className="m-guia" aria-hidden>
+            Sigue bajando →
+          </p>
+        </div>
+        {PASOS.map((p, i) => (
+          <article key={p.t} className="m-paso">
+            <span className="m-num" aria-hidden>
+              {i + 1}
             </span>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )
-}
-
-export function Ventaja() {
-  return (
-    <section className="m-seccion m-ventaja">
-      <p className="m-gotica" aria-hidden>
-        Verdad
-      </p>
-      <div>
-        <h2 className="m-sec">Tu ventaja</h2>
-        <h3 className="m-h3">Un asistente que conoce tu caso y revisa todas las puertas</h3>
-        <ul className="m-lista">
-          <li>
-            Se presenta siempre como asistente virtual automático y puedes pasar con una persona.
-          </li>
-          <li>Usa tus datos y los cálculos oficiales; no inventa números.</li>
-          <li>Cita la fuente oficial y dice qué debe revisar un profesional regulado.</li>
-          <li>Nunca te ayuda a falsear información: eso cierra todas las puertas.</li>
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-export function Planes() {
-  return (
-    <section className="m-seccion" id="planes">
-      <h2 className="m-sec">Planes</h2>
-      <p>
-        Hoy el acceso es por invitación y sin cobro. Estos son los precios de lanzamiento y se avisa
-        con tiempo antes de cobrar.
-      </p>
-      <div className="m-dos">
-        {PLANES.map((p) => (
-          <article key={p.id} className="m-caja">
-            <h3 className="m-h3">
-              {p.nombre} {p.destacado && <Estrella className="m-estrella" />}
-            </h3>
-            <p>{p.para}</p>
-            <p className="m-precio">{p.anual === 0 ? 'Gratis' : `${usd(p.anual)} al año`}</p>
-            {p.anual > 0 && (
-              <p>
-                ≈ {usd(porDia(p))} al día · o {usd(p.mensual)} al mes. Pagando al año ahorras{' '}
-                {usd(ahorroAnual(p))}.
-              </p>
-            )}
-            <ul className="m-lista">
-              {p.incluye.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <Link
-              href="/ingresar"
-              className="m-enlace"
-              data-evento={`clic_cta:miranda_plan_${p.id}`}
-            >
-              {p.anual === 0 ? 'Empezar gratis' : 'Crear mi cuenta'}
-            </Link>
+            <div className="m-paso-img">
+              <p.Img />
+            </div>
+            <h3 className="m-h3">{p.t}</h3>
+            <p>{p.d}</p>
           </article>
         ))}
-      </div>
+      </Horizontal>
     </section>
   )
 }
 
-export function Garantia() {
+/** Escena nocturna con montañas por capas y el teletipo de las últimas rondas. */
+export function Noche({ datos }: { datos: DatosLanding }) {
   return (
-    <section className="m-seccion m-dos">
-      <div>
-        <h2 className="m-sec">Garantía de {VENTANA_DIAS} días</h2>
-        <h3 className="m-h3">
-          Si trabajas de verdad y no ves resultados, te devolvemos tu dinero.
-        </h3>
-        <p>
-          No es una garantía de visa: nadie puede prometerla. Es una garantía de que la herramienta
-          funciona cuando la usas a fondo.
-        </p>
+    <>
+      <Cresta color="#1d1d1b" />
+      <section className="m-noche">
+        <Escena />
+        <div className="m-noche-in">
+          <Revelar>
+            <h2 className="m-h2">Últimas rondas</h2>
+            <p className="m-sub">Lo que Canadá invitó de verdad, según datos abiertos.</p>
+          </Revelar>
+          {datos.rondas.length === 0 ? (
+            <p className="m-sub">
+              No pudimos leer las rondas en este momento; dentro de tu cuenta las ves al día.
+            </p>
+          ) : (
+            <ol className="m-rondas">
+              {datos.rondas.map((x, i) => (
+                <Revelar como="li" key={x.etiqueta} retraso={i * 0.1}>
+                  <span className="m-corte">{x.corte}</span>
+                  <span className="m-ronda-t">
+                    {categoriaEnEspanol(x.categoria)}
+                    <small>
+                      {fechaLarga(x.fecha)} · {miles(x.invitaciones)} invitaciones
+                    </small>
+                  </span>
+                  <span className="m-pts" aria-hidden>
+                    puntos
+                  </span>
+                </Revelar>
+              ))}
+            </ol>
+          )}
+        </div>
+      </section>
+      <div className="m-fondo-tinta">
+        <Cresta color="#e2dedb" arriba />
       </div>
-      <div>
-        <p>Para pedirla, el sistema debe mostrar que:</p>
-        <ul className="m-lista">
-          <li>Completaste tu perfil y tu mapa, sin datos pendientes.</li>
-          <li>
-            Trabajaste en él al menos {DIAS_ACTIVOS_MIN} de los {VENTANA_DIAS} días.
-          </li>
-          <li>Contactaste a {CONTACTOS_MIN} empleadores o más, en varias provincias.</li>
-        </ul>
-        <Link href="/garantia" className="m-enlace">
-          Leer las condiciones
-        </Link>
-      </div>
-    </section>
-  )
-}
-
-export function Preguntas() {
-  return (
-    <section className="m-seccion" id="preguntas">
-      <h2 className="m-sec">Preguntas</h2>
-      <div className="m-faq">
-        {PREGUNTAS.map((x) => (
-          <details key={x.p}>
-            <summary>{x.p}</summary>
-            <p>{x.r}</p>
-          </details>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-/** Sello postal perforado con sol naranja, firma y filas para llenar. */
-export function Sello() {
-  return (
-    <section className="m-seccion m-cierre">
-      <div>
-        <h2 className="m-h3">Tu viaje empieza aquí</h2>
-        <p>Abre tu cuenta y deja que el sistema haga la cuenta con las reglas oficiales.</p>
-        <Link href="/ingresar" className="m-enlace" data-evento="clic_cta:miranda_final">
-          Crear mi cuenta
-        </Link>
-      </div>
-      <div className="m-sello">
-        <Sol />
-        <p className="m-sello-t">Correo · Canadá</p>
-        <p className="m-firma">{MARCA}</p>
-        <p className="m-fila">
-          <span>Nombre</span>
-        </p>
-        <p className="m-fila">
-          <span>Fecha</span>
-        </p>
-      </div>
-    </section>
+    </>
   )
 }

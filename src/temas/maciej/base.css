@@ -1,0 +1,261 @@
+/* El cuerpo de la página recorta el eje X y eso rompe el scroll pegajoso: aquí lo dejamos libre. */
+body:has(.maciej) {
+  overflow: visible;
+}
+.maciej {
+  background: #25262d;
+  color: #f2f2f3;
+  font-family: var(--fuente-maciej), "Inter", system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.014em;
+  line-height: 1.15;
+  min-height: 100vh;
+  overflow-x: clip;
+  font-size: 16px;
+  --pg: 0;
+}
+.maciej *,
+.maciej *::before,
+.maciej *::after {
+  box-sizing: border-box;
+  font-weight: 400;
+  letter-spacing: -0.014em;
+}
+.maciej h1,
+.maciej h2,
+.maciej h3,
+.maciej p,
+.maciej ul,
+.maciej ol {
+  margin: 0;
+  padding: 0;
+}
+.maciej ul,
+.maciej ol {
+  list-style: none;
+}
+.maciej a {
+  color: inherit;
+  text-decoration: none;
+}
+.maciej strong,
+.maciej b {
+  font-weight: 400;
+}
+.maciej .mm-c {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.maciej .mm-fog {
+  color: #858893;
+}
+.maciej .mm-mono,
+.maciej .mm-tags li {
+  font-family: var(--fuente-maciej-mono), "JetBrains Mono", monospace;
+  font-size: 14px;
+}
+.maciej .mm-meta {
+  font-family: var(--fuente-maciej-mono), monospace;
+  font-size: 13px;
+  color: #858893;
+  line-height: 1.5;
+}
+.maciej .mm-t14 {
+  font-size: 14px;
+}
+.maciej .mm-t20 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+.maciej .mm-t24 {
+  font-size: 24px;
+}
+.maciej .mm-t28 {
+  font-size: 28px;
+}
+.maciej .mm-t36 {
+  font-size: 36px;
+  line-height: 1.05;
+}
+.maciej .mm-t56 {
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-top: 12px;
+}
+.maciej .mm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.maciej .mm-tarjeta {
+  background: #383a42;
+  border-radius: 16px;
+  padding: 24px;
+}
+/* Foco de luz que sigue al mouse dentro de la tarjeta */
+.maciej .mm-spot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.maciej .mm-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    260px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(255, 255, 255, 0.13),
+    transparent 70%
+  );
+}
+.maciej .mm-spot:hover::before {
+  opacity: 1;
+}
+.maciej .mm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+.maciej .mm-tags li {
+  border: 1px solid #858893;
+  border-radius: 64px;
+  padding: 4px 12px;
+  color: #858893;
+  font-size: 12px;
+}
+.maciej .mm-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 16px;
+}
+.maciej .mm-lista li::before {
+  content: "○ ";
+  color: #858893;
+}
+.maciej .mm-enlace {
+  border-bottom: 1px solid #858893;
+  width: fit-content;
+}
+/* Botones: relleno de color que sube desde abajo */
+.maciej .mm-boton {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  background: #383a42;
+  border-radius: 24px;
+  padding: 14px 24px;
+  font-size: 16px;
+  width: fit-content;
+  isolation: isolate;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maciej .mm-boton::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: conic-gradient(from 0deg, #2f6fe0, #e0443e, #f2c230, #3cae5c, #ee7fb2, #2f6fe0);
+  transform: translateY(101%);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.45s;
+}
+.maciej .mm-boton:hover::before {
+  transform: translateY(0);
+  border-radius: 0;
+}
+.maciej .mm-boton:hover {
+  transform: translateY(-2px);
+}
+.maciej .mm-boton-c {
+  background: #384270;
+}
+.maciej .mm-contorno {
+  background: transparent;
+  border: 1px solid #54565f;
+}
+.maciej .mm-boton span {
+  position: relative;
+}
+.maciej .mm-boton:hover span {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+/* Barra de avance y cursor con brillo */
+.maciej .mm-prog {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 50;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--pg));
+  background: linear-gradient(90deg, #2f6fe0, #e0443e, #f2c230, #3cae5c, #ee7fb2);
+}
+.maciej .mm-cursor {
+  position: fixed;
+  left: -80px;
+  top: -80px;
+  width: 160px;
+  height: 160px;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 65%);
+  mix-blend-mode: screen;
+  transition:
+    opacity 0.3s,
+    width 0.3s,
+    height 0.3s,
+    margin 0.3s;
+  margin: 0;
+}
+.maciej .mm-cursor-on {
+  opacity: 1;
+}
+.maciej .mm-cursor-b {
+  width: 240px;
+  height: 240px;
+  margin: -40px 0 0 -40px;
+}
+@media (hover: none) {
+  .maciej .mm-cursor {
+    display: none;
+  }
+}
+/* Entrada del héroe al cargar */
+.maciej .mm-in {
+  animation: mm-sube 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0.1s);
+}
+@keyframes mm-sube {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+.maciej .mm-banda {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .maciej .mm-in,
+  .maciej .mm-boton,
+  .maciej .mm-boton::before {
+    animation: none;
+    transition: none;
+  }
+  .maciej .mm-cursor,
+  .maciej .mm-prog {
+    display: none;
+  }
+}

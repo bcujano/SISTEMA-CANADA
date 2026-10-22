@@ -1,0 +1,89 @@
+/* Brillo del cursor */
+.oryzo .oz-brillo {
+  display: none;
+}
+.oryzo.con-brillo .oz-brillo {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx, -400px) var(--my, -400px),
+    rgba(255, 170, 90, 0.14),
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+.oryzo .oz-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    background 0.3s,
+    color 0.3s;
+}
+.oryzo .oz-btn:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.oryzo .oz-contorno:hover {
+  background: var(--crema);
+  color: var(--nogal);
+}
+.oryzo .oz-lleno:hover {
+  background: var(--brasa);
+}
+
+.oryzo .oz-palabra-bloque {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 0.22em;
+}
+.oryzo .oz-escena-hoja .hoja {
+  filter: brightness(1.9) saturate(1.15);
+  width: 100%;
+}
+.oryzo .hoja-luz {
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .oryzo .rv-ya .oz-burbuja,
+  .oryzo .oz-anillo,
+  .oryzo .oz-orbita,
+  .oryzo .oz-vivo,
+  .oryzo .oz-b4 i {
+    animation: none;
+  }
+  .oryzo .oz-anillo {
+    stroke-dashoffset: 18;
+  }
+}
+
+.oryzo .oz-pie {
+  padding: 32px 24px 48px;
+  border-top: 1px dashed var(--corcho);
+  display: grid;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.oryzo .oz-pie a {
+  border-bottom: 1px dashed var(--madera);
+}
+.oryzo .oz-pie a.oz-credito {
+  color: var(--brasa);
+  border-bottom-color: var(--brasa);
+}
+@media (max-width: 760px) {
+  .oryzo .oz-vertical {
+    display: none;
+  }
+  .oryzo .oz-escena.vivo .oz-escena-centro {
+    top: 11vh;
+  }
+}
+.oryzo .oz-cierre .oz-fin-h {
+  font-size: clamp(40px, 8.5vw, 120px);
+  margin-bottom: 8px;
+}

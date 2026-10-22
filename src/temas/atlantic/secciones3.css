@@ -1,0 +1,153 @@
+/* Planes */
+.atlantic .atl-planes {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+.atlantic .atl-tarjeta {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+.atlantic .atl-tarjeta.atl-dest {
+  background: var(--grafito);
+}
+.atlantic .atl-tarjeta .atl-btn {
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
+.atlantic .atl-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.atlantic .atl-pastilla {
+  border: 1px solid var(--linea);
+  border-radius: 40px;
+  padding: 4px 12px;
+  font-size: 10px;
+}
+.atlantic .atl-precio {
+  margin: 0;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.atlantic .atl-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+.atlantic .atl-lista li {
+  padding-left: 18px;
+  position: relative;
+}
+.atlantic .atl-lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cobalto);
+}
+.atlantic .atl-garantia {
+  display: grid;
+  gap: 32px;
+  padding: 32px 24px;
+}
+.atlantic .atl-garantia .atl-h2 {
+  font-size: clamp(26px, 4vw, 44px);
+  margin: 12px 0;
+}
+.atlantic .atl-garantia .atl-btn {
+  margin-top: 20px;
+}
+/* Preguntas */
+.atlantic .atl-preguntas details {
+  border-top: 1px solid var(--linea);
+  position: relative;
+  transition: background 0.3s;
+}
+.atlantic .atl-preguntas details:last-child {
+  border-bottom: 1px solid var(--linea);
+}
+.atlantic .atl-preguntas details:hover,
+.atlantic .atl-preguntas details[open] {
+  background: rgb(31 88 242 / 0.1);
+}
+.atlantic .atl-preguntas summary {
+  cursor: pointer;
+  font-size: clamp(18px, 2.4vw, 24px);
+  list-style: none;
+  display: grid;
+  grid-template-columns: 40px 1fr 20px;
+  gap: 12px;
+  align-items: center;
+  padding: 22px 12px;
+}
+.atlantic .atl-preguntas summary::-webkit-details-marker {
+  display: none;
+}
+.atlantic .atl-mas {
+  width: 14px;
+  height: 14px;
+  position: relative;
+  transition: rotate 0.3s;
+}
+.atlantic .atl-mas::before,
+.atlantic .atl-mas::after {
+  content: "";
+  position: absolute;
+  background: var(--hielo);
+  inset: 6px 0 auto;
+  height: 1px;
+}
+.atlantic .atl-mas::after {
+  rotate: 90deg;
+}
+.atlantic details[open] .atl-mas {
+  rotate: 45deg;
+}
+.atlantic .atl-preguntas details p {
+  margin: 0;
+  padding: 0 12px 24px 52px;
+  max-width: 70ch;
+}
+/* Cierre y pie */
+.atlantic .atl-cierre {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 140px;
+}
+.atlantic .atl-arce {
+  width: 72px;
+  color: var(--cobalto);
+  animation: atl-gira 40s linear infinite;
+}
+.atlantic .atl-pie {
+  max-width: 1400px;
+  margin: 100px auto 0;
+  padding: 32px 16px 48px;
+  border-top: 1px solid var(--linea);
+  display: grid;
+  gap: 12px;
+}
+.atlantic .atl-pie p {
+  margin: 0;
+  max-width: 70ch;
+}
+.atlantic .atl-pie-enlaces {
+  display: flex;
+  gap: 24px;
+}

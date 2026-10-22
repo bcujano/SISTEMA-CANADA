@@ -1,0 +1,234 @@
+/* Barra, portada con letras de cartel, mascota viva y cinta. */
+.papeles .pa-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 24px;
+  background: var(--dusk);
+  border-bottom: 3px solid #000;
+}
+.papeles .pa-wordmark {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--hivis);
+  text-decoration: none;
+}
+.papeles .pa-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.papeles .pa-nav-links a.pa-mono {
+  color: var(--bone);
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.papeles .pa-nav-links a.pa-mono:hover {
+  color: var(--hivis);
+}
+.papeles .pa-hero {
+  position: relative;
+  min-height: calc(100vh - 62px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 0 56px;
+  overflow: hidden;
+}
+.papeles .pa-kicker {
+  color: var(--bone);
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+.papeles .pa-halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 360px;
+  height: 360px;
+  margin: -180px 0 0 -180px;
+  border-radius: 50%;
+  background: var(--lilac);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(var(--cx, 50vw), var(--cy, 40vh));
+  transition: opacity 0.4s;
+}
+.papeles.pa-mouse .pa-halo {
+  opacity: 0.55;
+}
+.papeles .pa-hero-cuerpo {
+  position: relative;
+  margin-top: auto;
+  padding-top: 130px;
+}
+.papeles .pa-titular {
+  font-size: clamp(80px, 17vw, 341px);
+  line-height: 0.82;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  padding-left: 1.5vw;
+}
+.papeles .pa-linea {
+  display: block;
+  white-space: nowrap;
+}
+.papeles .pa-hero .pa-titular .pa-linea:first-child {
+  transform: translateX(calc(var(--sy) * -0.12px));
+}
+.papeles .pa-hero .pa-titular .pa-linea:last-child {
+  transform: translateX(calc(var(--sy) * 0.12px));
+}
+.papeles .pa-letra {
+  display: inline-block;
+  animation: pa-cae 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation-delay: calc(var(--i) * 55ms + 150ms);
+}
+.papeles .pa-letra-i {
+  display: inline-block;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1),
+    color 0.2s;
+}
+.papeles .pa-letra-i:hover {
+  transform: translateY(-7%) rotate(-7deg) scale(1.06);
+  color: var(--bone);
+}
+.papeles.pa-brinca .pa-letra-i {
+  animation: pa-bota 0.8s cubic-bezier(0.3, 1.5, 0.5, 1);
+  animation-delay: calc(var(--i) * 40ms);
+}
+.papeles .pa-hero-mascota {
+  position: absolute;
+  z-index: 0;
+  right: 9vw;
+  top: 0;
+  width: clamp(100px, 13vw, 200px);
+  transform: translateY(calc(var(--sy) * 0.08px)) rotate(calc(var(--sy) * 0.03deg));
+}
+.papeles .pa-mascota-b {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  color: inherit;
+}
+.papeles .pa-mascota-in {
+  display: block;
+  transform-origin: 50% 100%;
+}
+.papeles .pa-mascota {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  animation: pa-respira 3.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.papeles .pa-salta {
+  animation: pa-salto 0.9s cubic-bezier(0.3, 0.9, 0.4, 1);
+}
+.papeles .pa-ojos {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: pa-parpadea 4.2s infinite;
+}
+.papeles .pa-pupila {
+  transform: translate(calc(var(--mx) * 5px), calc(var(--my) * 5px));
+  transition: transform 0.12s linear;
+}
+.papeles .pa-brazo-d {
+  transform-box: view-box;
+  transform-origin: 170px 150px;
+  animation: pa-saludo 1.8s ease-in-out infinite;
+}
+.papeles .pa-brazo-i {
+  transform-box: view-box;
+  transform-origin: 70px 150px;
+  animation: pa-saludo 2.3s ease-in-out infinite reverse;
+}
+.papeles .pa-pierna-i {
+  transform-box: view-box;
+  transform-origin: 104px 236px;
+  animation: pa-paso 2.4s ease-in-out infinite;
+}
+.papeles .pa-pierna-d {
+  transform-box: view-box;
+  transform-origin: 136px 236px;
+  animation: pa-paso 2.4s ease-in-out infinite reverse;
+}
+.papeles .pa-mascota-b:hover .pa-boca {
+  d: path("M104 160 Q121 190 138 160");
+}
+.papeles .pa-avion {
+  position: absolute;
+  width: clamp(48px, 7vw, 110px);
+  left: 6vw;
+  top: 70px;
+  animation: pa-vuelo 9s ease-in-out infinite;
+  z-index: 2;
+}
+.papeles .pa-hoja-flota {
+  position: absolute;
+  width: clamp(34px, 5vw, 70px);
+  z-index: 0;
+  animation: pa-gira 14s linear infinite;
+}
+.papeles .pa-hf1 {
+  left: 44%;
+  top: 90px;
+}
+.papeles .pa-hf2 {
+  left: 82%;
+  top: 44%;
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+.papeles .pa-confeti-p {
+  position: absolute;
+  width: 12px;
+  height: 18px;
+  border: 2px solid #000;
+  border-radius: 2px;
+  z-index: 0;
+  animation: pa-flota 5s ease-in-out infinite;
+}
+.papeles .pa-hero-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 44px 24px 0;
+  position: relative;
+  z-index: 2;
+}
+.papeles .pa-sub {
+  max-width: 440px;
+  background: var(--lilac);
+  padding: 17px;
+  border-radius: 6px;
+  color: var(--bone);
+  border: 3px solid #000;
+}
+.papeles .pa-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.papeles .pa-hero .pa-titular .pa-linea:last-child {
+  position: relative;
+  z-index: 2;
+}

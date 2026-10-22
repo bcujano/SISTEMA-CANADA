@@ -1,0 +1,293 @@
+.superhuman {
+  --pergamino: #f2f0eb;
+  --tinta: #292827;
+  --gris: #666;
+  --borde: #e3e3e2;
+  --vino: #421d24;
+  --violeta: #714cb6;
+  --lila: #d4c7ff;
+  --laguna: #0c4243;
+  background: var(--pergamino);
+  color: var(--tinta);
+  font-family: var(--fuente-super), "Inter", system-ui, sans-serif;
+  font-weight: 460;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+.superhuman *,
+.superhuman *::before,
+.superhuman *::after {
+  box-sizing: border-box;
+}
+.superhuman a {
+  color: inherit;
+  text-decoration: none;
+}
+.superhuman p,
+.superhuman h1,
+.superhuman h2,
+.superhuman h3,
+.superhuman ul {
+  margin: 0;
+  padding: 0;
+}
+.superhuman ul {
+  list-style: none;
+}
+.superhuman a:focus-visible,
+.superhuman button:focus-visible,
+.superhuman summary:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+.superhuman .s-display {
+  font-weight: 460;
+  font-size: clamp(38px, 5.6vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+  max-width: 17ch;
+}
+.superhuman .s-h2 {
+  font-weight: 460;
+  font-size: clamp(28px, 3.8vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+  max-width: 22ch;
+}
+.superhuman .s-h3 {
+  font-weight: 460;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.superhuman .s-eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+}
+.superhuman .s-sub {
+  font-size: 18px;
+  font-weight: 500;
+  max-width: 52ch;
+}
+.superhuman .s-izq,
+.superhuman .s-mini {
+  color: var(--gris);
+}
+.superhuman .s-mini {
+  font-size: 14px;
+}
+.superhuman .s-fuerte {
+  font-weight: 500;
+}
+.superhuman .s-claro {
+  color: var(--lila);
+}
+.superhuman .s-blanco {
+  color: #fff;
+}
+.superhuman .s-cifra {
+  font-weight: 460;
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.034em;
+}
+.superhuman .s-cifra-med {
+  font-size: 40px;
+  letter-spacing: -0.028em;
+}
+.superhuman .s-violeta {
+  color: var(--violeta);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.superhuman .s-cab {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.superhuman .s-seccion {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 120px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Botones: la vino lleva un destello que cruza al pasar el mouse; la lila se eleva */
+.superhuman .s-boton,
+.superhuman .s-boton-lila {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s;
+}
+.superhuman .s-boton {
+  height: 48px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  background: var(--vino);
+  color: #fff;
+  font-weight: 500;
+}
+.superhuman .s-boton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+}
+.superhuman .s-boton:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.7s ease;
+}
+.superhuman .s-boton:hover,
+.superhuman .s-boton-lila:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(66, 29, 36, 0.22);
+}
+.superhuman .s-boton span {
+  transition: transform 0.25s;
+}
+.superhuman .s-boton:hover span {
+  transform: translateX(4px);
+}
+.superhuman .s-boton-chico {
+  height: 40px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.superhuman .s-boton-lila {
+  padding: 6px 16px;
+  min-height: 48px;
+  border-radius: 8px;
+  border: 1px solid var(--tinta);
+  background: var(--lila);
+  color: var(--tinta);
+  font-weight: 500;
+}
+.superhuman .s-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Anuncio y cabecera */
+.superhuman .s-anuncio {
+  position: relative;
+  z-index: 25;
+  padding: 12px 16px 0;
+  display: flex;
+  justify-content: center;
+}
+.superhuman .s-pastilla {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  align-items: center;
+  background: var(--vino);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 8px 8px 20px;
+  font-size: 14px;
+}
+.superhuman .s-pastilla a {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  padding: 4px 14px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.superhuman .s-pastilla a:hover {
+  background: #fff;
+  color: var(--vino);
+}
+.superhuman .s-cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.superhuman .s-cabecera[data-bajo="true"] {
+  border-bottom-color: var(--borde);
+  background: rgba(242, 240, 235, 0.94);
+}
+.superhuman .s-cabecera-int {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.superhuman .s-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 18px;
+}
+.superhuman .s-logo-arce {
+  width: 20px;
+  height: 20px;
+}
+.superhuman .s-logo:hover .s-logo-arce {
+  animation: s-gira 1.2s ease;
+}
+.superhuman .s-enlaces {
+  display: flex;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.superhuman .s-enlaces a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s;
+}
+.superhuman .s-enlaces a:hover {
+  background-size: 100% 1px;
+}
+@keyframes s-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 900px) {
+  .superhuman .s-enlaces {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .superhuman .s-ingresar {
+    display: none;
+  }
+  .superhuman .s-seccion {
+    padding-top: 80px;
+  }
+}

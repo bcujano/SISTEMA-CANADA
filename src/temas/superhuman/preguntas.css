@@ -1,0 +1,48 @@
+/* Preguntas */
+.superhuman .s-preguntas {
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.superhuman .s-preguntas details {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 4px 22px;
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.superhuman .s-preguntas details[open] {
+  background: #faf6ff;
+  border-color: var(--lila);
+}
+.superhuman .s-preguntas summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  font-weight: 500;
+}
+.superhuman .s-preguntas summary::-webkit-details-marker {
+  display: none;
+}
+.superhuman .s-preguntas summary::after {
+  content: "+";
+  font-size: 26px;
+  line-height: 1;
+  color: var(--violeta);
+  transition: transform 0.3s;
+}
+.superhuman .s-preguntas details[open] summary::after {
+  transform: rotate(135deg);
+}
+.superhuman .s-preguntas details p {
+  color: var(--gris);
+  padding-bottom: 18px;
+  animation: s-aparece 0.4s ease both;
+}

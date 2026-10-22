@@ -1,30 +1,33 @@
-/* Secciones */
 .atlantic .atl-seccion {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 64px 16px 0;
+  padding: 96px 16px 0;
 }
 .atlantic .atl-titular {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  margin-bottom: 40px;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 48px;
 }
 .atlantic .atl-destello {
   flex: none;
-  margin-top: 4px;
+  animation: atl-gira 24s linear infinite;
+}
+@keyframes atl-gira {
+  to {
+    transform: rotate(360deg);
+  }
 }
 .atlantic .atl-h2 {
   font-size: clamp(30px, 6vw, 64px);
   line-height: 1.02;
   letter-spacing: -0.03em;
-  font-feature-settings: "ss01";
   font-weight: 400;
-  margin: 8px 0 0;
+  margin: 0;
+  max-width: 20ch;
   text-wrap: balance;
 }
 .atlantic .atl-h3 {
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1.1;
   letter-spacing: -0.02em;
   font-weight: 400;
@@ -33,27 +36,64 @@
 .atlantic .atl-cuerpo {
   max-width: 560px;
 }
-
-/* Pregón */
-.atlantic .atl-pregon {
-  display: grid;
-  gap: 0;
-  padding-top: 80px;
+/* Héroe: entrada */
+.atlantic .atl-pal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-right: 0.24em;
 }
-.atlantic .atl-pregon-col {
+.atlantic .atl-pal > span {
+  display: inline-block;
+  animation: atl-sube 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 0.07s + 0.15s);
+}
+.atlantic .atl-entra {
+  animation: atl-aparece 0.9s ease both;
+  animation-delay: calc(var(--i) * 0.07s + 0.2s);
+}
+@keyframes atl-sube {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes atl-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.atlantic .atl-cordillera {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 140px;
+  opacity: 0.55;
+  pointer-events: none;
+  animation: atl-aparece 2.4s ease both 0.8s;
+}
+/* Cinta */
+.atlantic .atl-cinta {
   border-top: 1px solid var(--linea);
-  padding: 16px 0 24px;
+  border-bottom: 1px solid var(--linea);
+  padding: 14px 0;
 }
-.atlantic .atl-gigante {
-  margin: 0;
-  font-size: clamp(56px, 18vw, 72px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  font-feature-settings: "ss01";
+.atlantic .atl-cinta-i {
+  display: inline-block;
+  margin-right: 28px;
 }
-
-/* Visor y esquinas */
+.atlantic .atl-cinta-i i {
+  color: var(--cobalto);
+  margin-left: 28px;
+  font-style: normal;
+}
+.atlantic .mq-pista > div {
+  display: inline-block;
+}
+/* Visor */
 .atlantic .atl-visor {
   position: relative;
   border: 1px solid var(--linea);
@@ -84,26 +124,54 @@
   bottom: 10px;
   right: 10px;
 }
-
-/* Grilla de celdas cuadradas */
+/* Grilla de datos con brillo de cursor */
 .atlantic .atl-grilla {
   display: grid;
   gap: 16px;
+}
+.atlantic .atl-celda,
+.atlantic .atl-tarjeta {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  background: var(--carbon);
+  transition:
+    border-color 0.3s,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atlantic [data-foco]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, -999px) var(--my, -999px),
+    rgb(31 88 242 / 0.28),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.atlantic [data-foco]:hover {
+  border-color: var(--cobalto);
+  transform: translateY(-4px);
+}
+.atlantic [data-foco]:hover::after {
+  opacity: 1;
 }
 .atlantic .atl-celda {
   aspect-ratio: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 32px 28px;
-  background: transparent;
+  padding: 28px;
 }
 .atlantic .atl-cifra {
   margin: 0;
-  font-size: clamp(48px, 9vw, 80px);
+  font-size: clamp(44px, 7vw, 76px);
   line-height: 1;
   letter-spacing: -0.03em;
-  font-feature-settings: "ss01";
 }
 .atlantic .atl-celda-txt {
   margin: 0;
@@ -135,145 +203,4 @@
 }
 .atlantic .atl-fuente {
   margin: 16px 0 0;
-}
-
-/* Ventajas */
-.atlantic .atl-ventajas {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-}
-.atlantic .atl-ventajas li {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 8px;
-  padding: 20px 0;
-  border-top: 1px solid var(--linea);
-  font-size: 18px;
-}
-
-/* Planes */
-.atlantic .atl-planes {
-  display: grid;
-  gap: 16px;
-  margin-top: 32px;
-}
-.atlantic .atl-tarjeta {
-  border: 1px solid var(--linea);
-  border-radius: 16px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  background: var(--carbon);
-}
-.atlantic .atl-tarjeta.atl-dest {
-  background: var(--grafito);
-}
-.atlantic .atl-tarjeta .atl-btn {
-  margin-top: auto;
-}
-.atlantic .atl-fila {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.atlantic .atl-pastilla {
-  border: 1px solid var(--linea);
-  border-radius: 40px;
-  padding: 4px 12px;
-  font-size: 10px;
-}
-.atlantic .atl-precio {
-  margin: 0;
-  font-size: 48px;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-.atlantic .atl-lista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-  font-size: 15px;
-}
-.atlantic .atl-lista li {
-  padding-left: 18px;
-  position: relative;
-}
-.atlantic .atl-lista li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.6em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--cobalto);
-}
-
-/* Garantía */
-.atlantic .atl-garantia {
-  display: grid;
-  gap: 32px;
-  padding: 32px 24px;
-}
-.atlantic .atl-garantia .atl-h2 {
-  font-size: clamp(26px, 4vw, 44px);
-}
-.atlantic .atl-garantia .atl-btn {
-  margin-top: 20px;
-}
-
-/* Preguntas */
-.atlantic .atl-preguntas details {
-  border-top: 1px solid var(--linea);
-  padding: 20px 0;
-}
-.atlantic .atl-preguntas details:last-child {
-  border-bottom: 1px solid var(--linea);
-}
-.atlantic .atl-preguntas summary {
-  cursor: pointer;
-  font-size: 20px;
-  list-style: none;
-}
-.atlantic .atl-preguntas summary::-webkit-details-marker {
-  display: none;
-}
-.atlantic .atl-preguntas details p {
-  margin: 12px 0 0;
-  max-width: 70ch;
-}
-
-/* Cierre y pie */
-.atlantic .atl-cierre {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-  padding-top: 100px;
-}
-.atlantic .atl-arce {
-  width: 48px;
-  color: var(--cobalto);
-}
-.atlantic .atl-pie {
-  max-width: 1400px;
-  margin: 100px auto 0;
-  padding: 32px 16px 48px;
-  border-top: 1px solid var(--linea);
-  display: grid;
-  gap: 12px;
-}
-.atlantic .atl-pie p {
-  margin: 0;
-  max-width: 70ch;
-}
-.atlantic .atl-pie-enlaces {
-  display: flex;
-  gap: 24px;
 }

@@ -1,0 +1,176 @@
+/* Pasos: paisaje por capas y camino que se dibuja */
+.auros .a-pasos {
+  position: relative;
+  margin-top: 60px;
+  padding: 340px 68px 100px;
+  overflow: hidden;
+  background: linear-gradient(var(--abismo), var(--hondo) 40%, var(--kelp));
+}
+.auros .a-paisaje {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 440px;
+  pointer-events: none;
+}
+.auros .a-capa {
+  position: absolute;
+  inset: 0;
+}
+.auros .a-sol {
+  position: absolute;
+  left: 62%;
+  top: 40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde9ff 0%, #fad1ff 55%, rgba(250, 209, 255, 0) 72%);
+  display: grid;
+  place-items: center;
+  animation: a-latido 6s ease-in-out infinite alternate;
+}
+.auros .a-sol-arce {
+  width: 52px;
+  height: 52px;
+  color: var(--abismo);
+  opacity: 0.8;
+}
+@keyframes a-latido {
+  to {
+    transform: scale(1.08);
+    filter: brightness(1.15);
+  }
+}
+.auros .a-mont {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.auros .a-mont-lejos {
+  top: 70px;
+  height: 300px;
+  fill: #03514b;
+  opacity: 0.7;
+}
+.auros .a-mont-cerca {
+  top: 140px;
+  height: 300px;
+  fill: #012f2c;
+}
+.auros .a-nieve {
+  fill: #edfffe;
+  opacity: 0.85;
+}
+.auros .a-lago {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90px;
+  background: linear-gradient(rgba(1, 29, 28, 0), var(--hondo));
+  overflow: hidden;
+}
+.auros .a-onda {
+  position: absolute;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(237, 255, 254, 0.3);
+  animation: a-onda 7s ease-in-out infinite alternate;
+}
+.auros .a-onda-1 {
+  left: 18%;
+  width: 160px;
+  top: 40px;
+}
+.auros .a-onda-2 {
+  left: 52%;
+  width: 240px;
+  top: 58px;
+  animation-delay: -3s;
+}
+.auros .a-onda-3 {
+  left: 76%;
+  width: 120px;
+  top: 30px;
+  animation-delay: -5s;
+}
+@keyframes a-onda {
+  to {
+    transform: translateX(46px);
+    opacity: 0.4;
+  }
+}
+.auros .a-pinos {
+  display: none;
+}
+.auros .a-ruta {
+  position: relative;
+  max-width: 1304px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.auros .a-camino {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding-top: 40px;
+}
+.auros .a-hilo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 40px;
+  overflow: visible;
+}
+.auros .a-hilo path {
+  fill: none;
+  stroke: var(--lavanda);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--p, 1) * 1.6);
+  vector-effect: non-scaling-stroke;
+}
+.auros .a-tarjeta {
+  position: relative;
+  overflow: hidden;
+  background: var(--kelp);
+  border-radius: 16px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s;
+}
+.auros .a-tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+}
+.auros .a-paso {
+  background: rgba(0, 55, 52, 0.85);
+  border: 1px solid var(--linea);
+}
+.auros .a-hito {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--linea);
+  display: grid;
+  place-items: center;
+}
+.auros .a-hito-arce {
+  width: 18px;
+  height: 18px;
+  color: var(--lavanda);
+  transition: transform 0.8s;
+}
+.auros .a-paso:hover .a-hito-arce {
+  transform: rotate(180deg) scale(1.2);
+}

@@ -1,0 +1,181 @@
+/* Escena pegajosa: la pista avanza al costado según --p */
+.c-scena {
+  --p: 0;
+  height: 300vh;
+  position: relative;
+  background: var(--obsidian);
+  color: var(--obsidian);
+  border-radius: 40px;
+  margin: 0 8px;
+}
+.c-scena-fijo {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  padding: 88px 0 28px;
+  border-radius: 40px;
+}
+.c-scena-cab {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 0 24px;
+  color: var(--chalk);
+}
+.c-pista {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  width: max-content;
+  padding: 0 24px;
+  min-height: 0;
+  transform: translateX(calc(var(--p) * (100vw - 100% - 16px)));
+}
+.c-panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 6px;
+  width: min(84vw, 520px);
+  border-radius: 36px;
+  padding: 28px;
+  overflow: hidden;
+}
+.c-p-lima {
+  background: var(--limestone);
+}
+.c-p-plasma {
+  background: var(--plasma);
+  color: var(--chalk);
+}
+.c-p-ember {
+  background: var(--ember);
+  color: var(--obsidian);
+}
+.c-num {
+  font-size: 72px;
+  line-height: 1;
+  opacity: 0.9;
+}
+.c-panel .c-h3 {
+  font-size: 40px;
+  margin: 4px 0;
+}
+.c-panel-ilus {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.c-ilus {
+  width: 100%;
+  max-height: 30vh;
+}
+.c-barra {
+  animation: c-ancho 4s ease-in-out infinite alternate;
+  transform-origin: 36px 0;
+  transform-box: fill-box;
+}
+@keyframes c-ancho {
+  from {
+    transform: scaleX(0.35);
+  }
+}
+.c-puerta {
+  animation: c-abre 3.2s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+@keyframes c-abre {
+  from {
+    transform: scaleX(0.35);
+  }
+}
+.c-trazo {
+  animation: c-marcha 1.6s linear infinite;
+}
+@keyframes c-marcha {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.c-avance {
+  margin: 0 24px;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+.c-avance span {
+  display: block;
+  height: 100%;
+  background: var(--sulfur);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p));
+}
+/* Paisaje con capas */
+.c-paisaje {
+  position: relative;
+  overflow: hidden;
+  min-height: max(780px, 92vh);
+  display: grid;
+  align-items: start;
+  margin-top: 96px;
+  background: linear-gradient(180deg, var(--pumice) 0%, #f5f28e 70%, #ffb27a 100%);
+}
+.c-sol-g {
+  position: absolute;
+  width: min(46vw, 420px);
+  aspect-ratio: 1;
+  right: 12%;
+  top: 34%;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow:
+    0 0 0 28px rgba(252, 80, 0, 0.18),
+    0 0 0 64px rgba(252, 80, 0, 0.09);
+  animation: c-late 6s ease-in-out infinite alternate;
+}
+.c-paisaje-capas {
+  position: absolute;
+  inset: -50px 0;
+}
+.c-capa {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  min-width: 1000px;
+  width: 108%;
+  height: 38%;
+}
+.c-capa-0 {
+  bottom: 24%;
+}
+.c-capa-1 {
+  bottom: 14%;
+}
+.c-capa-2 {
+  bottom: 6%;
+}
+.c-capa-3 {
+  bottom: -2%;
+  height: 22%;
+}
+.c-paisaje-txt {
+  position: relative;
+  padding: 56px 24px 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.c-scena + .c-pagina {
+  padding-top: 96px;
+}
+
+.c-paisaje + .c-pagina {
+  padding-top: 96px;
+}

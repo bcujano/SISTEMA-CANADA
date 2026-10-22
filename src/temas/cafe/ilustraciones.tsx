@@ -1,16 +1,14 @@
 type P = { className?: string }
 
-/** Taza de café plana y redondeada, en amarillo y terracota. */
+/** Taza de café plana con vapor que sube en bucle. */
 export function Taza({ className }: P) {
   return (
     <svg className={className} viewBox="0 0 120 110" aria-hidden>
-      <path
-        d="M30 10c-6 8 6 12 0 22M52 6c-6 8 6 12 0 22M74 10c-6 8 6 12 0 22"
-        fill="none"
-        stroke="#f7d046"
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
+      <g className="cf-vapor" fill="none" stroke="#f7d046" strokeWidth="5" strokeLinecap="round">
+        <path d="M30 10c-6 8 6 12 0 22" />
+        <path d="M52 6c-6 8 6 12 0 22" />
+        <path d="M74 10c-6 8 6 12 0 22" />
+      </g>
       <path d="M22 40h76v22a30 30 0 0 1-30 30H52a30 30 0 0 1-30-30z" fill="#f7d046" />
       <path
         d="M98 48h6a12 12 0 0 1 0 24h-8"
@@ -48,17 +46,69 @@ export function Arce({ className }: P) {
   )
 }
 
-export function Estrellas() {
+/** Un solo grano de café, para lluvia de granos. */
+export function Grano({ className }: P) {
   return (
-    <span className="cf-estrellas" aria-hidden>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} viewBox="0 0 20 20" width="20" height="20" aria-hidden>
-          <path
-            d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L10 15l-5.3 3 1.1-6L1.4 7.8l6-.8z"
-            fill="#22c55e"
-          />
-        </svg>
-      ))}
-    </span>
+    <svg className={className} viewBox="0 0 40 56" aria-hidden>
+      <ellipse cx="20" cy="28" rx="17" ry="25" fill="currentColor" />
+      <path d="M20 5c-9 12 9 18 0 46" fill="none" stroke="#faf8f0" strokeWidth="4" />
+    </svg>
+  )
+}
+
+/** Montañas en dos planos, para las uniones entre secciones. */
+export function Montanas({ className }: P) {
+  return (
+    <svg className={className} viewBox="0 0 1350 160" preserveAspectRatio="none" aria-hidden>
+      <path
+        d="M0 160V90l140-70 130 80 110-60 150 90 130-80 140 70 120-60 170 90 140-70 120 60V160z"
+        fill="currentColor"
+        opacity=".55"
+      />
+      <path
+        d="M0 160v-40l100-50 120 70 140-90 150 100 120-60 160 70 130-80 150 90 130-60 130 50v50z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+/** Ola suave, para pasar de un color de fondo a otro. */
+export function Ola({ className }: P) {
+  return (
+    <svg className={className} viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden>
+      <path
+        d="M0 40c120 40 240 40 360 0s240-40 360 0 240 40 360 0 240-40 360 0v40H0z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+/** Mapa estilizado de Canadá con una ruta punteada que se dibuja. */
+export function MapaRuta({ className }: P) {
+  return (
+    <svg className={className} viewBox="0 0 400 260" aria-hidden>
+      <path
+        d="M30 120l30-40 40 10 20-40 50 10 30-30 60 20 40-10 50 30 30 50-20 30 20 40-40 30-40-20-40 30-50-10-30 30-40-30-40 10-30-40z"
+        fill="#f7d046"
+        stroke="#2b1a12"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <path
+        className="cf-ruta"
+        d="M40 190C100 120 160 220 220 150S330 90 360 170"
+        fill="none"
+        stroke="#d8573f"
+        strokeWidth="5"
+        strokeLinecap="round"
+        strokeDasharray="2 14"
+      />
+      <circle cx="40" cy="190" r="9" fill="#2b1a12" />
+      <g transform="translate(340 148)" fill="#d8573f">
+        <path d="M12 0l3 6 3-1-1 7 5-4 1 3 4-1-2 5 2 1-7 6 1 3-6-1v6h-2v-6l-6 1 1-3-7-6 2-1-2-5 4 1 1-3 5 4-1-7 3 1z" />
+      </g>
+    </svg>
   )
 }

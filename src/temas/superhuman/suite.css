@@ -1,0 +1,118 @@
+/* Suite con pestañas */
+.superhuman .s-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.superhuman .s-tab {
+  position: relative;
+  overflow: hidden;
+  font: inherit;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: #fff;
+  color: var(--tinta);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.superhuman .s-tab:hover {
+  border-color: var(--tinta);
+}
+.superhuman .s-tab[aria-selected="true"] {
+  background: var(--lila);
+  border-color: var(--tinta);
+}
+.superhuman .s-tab-prog {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--violeta);
+  animation: s-llena linear forwards;
+}
+@keyframes s-llena {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.superhuman .s-panel {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  align-items: center;
+  background: linear-gradient(135deg, #ebe4ff, #f7e9d6);
+  border-radius: 28px;
+  padding: 48px;
+  animation: s-aparece 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.superhuman .s-panel-texto p {
+  color: var(--gris);
+  font-size: 18px;
+  max-width: 40ch;
+}
+.superhuman .s-ventana-suite .s-barra b {
+  animation: s-crece 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 0.12s + 0.2s);
+  transition: none;
+}
+@keyframes s-crece {
+  from {
+    width: 0;
+  }
+}
+@media (max-width: 900px) {
+  .superhuman .s-pasos-pegado,
+  .superhuman .s-panel {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .superhuman .s-panel {
+    padding: 24px;
+  }
+  .superhuman .s-pasos[data-js] .s-pasos-pegado {
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: 16px;
+    padding-top: 72px;
+  }
+  .superhuman .s-pasos[data-js] .s-pasos-texto {
+    gap: 12px;
+  }
+  .superhuman .s-pasos[data-js] .s-riel {
+    gap: 8px;
+  }
+  .superhuman .s-pasos[data-js] .s-escena {
+    height: 300px;
+    order: 2;
+  }
+  .superhuman .s-pasos[data-js] .s-h2 {
+    font-size: 26px;
+  }
+  .superhuman .s-pasos[data-js] .s-paso p {
+    display: none;
+  }
+  .superhuman .s-pasos[data-js][data-paso="0"] .s-paso[data-n="0"] p,
+  .superhuman .s-pasos[data-js][data-paso="1"] .s-paso[data-n="1"] p,
+  .superhuman .s-pasos[data-js][data-paso="2"] .s-paso[data-n="2"] p {
+    display: block;
+  }
+  .superhuman .s-campo {
+    grid-template-columns: 90px 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .superhuman .s-cinta-arce,
+  .superhuman .s-panel,
+  .superhuman .s-tab-prog,
+  .superhuman .s-ventana-suite .s-barra b {
+    animation: none;
+  }
+}

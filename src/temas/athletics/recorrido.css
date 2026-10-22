@@ -1,0 +1,144 @@
+/* Recorrido horizontal de datos y banda clara del asistente */
+.athletics .ath-pista {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+  gap: 8vw;
+  padding: 0 6vw 0 20px;
+  transform: translate3d(var(--dx, 0), 0, 0);
+  will-change: transform;
+}
+.athletics .ath-panel {
+  flex: none;
+  width: min(84vw, 760px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.athletics .ath-panel-t {
+  width: min(84vw, 620px);
+}
+.athletics .ath-panel-t .ath-tenue {
+  margin: 20px 0 0;
+}
+.athletics .ath-cifra {
+  font-size: clamp(76px, 13vw, 220px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 0.14em;
+}
+.athletics .ath-cifra-t {
+  max-width: 28ch;
+  font-size: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rojo);
+}
+.athletics .ath-panel-r {
+  width: min(88vw, 640px);
+}
+.athletics .ath-panel-r ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.athletics .ath-panel-r li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+.athletics .ath-panel-r p {
+  margin: 0;
+}
+.athletics .ath-ronda-c {
+  font-size: 19px;
+}
+.athletics .ath-corte {
+  font-size: clamp(44px, 7vw, 76px);
+  line-height: 1;
+}
+.athletics .ath-panel-f {
+  width: min(70vw, 360px);
+  align-items: flex-start;
+}
+.athletics .ath-hoja-mini {
+  width: 150px;
+  height: auto;
+  animation: ath-gira 40s linear infinite;
+}
+@media (min-width: 900px) {
+  .athletics .ath-pista {
+    padding-left: 40px;
+  }
+}
+
+/* Banda clara con borde curvo */
+.athletics .ath-clara {
+  position: relative;
+  overflow: hidden;
+  background: #f1efe9;
+  color: #0a0a0a;
+  margin-top: -1px;
+  padding: 120px 20px 0;
+  border-radius: 50% 50% 0 0 / 70px 70px 0 0;
+}
+.athletics .ath-clara-in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 56px;
+  padding-bottom: 170px;
+}
+.athletics .ath-sello {
+  display: block;
+  margin-top: 40px;
+  width: 150px;
+  height: 150px;
+  fill: #0a0a0a;
+  animation: ath-gira 22s linear infinite;
+}
+.athletics .ath-ventajas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.athletics .ath-ventajas li {
+  padding: 26px 0;
+  border-top: 1px solid rgb(0 0 0 / 0.3);
+  font-family: var(--fuente-athletics-serif), "Cormorant Garamond", serif;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.2;
+}
+.athletics .ath-ventajas .ath-etiqueta {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--fuente-athletics-sans), sans-serif;
+  color: var(--rojo);
+}
+.athletics .ath-lago {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -30px;
+  height: 130px;
+  z-index: 0;
+}
+.athletics .ath-lago svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@media (min-width: 900px) {
+  .athletics .ath-clara {
+    padding: 160px 40px 0;
+    border-radius: 50% 50% 0 0 / 130px 130px 0 0;
+  }
+  .athletics .ath-clara-in {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+}

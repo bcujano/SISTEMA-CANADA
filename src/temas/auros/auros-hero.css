@@ -1,0 +1,260 @@
+/* Héroe */
+.auros .a-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 100px;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.auros .a-esfera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.auros .a-cursor {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 40%),
+    rgba(250, 209, 255, 0.16),
+    transparent 70%
+  );
+}
+.auros .a-orbita {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(90vw, 980px);
+  translate: -50% -50%;
+  z-index: -1;
+  fill: none;
+  stroke: rgba(237, 255, 254, 0.16);
+  stroke-width: 1;
+  animation: a-gira 60s linear infinite;
+}
+@keyframes a-gira {
+  to {
+    rotate: 360deg;
+  }
+}
+.auros .a-orbe {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  z-index: -2;
+  animation: a-flota 14s ease-in-out infinite alternate;
+}
+.auros .a-orbe-1 {
+  width: 520px;
+  height: 520px;
+  left: -140px;
+  top: 8%;
+  background: #00b5a6;
+  opacity: 0.35;
+}
+.auros .a-orbe-2 {
+  width: 440px;
+  height: 440px;
+  right: -120px;
+  bottom: 6%;
+  background: #7be8e0;
+  opacity: 0.22;
+  animation-delay: -5s;
+}
+.auros .a-orbe-3 {
+  width: 300px;
+  height: 300px;
+  right: 22%;
+  top: 4%;
+  background: #fad1ff;
+  opacity: 0.14;
+  animation-delay: -9s;
+}
+@keyframes a-flota {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(40px, -50px) scale(1.12);
+  }
+}
+.auros .a-hero-centro {
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.auros .a-hero-centro .a-botones {
+  margin-top: 16px;
+}
+.auros .a-pal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-right: 0.24em;
+}
+.auros .a-pal > span {
+  display: inline-block;
+  animation: a-sube 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+}
+@keyframes a-sube {
+  from {
+    transform: translateY(110%) rotate(4deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.auros .a-entra {
+  animation: a-aparece 0.9s ease var(--d, 0s) both;
+}
+@keyframes a-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.auros .a-baja {
+  position: absolute;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bruma);
+}
+.auros .a-baja i {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(var(--bruma), transparent);
+  animation: a-gota 1.8s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes a-gota {
+  0% {
+    transform: scaleY(0);
+  }
+  60% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+.auros .a-boton {
+  position: relative;
+  overflow: hidden;
+}
+.auros .a-boton-aurora {
+  background-size: 200% 100%;
+  transition:
+    background-position 0.5s,
+    transform 0.2s;
+}
+.auros .a-boton-aurora:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  opacity: 1;
+}
+.auros .a-boton-borde:hover {
+  background: rgba(237, 255, 254, 0.1);
+  opacity: 1;
+}
+
+/* Nav */
+.auros .a-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  z-index: 2;
+}
+.auros .a-nav-acc {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.auros .a-nav-ing {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bruma);
+}
+.auros .a-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.auros .a-logo-arce {
+  width: 20px;
+  height: 20px;
+  color: var(--bruma);
+}
+.auros .a-nav-enlaces {
+  display: flex;
+  gap: 36px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bruma);
+}
+.auros .a-nav-enlaces a:hover {
+  color: #fff;
+}
+
+/* Cinta bajo el héroe */
+.auros .a-cinta-hero {
+  border-block: 1px solid var(--linea);
+  padding: 22px 0;
+  background: var(--hondo);
+  font-size: clamp(20px, 2.4vw, 32px);
+  letter-spacing: -0.02em;
+  color: var(--bruma);
+}
+.auros .a-cinta-hero b {
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  margin-right: 28px;
+}
+.auros .a-cinta-arce {
+  width: 18px;
+  height: 18px;
+  color: var(--lavanda);
+}
+.auros .a-cinta-hero:hover .mq-pista {
+  animation-play-state: paused;
+}

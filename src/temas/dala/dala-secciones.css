@@ -1,0 +1,270 @@
+/* Datos: cifra gigante, dos cifras que entran de lados opuestos y carrusel de rondas */
+.dala .da-datos {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 140px 24px 100px;
+  display: grid;
+  gap: 56px;
+}
+.dala .da-datos-cab {
+  display: grid;
+  gap: 8px;
+}
+.dala .da-cifras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  border-top: 1px solid #222;
+  padding-top: 40px;
+}
+.dala .da-cifra .da-h2 {
+  font-size: clamp(48px, 7vw, 113px);
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+}
+.dala .da-cifra .da-cuerpo {
+  max-width: 360px;
+}
+.dala .da-carrusel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px 0 24px;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+.dala .da-ronda {
+  position: relative;
+  flex: 1 0 min(340px, 82%);
+  scroll-snap-align: start;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 32px 28px;
+  min-height: 300px;
+  border-top: 1px solid #333;
+  overflow: hidden;
+  transition:
+    border-color 0.3s,
+    transform 0.4s;
+}
+.dala .da-ronda::before,
+.dala .da-plan-in::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 184, 41, 0.14),
+    transparent 70%
+  );
+  transition: opacity 0.3s;
+}
+.dala .da-ronda:hover::before,
+.dala .da-plan-in:hover::before {
+  opacity: 1;
+}
+.dala .da-ronda:hover {
+  border-color: var(--azafran);
+  transform: translateY(-6px);
+}
+.dala .da-ronda-tri {
+  width: 56px;
+  margin-bottom: 12px;
+  animation: da-gira 14s linear infinite;
+}
+.dala .da-fuente {
+  font-size: 14px;
+}
+
+/* Cómo funciona: escena pegajosa, el racimo de triángulos cambia de forma con cada paso */
+.dala .da-pasos {
+  position: relative;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.dala .da-pasos-visual {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+.dala .da-pasos-visual svg {
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  overflow: visible;
+}
+.dala .da-pasos-visual polygon {
+  transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dala .da-pasos-cuenta {
+  position: absolute;
+  top: 100px;
+  left: 0;
+}
+.dala .da-pasos-lista {
+  list-style: none;
+  padding: 0;
+}
+.dala .da-pasos-lista li {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  opacity: 0.28;
+  transition: opacity 0.5s;
+}
+.dala .da-pasos-lista li.da-activo {
+  opacity: 1;
+}
+.dala .da-pasos-lista > li > div {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.dala .da-pasos-lista .da-cuerpo {
+  max-width: 460px;
+}
+.dala .da-pasos-mini {
+  display: none;
+}
+@media (max-width: 860px) {
+  .dala .da-pasos {
+    display: block;
+    padding: 0 20px;
+  }
+  .dala .da-pasos-visual {
+    display: none;
+  }
+  .dala .da-pasos-mini {
+    display: block;
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+    margin: 0 auto 12px;
+    overflow: visible;
+  }
+  .dala .da-pasos-lista li {
+    min-height: 0;
+    padding: 56px 0;
+    opacity: 1;
+  }
+  .dala .da-datos {
+    padding: 80px 20px 60px;
+  }
+  .dala .da-cifras {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tu ventaja: zigzag con visuales de malla de triángulos */
+.dala .da-ventaja {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 140px 24px 60px;
+  display: grid;
+  gap: 40px;
+}
+.dala .da-ventaja-cab {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.dala .da-zig {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 48px;
+  padding: 40px 0;
+  border-top: 1px solid #1d1d1d;
+}
+.dala .da-zig-inv {
+  grid-template-columns: 0.8fr 1.2fr;
+}
+.dala .da-zig-inv .da-zig-texto {
+  order: 2;
+}
+.dala .da-zig-texto {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.dala .da-zig-texto .da-cuerpo {
+  max-width: 480px;
+}
+.dala .da-num {
+  font-size: clamp(64px, 9vw, 130px);
+  font-weight: 200;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px #8052ff;
+}
+.dala .da-zig-visual {
+  display: grid;
+  place-items: center;
+}
+.dala .da-malla,
+.dala .da-orbita {
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  overflow: visible;
+}
+.dala .da-malla-g {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 0 0;
+}
+.dala .da-zig:hover .da-malla-g {
+  transform: rotate(60deg) scale(1.08);
+}
+.dala .da-gira {
+  animation: da-gira 40s linear infinite;
+}
+.dala .da-hoja-trazo {
+  stroke-dasharray: 600;
+  animation: da-traza 6s ease-in-out infinite alternate;
+}
+@keyframes da-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes da-traza {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (max-width: 860px) {
+  .dala .da-ventaja {
+    padding: 80px 20px 20px;
+  }
+  .dala .da-zig,
+  .dala .da-zig-inv {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .dala .da-zig-inv .da-zig-texto {
+    order: 0;
+  }
+  .dala .da-malla,
+  .dala .da-orbita {
+    width: 200px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dala .da-gira,
+  .dala .da-ronda-tri,
+  .dala .da-hoja-trazo {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

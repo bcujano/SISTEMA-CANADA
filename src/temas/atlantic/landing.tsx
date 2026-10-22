@@ -3,11 +3,16 @@ import { MARCA } from '@/lib/marca'
 import type { DatosLanding } from '../tipos'
 import './atlantic.css'
 import './secciones.css'
+import './secciones2.css'
+import './secciones3.css'
 import './responsivo.css'
+import { Cinta, Datos } from './datos'
 import { inter, mono } from './fuente'
-import { Arce, Chevron } from './motivos'
+import { Escena } from './interactivo'
+import { Chevron, Cordillera } from './motivos'
 import { Ola } from './ola'
-import { Datos, Garantia, Pasos, Planes, Pregon, Preguntas, Ventaja } from './secciones'
+import { Pasos } from './pasos'
+import { Asistente, Cierre, Garantia, Planes, Preguntas } from './resto'
 
 const NAV = [
   { href: '#datos', t: 'Datos' },
@@ -37,7 +42,21 @@ function Nav() {
   )
 }
 
-/** Observatorio de medianoche: el titular es el héroe, sobre un campo de puntos que respira. */
+/** Observatorio de medianoche: el titular entra palabra por palabra sobre un campo de puntos vivo. */
+const TITULAR: [string, boolean][] = [
+  ['Tu', false],
+  ['camino', true],
+  ['a', false],
+  ['Canadá,', true],
+  ['con', false],
+  ['las', false],
+  ['reglas', false],
+  ['oficiales', true],
+  ['y', false],
+  ['sin', false],
+  ['inventos.', false],
+]
+
 export function LandingAtlantic({ datos }: { datos: DatosLanding }) {
   return (
     <div className={`atlantic ${inter.variable} ${mono.variable}`}>
@@ -45,12 +64,25 @@ export function LandingAtlantic({ datos }: { datos: DatosLanding }) {
         <Ola />
         <Nav />
         <div className="atl-hero-cuerpo">
-          <p className="atl-mono atl-tenue">De cero hasta aterrizar en Canadá</p>
-          <h1 className="atl-h1">
-            Tu <b className="atl-cobalto">camino</b> a <b className="atl-cobalto">Canadá</b>, con
-            las reglas <b className="atl-cobalto">oficiales</b> y sin inventos.
+          <p className="atl-mono atl-tenue atl-entra" style={{ '--i': 0 } as React.CSSProperties}>
+            De cero hasta aterrizar en Canadá
+          </p>
+          <h1
+            className="atl-h1"
+            aria-label="Tu camino a Canadá, con las reglas oficiales y sin inventos."
+          >
+            {TITULAR.map(([w, c], i) => (
+              <span key={w} className="atl-pal" aria-hidden>
+                <span
+                  className={c ? 'atl-cobalto' : undefined}
+                  style={{ '--i': i + 1 } as React.CSSProperties}
+                >
+                  {w}
+                </span>
+              </span>
+            ))}
           </h1>
-          <div className="atl-botones">
+          <div className="atl-botones atl-entra" style={{ '--i': 14 } as React.CSSProperties}>
             <Link
               href="/ingresar"
               className="atl-btn atl-btn-naranja"
@@ -63,32 +95,22 @@ export function LandingAtlantic({ datos }: { datos: DatosLanding }) {
             </Link>
           </div>
         </div>
+        <Cordillera className="atl-cordillera" />
         <a href="#datos" className="atl-scroll" aria-label="Bajar a los datos">
           <Chevron />
         </a>
       </section>
 
       <main>
-        <Pregon />
+        <Cinta />
+        <Escena />
         <Datos datos={datos} />
         <Pasos />
-        <Ventaja />
+        <Asistente />
         <Planes />
         <Garantia />
         <Preguntas />
-        <section className="atl-seccion atl-cierre">
-          <Arce className="atl-arce" />
-          <h2 className="atl-h1">
-            Tu viaje <b className="atl-cobalto">empieza</b> aquí
-          </h2>
-          <Link
-            href="/ingresar"
-            className="atl-btn atl-btn-naranja"
-            data-evento="clic_cta:atlantic_final"
-          >
-            Crear mi cuenta
-          </Link>
-        </section>
+        <Cierre />
       </main>
 
       <footer className="atl-pie">
