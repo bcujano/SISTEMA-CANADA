@@ -125,6 +125,9 @@
 }
 .bigpicture .heroe-pie .cuerpo {
   margin: 0;
+  padding: 12px 18px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.88);
 }
 .bigpicture .cuerpo {
   font-size: 17px;

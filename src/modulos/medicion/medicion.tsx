@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { CLAVE_CONSENTIMIENTO, cargarPixel, PIXEL_ID } from '@/lib/medicion/pixel'
+import { CLAVE_CONSENTIMIENTO, cargarPixel } from '@/lib/medicion/pixel'
 import { registrar } from '@/lib/medicion/registrar'
 
 /** Páginas públicas del embudo y su evento de vista. Las demás son del sistema y no cuentan como visita. */
@@ -27,15 +27,15 @@ const decision = () => {
  * Medición de toda la aplicación: vistas de las páginas públicas, clics en los botones marcados con
  * `data-evento="clic_cta:donde"`, llegada a los planes y, si hay píxel de Meta, su carga con permiso.
  */
-export function Medicion() {
+export function Medicion({ pixelId }: { pixelId: string }) {
   const ruta = usePathname()
   const [pregunta, setPregunta] = useState(false)
 
   useEffect(() => {
     const d = decision()
-    if (PIXEL_ID && d === 'si') cargarPixel()
-    if (PIXEL_ID && d === null) setPregunta(true)
-  }, [])
+    if (pixelId && d === 'si') cargarPixel(pixelId)
+    if (pixelId && d === null) setPregunta(true)
+  }, [pixelId])
 
   useEffect(() => {
     const vista = VISTAS[ruta]
@@ -82,7 +82,7 @@ export function Medicion() {
       // Sin almacenamiento: la decisión vale solo para esta visita.
     }
     setPregunta(false)
-    if (acepta) cargarPixel()
+    if (acepta) cargarPixel(pixelId)
   }
 
   if (!pregunta) return null

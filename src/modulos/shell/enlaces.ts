@@ -10,6 +10,7 @@ import {
   ListChecks,
   type LucideIcon,
   Palette,
+  Settings,
   Target,
   Users,
 } from 'lucide-react'
@@ -46,4 +47,5 @@ export const ENLACES_EQUIPO: Enlace[] = [
   { href: '/admin', texto: 'Personas', Icono: Users },
   { href: '/admin/embudo', texto: 'Embudo', Icono: Funnel },
   { href: '/admin/tema', texto: 'Diseño', Icono: Palette },
+  { href: '/admin/configuracion', texto: 'Configuración', Icono: Settings },
 ]
