@@ -246,6 +246,6 @@
   }
   .bigpicture .preguntas-cab .display {
     text-align: left;
-    font-size: min(110px, 6.6vw);
+    font-size: min(100px, 5.6vw);
   }
 }
