@@ -25,6 +25,8 @@ import './bp-heroe.css'
 import './bp-secciones.css'
 import './bp-secciones2.css'
 import './bp-mov.css'
+import './bp-cierre.css'
+import './bp-preguntas.css'
 
 function Logo({ pie }: { pie?: boolean }) {
   return (

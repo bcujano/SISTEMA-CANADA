@@ -1,0 +1,66 @@
+/* Cierre */
+.bigpicture .cierre {
+  position: relative;
+  overflow: hidden;
+  background: var(--tinta);
+  color: var(--papel);
+  border-radius: var(--esq) var(--esq) 0 0;
+  text-align: center;
+  padding: 120px 12px 96px;
+  margin-top: 40px;
+}
+.bigpicture .cierre-mapa {
+  position: absolute;
+  inset: 8% 0 auto;
+  opacity: 0.22;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.bigpicture .cierre > :not(.cierre-mapa) {
+  position: relative;
+}
+.bigpicture .cierre .boton {
+  margin-top: 40px;
+}
+.bigpicture .cierre-sello {
+  width: clamp(90px, 10vw, 140px);
+  margin: 40px auto 0;
+}
+.bigpicture .pie {
+  background: var(--tinta);
+  color: var(--papel);
+  border-top: 1px solid #333;
+  padding: 24px 20px 56px;
+  position: relative;
+}
+.bigpicture .pie .destellos {
+  margin: 0 0 32px;
+}
+.bigpicture .pie-cols {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto 24px;
+}
+.bigpicture .pie p {
+  margin: 0;
+}
+.bigpicture .pie .etq {
+  margin: 0;
+}
+.bigpicture .aviso {
+  max-width: 1200px;
+  margin: 0 auto 8px !important;
+  font-size: 14px;
+  color: var(--mute);
+}
+@media (min-width: 800px) {
+  .bigpicture .pie-cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .bigpicture .pie-cols > :nth-child(3) {
+    text-align: right;
+  }
+}
