@@ -16,11 +16,23 @@ const NOMBRE_ROL: Record<Rol, string> = {
 }
 
 const NOMBRE_PLAN: Record<string, string> = { explorar: 'Explorar', ruta: 'Ruta' }
-const CONTACTO = process.env.NEXT_PUBLIC_CONTACTO
 
 export function Cuenta() {
   const { disponible, cliente, usuario, rol, cargando } = useSesion()
   const [plan, setPlan] = useState<string | null>(null)
+  const [contacto, setContacto] = useState(process.env.NEXT_PUBLIC_CONTACTO ?? '')
+
+  useEffect(() => {
+    if (!cliente) return
+    cliente
+      .from('ajustes_sitio')
+      .select('valor')
+      .eq('clave', 'contacto_soporte')
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data?.valor) setContacto(String(data.valor))
+      })
+  }, [cliente])
 
   useEffect(() => {
     if (!cliente || !usuario) return
@@ -71,9 +83,9 @@ export function Cuenta() {
         <p className="mt-1 font-display text-xl font-semibold break-all">{usuario.correo}</p>
         {rol && <p className="mt-1 text-sm text-tenue">Rol: {NOMBRE_ROL[rol]}</p>}
         {plan && <p className="text-sm text-tenue">Plan: {plan}</p>}
-        {CONTACTO && (
+        {contacto && (
           <p className="text-sm text-tenue">
-            Soporte y garantía: <span className="break-all">{CONTACTO}</span>
+            Soporte y garantía: <span className="break-all">{contacto}</span>
           </p>
         )}
       </div>
@@ -82,6 +94,12 @@ export function Cuenta() {
         borran de este dispositivo y vuelven al ingresar.
       </p>
       <div className="flex flex-wrap gap-3">
+        <Link
+          href="/pagar"
+          className="inline-flex min-h-11 items-center rounded-xl bg-acento px-5 text-sm font-semibold text-acento-tinta"
+        >
+          Pagar o renovar mi plan
+        </Link>
         <Link
           href="/cuenta/clave"
           className="inline-flex min-h-11 items-center rounded-xl border border-borde px-5 text-sm font-semibold hover:bg-superficie-2"

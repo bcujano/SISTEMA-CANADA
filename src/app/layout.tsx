@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Fraunces, Inter } from 'next/font/google'
 import type { ReactNode } from 'react'
+import { pixelValido } from '@/lib/ajustes-sitio'
 import { MARCA } from '@/lib/marca'
 import { ProveedorSesion } from '@/lib/nube/sesion'
 import { SCRIPT_TEMA } from '@/lib/tema'
@@ -56,7 +57,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="min-h-dvh">
         <ProveedorSesion>
           {children}
-          <Medicion />
+          <Medicion
+            pixelId={
+              pixelValido(ajustes[CLAVES_AJUSTE.pixelMeta]) ||
+              pixelValido(process.env.NEXT_PUBLIC_META_PIXEL_ID)
+            }
+          />
         </ProveedorSesion>
       </body>
     </html>

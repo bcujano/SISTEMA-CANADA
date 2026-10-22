@@ -1,13 +1,18 @@
 import type { Metadata } from 'next'
+import { contactoValido } from '@/lib/ajustes-sitio'
 import { MARCA } from '@/lib/marca'
 import { VERSION_PRIVACIDAD } from '@/lib/privacidad'
+import { CLAVES_AJUSTE, leerAjustes } from '@/server/ajustes'
 
 export const metadata: Metadata = { title: 'Aviso de privacidad' }
 
 // Borrador: lo revisa un abogado antes de cobrar (PLAN §6). El correo de contacto lo define Byron.
-const CONTACTO = process.env.NEXT_PUBLIC_CONTACTO
+export const revalidate = 60
 
-export default function Privacidad() {
+export default async function Privacidad() {
+  const CONTACTO =
+    contactoValido((await leerAjustes())[CLAVES_AJUSTE.contacto]) ||
+    contactoValido(process.env.NEXT_PUBLIC_CONTACTO)
   return (
     <article className="mx-auto max-w-2xl space-y-5 px-4 py-12 text-sm leading-relaxed sm:px-6">
       <h1 className="font-display text-4xl font-semibold tracking-tight">Aviso de privacidad</h1>

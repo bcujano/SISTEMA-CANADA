@@ -3,4 +3,8 @@ export const CLAVES_AJUSTE = {
   landing: 'tema_landing',
   sistema: 'tema_sistema',
   ajusteSistema: 'tema_sistema_ajuste',
+  pixelMeta: 'pixel_meta',
+  contacto: 'contacto_soporte',
+  pagoPayphone: 'pago_payphone',
+  pagoTransferencia: 'pago_transferencia',
 } as const
