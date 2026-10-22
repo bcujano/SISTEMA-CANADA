@@ -1,0 +1,76 @@
+/* Cinta de puertas */
+.superhuman .s-cinta {
+  padding: 28px 0 8px;
+  background: var(--pergamino);
+}
+.superhuman .s-cinta-fila {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+}
+.superhuman .s-cinta-t {
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--tinta);
+  transition: color 0.3s;
+}
+.superhuman .s-cinta-t:hover {
+  color: var(--tinta);
+}
+.superhuman .s-cinta-arce {
+  width: 28px;
+  height: 28px;
+  color: var(--violeta);
+  animation: s-gira 14s linear infinite;
+}
+
+/* Ventana de interfaz (mock) */
+.superhuman .s-ventana {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 30px 60px rgba(41, 40, 39, 0.12);
+}
+.superhuman .s-campo {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.superhuman .s-barra,
+.superhuman .s-pista {
+  height: 10px;
+  border-radius: 99px;
+  background: #ecebe8;
+  overflow: hidden;
+  display: block;
+}
+.superhuman .s-barra b,
+.superhuman .s-pista b {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--violeta), var(--lila));
+}
+.superhuman .s-nota {
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.superhuman .s-cab-der {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.superhuman .s-ingresar {
+  font-size: 14px;
+  font-weight: 500;
+}

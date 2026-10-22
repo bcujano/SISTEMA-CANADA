@@ -39,8 +39,16 @@ const ENLACES: [number, number][] = [
   [0, 2],
 ]
 
-/** Diagrama molecular plano: la red de provincias como círculos blancos y líneas finas. */
-export function Diagrama() {
+/** Qué nodos se encienden con cada vía: 0 Express Entry, 1 provincias, 2 estudio y trabajo. */
+const GRUPOS: number[][] = [
+  [1, 3, 4, 5],
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [0, 4, 5, 6, 7],
+]
+
+/** Diagrama molecular: la red de provincias; según la vía activa se encienden unos nodos u otros. */
+export function Diagrama({ activa = 1 }: { activa?: number }) {
+  const on = GRUPOS[activa] ?? []
   return (
     <svg
       viewBox="0 0 760 340"
@@ -52,6 +60,7 @@ export function Diagrama() {
         const p = NODOS[a]
         const q = NODOS[b]
         if (!p || !q) return null
+        const luz = on.includes(a) && on.includes(b)
         return (
           <line
             key={`${a}-${b}`}
@@ -59,31 +68,23 @@ export function Diagrama() {
             y1={p.y}
             x2={q.x}
             y2={q.y}
-            stroke="#edfffe"
-            strokeOpacity="0.35"
-            strokeWidth="1"
+            className={luz ? 'a-enlace a-enlace-on' : 'a-enlace'}
           />
         )
       })}
-      {NODOS.map((n, i) => (
-        <g key={n.id}>
-          <circle cx={n.x} cy={n.y} r={i % 3 === 0 ? 17 : 12} fill="#fff" />
-          <text
-            x={n.x}
-            y={n.y + (i % 3 === 0 ? 36 : 31)}
-            textAnchor="middle"
-            fill="#bbc7c6"
-            fontSize="12"
-            letterSpacing="1.5"
-          >
-            {n.id}
-          </text>
-        </g>
-      ))}
-      <circle cx="250" cy="70" r="5" fill="#fff" fillOpacity="0.7" />
-      <circle cx="330" cy="300" r="4" fill="#fff" fillOpacity="0.5" />
-      <line x1="150" y1="140" x2="250" y2="70" stroke="#edfffe" strokeOpacity="0.2" />
-      <line x1="410" y1="235" x2="330" y2="300" stroke="#edfffe" strokeOpacity="0.2" />
+      {NODOS.map((n, i) => {
+        const luz = on.includes(i)
+        const r = i % 3 === 0 ? 17 : 12
+        return (
+          <g key={n.id} className={luz ? 'a-nodo a-nodo-on' : 'a-nodo'}>
+            {luz && <circle cx={n.x} cy={n.y} r={r} className="a-pulso" />}
+            <circle cx={n.x} cy={n.y} r={r} className="a-nodo-c" />
+            <text x={n.x} y={n.y + r + 19} textAnchor="middle">
+              {n.id}
+            </text>
+          </g>
+        )
+      })}
     </svg>
   )
 }

@@ -4,6 +4,7 @@
   --banda: #1d1d1d;
   --linea: #d6d5d0;
   --tenue: rgb(255 255 255 / 0.68);
+  --rojo: #d4163c;
   background: var(--lienzo);
   color: #fff;
   font-family: var(--fuente-athletics-sans), "Inter", system-ui, sans-serif;
@@ -49,10 +50,9 @@
 }
 .athletics .ath-h1 {
   margin: 0;
-  font-size: clamp(44px, 10vw, 116px);
-  line-height: 1.05;
+  font-size: clamp(44px, 8.6vw, 116px);
+  line-height: 1.04;
   letter-spacing: -0.018em;
-  text-wrap: balance;
 }
 .athletics .ath-h2 {
   margin: 0;
@@ -66,39 +66,76 @@
   font-size: 32px;
   line-height: 1.1;
 }
+.athletics .ath-lead {
+  margin: 24px 0 0;
+  font-size: 19px;
+  max-width: 52ch;
+}
+
+/* Luz del cursor */
+.athletics .ath-luz {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(212 22 60 / 0.3), transparent 65%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 40;
+}
 
 /* Nav */
 .athletics .ath-nav {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 2;
+  z-index: 50;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px 20px;
+  padding: 22px 20px;
+  mix-blend-mode: difference;
+  color: #fff;
 }
 .athletics .ath-marca {
   font-family: var(--fuente-athletics-serif), "Cormorant Garamond", serif;
   font-size: 26px;
 }
 .athletics .ath-enlaces {
-  display: none;
+  display: flex;
   gap: 32px;
   font-size: 16px;
+}
+.athletics .ath-enlaces a:not(:last-child) {
+  display: none;
 }
 .athletics .ath-enlaces a:hover {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
+@media (min-width: 900px) {
+  .athletics .ath-nav {
+    padding: 28px 40px;
+  }
+  .athletics .ath-enlaces a:not(:last-child) {
+    display: inline;
+  }
+}
 
-/* Botones: píldora blanca con texto negro, o vacía con hairline */
+/* Botones: píldora blanca que se llena de rojo al pasar el mouse */
 .athletics .ath-boton {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 24px;
+  padding: 12px 26px;
   min-height: 44px;
   border: 1px solid #fff;
   border-radius: 9999px;
@@ -106,6 +143,26 @@
   color: #000;
   font-size: 16px;
   font-weight: 400;
+  transition: color 0.4s;
+}
+.athletics .ath-boton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, #d4163c, #8e0f3a);
+  transform: translateY(101%);
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-radius 0.5s;
+}
+.athletics .ath-boton:hover {
+  color: #fff;
+}
+.athletics .ath-boton:hover::before {
+  transform: none;
+  border-radius: 0;
 }
 .athletics .ath-boton.ath-vacio {
   background: transparent;
@@ -113,7 +170,11 @@
   border-color: var(--linea);
 }
 .athletics .ath-boton.ath-vacio:hover {
-  border-color: #fff;
+  border-color: var(--rojo);
+}
+.athletics .ath-grande {
+  padding: 18px 44px;
+  font-size: 20px;
 }
 .athletics .ath-pildora {
   background: #fff;
@@ -124,34 +185,159 @@
   font-weight: 400;
 }
 
+/* Entrada del héroe */
+.athletics .ath-m {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.athletics .ath-p {
+  display: inline-block;
+  transform: translateY(115%);
+}
+.athletics .ath-hero .ath-p,
+.athletics .rv-ya .ath-p {
+  animation: ath-sube 1s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 250ms);
+}
+.athletics .rv-ya .ath-p {
+  animation-delay: calc(var(--i, 0) * 90ms + 100ms);
+}
+@keyframes ath-sube {
+  to {
+    transform: none;
+  }
+}
+.athletics .ath-entra {
+  opacity: 0;
+  animation: ath-entra 0.9s ease both;
+  animation-delay: var(--e, 0s);
+}
+@keyframes ath-entra {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Héroe */
 .athletics .ath-hero {
-  min-height: 100vh;
-  padding: 120px 20px 96px;
+  position: relative;
+  min-height: 100svh;
+  padding: 120px 20px 32px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  justify-content: flex-end;
+  gap: 40px;
+}
+.athletics .ath-hoja-c {
+  position: absolute;
+  top: 9vh;
+  right: -14vw;
+  width: min(96vw, 760px);
+  z-index: 0;
+  animation: ath-nace 2s cubic-bezier(0.2, 0.9, 0.2, 1) both;
 }
 .athletics .ath-hoja {
-  width: min(78vw, 460px);
+  width: 100%;
   height: auto;
-  margin-bottom: 56px;
+  display: block;
+  animation: ath-flota 16s ease-in-out infinite alternate;
 }
-.athletics .ath-hero .ath-h1 {
-  max-width: 14ch;
+@keyframes ath-nace {
+  from {
+    opacity: 0;
+    transform: scale(0.55) rotate(-25deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ath-flota {
+  from {
+    transform: rotate(-5deg) translateY(0);
+  }
+  to {
+    transform: rotate(6deg) translateY(-2.5vh);
+  }
+}
+.athletics .ath-giro,
+.athletics .ath-sello {
+  width: 120px;
+  height: 120px;
+  fill: currentColor;
+  font-size: 15.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.athletics .ath-giro {
+  position: absolute;
+  right: 20px;
+  top: 96px;
+  z-index: 2;
+  animation: ath-gira 24s linear infinite;
+}
+@keyframes ath-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.athletics .ath-hero-txt {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
 }
 .athletics .ath-sub {
   margin: 28px 0 0;
   max-width: 480px;
-  font-size: 22px;
+  font-size: 21px;
   line-height: 1.4;
   color: var(--tenue);
 }
 .athletics .ath-botones {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
-  margin-top: 36px;
+  margin-top: 32px;
+}
+.athletics .ath-mini {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 20px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+@media (min-width: 900px) {
+  .athletics .ath-hero {
+    padding: 140px 40px 32px;
+  }
+  .athletics .ath-hoja-c {
+    right: -4vw;
+    top: 4vh;
+  }
+  .athletics .ath-giro {
+    width: 170px;
+    height: 170px;
+    right: 6vw;
+    top: auto;
+    bottom: 26vh;
+  }
+  .athletics .ath-mini {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
 }

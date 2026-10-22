@@ -1,221 +1,252 @@
-.shadcn .heroe {
-  padding-top: 80px;
-  padding-bottom: 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  align-items: flex-start;
+/* Temas de color */
+.shadcn[data-paleta="arce"] {
+  --acento: #d52b1e;
 }
-.shadcn .botones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.shadcn[data-paleta="lago"] {
+  --acento: #2563eb;
 }
-.shadcn .botones .btn {
-  height: 38px;
+.shadcn[data-paleta="bosque"] {
+  --acento: #15803d;
+}
+.shadcn {
+  transition: --acento 0.3s;
 }
 
-/* Tarjeta */
-.shadcn .tarjeta {
-  background: var(--carta);
-  border: 1px solid var(--linea);
-  border-radius: 24px;
-  box-shadow: var(--sombra);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
+/* Cabecera */
+.shadcn .cab {
+  transition: box-shadow 0.2s;
 }
-.shadcn .valor {
-  font-size: 36px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
+.shadcn.bajo .cab {
+  box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.25);
 }
-.shadcn .valor small {
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--medio);
-  letter-spacing: 0;
-}
-.shadcn .rejilla {
-  display: grid;
-  gap: 16px;
-}
-.shadcn .tres {
-  grid-template-columns: repeat(3, 1fr);
-}
-.shadcn .dos {
-  grid-template-columns: repeat(2, 1fr);
-}
-.shadcn .bento {
-  display: grid;
-  grid-template-columns: 220px 1fr 1fr;
-  gap: 16px;
-  margin-top: 16px;
-  align-items: start;
-}
-.shadcn .col {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* Rondas */
-.shadcn .rondas {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.shadcn .rondas li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-top: 1px solid var(--linea);
-}
-.shadcn .rondas li:first-child {
-  border-top: 0;
-}
-.shadcn .r-t {
-  font-weight: 500;
-}
-
-/* Formulario */
-.shadcn .form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.shadcn .campo {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-weight: 500;
-}
-.shadcn input {
-  height: 38px;
-  border: 1px solid transparent;
-  background: var(--lienzo);
-  border-radius: 18px;
-  padding: 0 14px;
-  font:
-    400 14px var(--fuente-geist),
-    "Geist",
-    sans-serif;
-  color: var(--tinta);
+.shadcn .progreso-lectura {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
   width: 100%;
+  background: var(--acento);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
 }
-.shadcn input::placeholder {
-  color: var(--medio);
-}
-.shadcn input[aria-invalid="true"] {
-  box-shadow: inset 0 0 0 1px var(--error);
-}
-.shadcn .err {
-  color: var(--error);
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 400;
-}
-
-/* Migas y búsqueda */
-.shadcn .migas {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--medio);
-  flex-wrap: wrap;
-}
-.shadcn .migas b {
-  color: var(--tinta);
-  font-weight: 500;
+.shadcn .cab-nav {
+  gap: 16px;
 }
 .shadcn .busca {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 38px;
-  padding: 0 12px;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--linea);
+  background: var(--carta);
   border-radius: 18px;
-  background: var(--lienzo);
   color: var(--medio);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
 }
-.shadcn .busca span {
-  flex: 1;
+.shadcn .busca:hover {
+  border-color: var(--medio);
+  color: var(--tinta);
 }
 .shadcn kbd {
   font:
     500 11px var(--fuente-geist),
     sans-serif;
-  background: var(--carta);
+  background: var(--lienzo);
   border: 1px solid var(--linea);
   border-radius: 6px;
-  padding: 2px 6px;
-  color: var(--tinta);
+  padding: 1px 6px;
 }
-
-/* Barra lateral */
-.shadcn .lateral {
-  background: var(--alt);
-  gap: 16px;
-}
-.shadcn .marca-lat {
+.shadcn .temas {
   display: flex;
-  gap: 8px;
-  align-items: center;
-  font-weight: 600;
-}
-.shadcn .lateral ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.shadcn .lateral li {
-  padding: 8px 10px;
-  border-radius: 10px;
-  color: var(--medio);
-  font-weight: 500;
-}
-.shadcn .lateral li.activo {
-  background: var(--carta);
-  color: var(--tinta);
-  box-shadow: var(--sombra);
-}
-
-/* Progreso */
-.shadcn .pasos {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.shadcn .pasos li {
-  display: flex;
-  flex-direction: column;
   gap: 6px;
 }
-.shadcn .pasos-fila {
+.shadcn .punto {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--carta);
+  box-shadow: 0 0 0 1px var(--linea);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s;
+}
+.shadcn .punto:hover {
+  transform: scale(1.25);
+}
+.shadcn .punto[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--tinta);
+}
+
+/* Comando ⌘K */
+.shadcn .cmd-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(10, 10, 10, 0.45);
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  padding: 12vh 16px 0;
+  animation: sh-fade 0.15s ease-out;
 }
-.shadcn .barra {
-  height: 6px;
-  background: var(--lienzo);
-  border-radius: 6px;
+.shadcn .cmd {
+  width: 100%;
+  max-width: 560px;
+  max-height: 60vh;
+  background: var(--carta);
+  border-radius: 14px;
+  box-shadow:
+    0 24px 60px -12px rgba(0, 0, 0, 0.35),
+    var(--sombra);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  animation: sh-sube 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.shadcn .barra i {
-  display: block;
-  height: 100%;
-  background: var(--relleno);
-  border-radius: 6px;
+.shadcn .cmd-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  height: 52px;
+  border-bottom: 1px solid var(--linea);
+}
+.shadcn .cmd-in input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--tinta);
+}
+.shadcn .cmd-lista {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+}
+.shadcn .cmd-lista .cap {
+  padding: 8px 10px 4px;
+}
+.shadcn .cmd-lista button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  font: inherit;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--tinta);
+}
+.shadcn .cmd-lista button.on {
+  background: var(--lienzo);
+}
+.shadcn .cmd-vacio {
+  padding: 20px;
+  text-align: center;
+  color: var(--medio);
+}
+@keyframes sh-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sh-sube {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+/* Héroe */
+.shadcn .heroe {
+  position: relative;
+  padding: 128px 0 48px;
+  overflow: hidden;
+  text-align: center;
+}
+.shadcn .heroe-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.shadcn .heroe h1 {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.shadcn .malla {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #c9c9c9 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+  animation: sh-malla 40s linear infinite;
+}
+@keyframes sh-malla {
+  to {
+    background-position: 220px 110px;
+  }
+}
+.shadcn .arce-flota {
+  position: absolute;
+  right: 6%;
+  top: 110px;
+  width: 220px;
+  opacity: 0.07;
+  color: var(--acento);
+}
+.shadcn .arce-giro {
+  width: 100%;
+  animation: sh-gira 60s linear infinite;
+  color: var(--acento);
+}
+@keyframes sh-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.shadcn .anuncio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 6px;
+  border-radius: 18px;
+  background: var(--carta);
+  box-shadow: var(--sombra);
+  font-weight: 500;
+  font-size: 13px;
+  animation: sh-sube 0.6s both;
+}
+.shadcn .insignia {
+  width: 26px;
+  height: 18px;
+  color: var(--acento);
+}
+.shadcn .pal {
+  margin-right: 0.26em;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+}
+.shadcn .pal > span {
+  display: inline-block;
+  animation: sh-palabra 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 70ms + 150ms);
+}
+@keyframes sh-palabra {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
 }

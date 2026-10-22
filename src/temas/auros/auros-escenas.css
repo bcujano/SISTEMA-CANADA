@@ -1,0 +1,256 @@
+/* Explora: escena fija con el diagrama */
+.auros .a-explora {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 68px;
+  align-items: start;
+}
+.auros .a-pega {
+  align-self: stretch;
+}
+.auros .a-vias {
+  display: flex;
+  flex-direction: column;
+  gap: 28vh;
+  padding: 12vh 0;
+}
+.auros .a-via {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 36px 40px;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  opacity: 0.45;
+  transition:
+    opacity 0.5s,
+    border-color 0.5s,
+    transform 0.5s,
+    background 0.5s;
+  overflow: hidden;
+}
+.auros .a-via::before,
+.auros .a-tarjeta::before,
+.auros .a-stat::before,
+.auros .a-ronda::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(250, 209, 255, 0.14),
+    transparent 70%
+  );
+}
+.auros .a-via:hover::before,
+.auros .a-tarjeta:hover::before,
+.auros .a-stat:hover::before,
+.auros .a-ronda:hover::before {
+  opacity: 1;
+}
+.auros .a-via-on {
+  opacity: 1;
+  border-color: rgba(250, 209, 255, 0.5);
+  background: rgba(0, 55, 52, 0.55);
+  transform: translateX(-8px);
+}
+.auros .a-via-marca {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.auros .a-via-n {
+  color: var(--lavanda);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  padding-top: 6px;
+}
+.auros .a-via > div {
+  flex: 1;
+}
+.auros .a-flecha {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(3, 81, 75, 0.6);
+  color: var(--bruma);
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.auros .a-flecha:hover {
+  transform: rotate(45deg);
+  background: var(--lavanda);
+  color: #222;
+}
+.auros .a-molecula {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  padding: 36px;
+  background: var(--hondo);
+}
+.auros .a-diagrama {
+  width: 100%;
+  height: auto;
+}
+.auros .a-enlace {
+  stroke: #edfffe;
+  stroke-opacity: 0.18;
+  transition:
+    stroke-opacity 0.6s,
+    stroke 0.6s;
+}
+.auros .a-enlace-on {
+  stroke: var(--lavanda);
+  stroke-opacity: 0.9;
+  stroke-width: 1.5;
+}
+.auros .a-nodo-c {
+  fill: #fff;
+  fill-opacity: 0.35;
+  transition:
+    fill 0.6s,
+    fill-opacity 0.6s;
+}
+.auros .a-nodo-on .a-nodo-c {
+  fill: #fff;
+  fill-opacity: 1;
+}
+.auros .a-nodo text {
+  fill: var(--plata);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  opacity: 0.5;
+}
+.auros .a-nodo-on text {
+  opacity: 1;
+  fill: var(--lavanda);
+}
+.auros .a-pulso {
+  fill: none;
+  stroke: var(--lavanda);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: a-pulsa 2.4s ease-out infinite;
+}
+@keyframes a-pulsa {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Banda media: cambio de fondo con ola */
+.auros .a-ola {
+  display: block;
+  width: 100%;
+  height: clamp(40px, 6vw, 90px);
+  fill: var(--medio);
+  margin-top: 100px;
+}
+.auros .a-ola-rev {
+  background: var(--medio);
+  fill: var(--abismo);
+  margin-top: 0;
+  transform: scaleY(-1);
+}
+.auros .a-ola-rev {
+  margin-bottom: -1px;
+}
+.auros .a-claro {
+  background: var(--medio);
+  padding: 40px 68px 20px;
+  margin-top: -1px;
+}
+.auros .a-claro-int {
+  max-width: 1304px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.auros .a-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.auros .a-stat {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 36px 0 0;
+  border-top: 1px solid rgba(237, 255, 254, 0.3);
+}
+.auros .a-stat .a-etiqueta-chica {
+  color: var(--bruma);
+}
+
+/* Rondas: recorrido horizontal con scroll fijo */
+.auros .a-horiz {
+  height: 300vh;
+  position: relative;
+}
+.auros .a-horiz-fijo {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  transform: translate3d(0, var(--y, 0px), 0);
+  display: flex;
+  align-items: center;
+}
+.auros .a-pista {
+  display: flex;
+  gap: 32px;
+  padding-inline: 68px;
+  width: max-content;
+  will-change: transform;
+  transform: translateX(calc(var(--p, 1) * -100% + var(--p, 1) * 100vw));
+}
+.auros .a-panel {
+  flex: none;
+  width: min(70vw, 560px);
+  height: min(68vh, 520px);
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.auros .a-panel-intro {
+  width: min(80vw, 640px);
+  justify-content: center;
+  gap: 24px;
+}
+.auros .a-ronda {
+  position: relative;
+  overflow: hidden;
+  background: var(--kelp);
+  border: 1px solid var(--linea);
+}
+.auros .a-ronda .a-cifra {
+  margin-top: auto;
+}
+.auros .a-panel-fin {
+  width: min(60vw, 440px);
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  padding-right: 68px;
+}

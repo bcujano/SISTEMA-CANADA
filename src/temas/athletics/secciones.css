@@ -1,264 +1,288 @@
+/* Cintas, índice y escena pegajosa de los tres pasos */
 .athletics .ath-seccion {
-  padding: 96px 20px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-.athletics .ath-banda {
-  background: var(--banda);
-  max-width: none;
-  padding-left: max(20px, calc((100% - 1360px) / 2));
-  padding-right: max(20px, calc((100% - 1360px) / 2));
+  padding: 100px 20px;
 }
 .athletics .ath-dos {
   display: grid;
-  gap: 40px;
+  gap: 48px;
 }
-.athletics .ath-der {
-  max-width: 480px;
-  margin: 0;
-}
-.athletics .ath-der p {
-  margin: 0 0 16px;
-}
-.athletics .ath-sep {
-  margin-top: 32px;
-}
-.athletics .ath-fuente {
-  font-size: 14px;
-  margin-top: 24px;
+@media (min-width: 900px) {
+  .athletics .ath-seccion {
+    padding: 140px 40px;
+  }
+  .athletics .ath-dos {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
 }
 
-/* Índice A-D */
+/* Cintas */
+.athletics .ath-cintas {
+  padding: 28px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+}
+.athletics .ath-cinta {
+  font-family: var(--fuente-athletics-serif), "Cormorant Garamond", serif;
+  font-size: clamp(48px, 8vw, 120px);
+  line-height: 1.15;
+  color: #fff;
+}
+.athletics .ath-cinta .mq-pista {
+  --mq-t: 38s;
+}
+.athletics .ath-cinta:first-child {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.75);
+}
+.athletics .ath-inversa .mq-pista {
+  animation-direction: reverse;
+  --mq-t: 46s;
+}
+.athletics .ath-cinta-bloque {
+  display: inline-flex;
+  align-items: center;
+}
+.athletics .ath-cinta-bloque > span {
+  display: inline-flex;
+  align-items: center;
+}
+.athletics .ath-cinta-hoja {
+  width: 0.55em;
+  height: 0.55em;
+  margin: 0 0.5em;
+  color: var(--rojo);
+  -webkit-text-stroke: 0;
+}
+
+/* Índice A/B/C/D */
 .athletics .ath-indice {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.athletics .ath-indice li {
+.athletics .ath-fila-via {
+  position: relative;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: 24px 1fr;
+  grid-template-columns: 44px 1fr;
+  grid-template-areas: "l v" ". d";
   align-items: baseline;
-  column-gap: 8px;
-  padding: 4px 0;
-  border-top: 1px solid var(--linea);
+  gap: 4px 12px;
+  padding: 26px 8px;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  cursor: default;
 }
-.athletics .ath-indice li:last-child {
-  border-bottom: 1px solid var(--linea);
+.athletics .ath-fila-via:last-child {
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+}
+.athletics .ath-fila-via::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      circle 280px at var(--mx, 30%) var(--my, 50%),
+      rgb(255 90 77 / 0.7),
+      transparent
+    ),
+    linear-gradient(100deg, #d4163c, #8e0f3a 55%, #4a0a2e);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.athletics .ath-fila-via:hover::before {
+  transform: scaleX(1);
+}
+.athletics .ath-fila-via > * {
+  position: relative;
+  z-index: 1;
 }
 .athletics .ath-letra {
-  font-size: 16px;
+  grid-area: l;
+  font-size: 13px;
+  letter-spacing: 0.14em;
   font-weight: 400;
 }
 .athletics .ath-via {
-  font-size: clamp(40px, 8vw, 82px);
+  grid-area: v;
+  font-size: clamp(38px, 8vw, 104px);
   line-height: 1.05;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.athletics .ath-fila-via:hover .ath-via {
+  transform: translateX(22px);
 }
 .athletics .ath-via-d {
-  grid-column: 2;
+  grid-area: d;
   color: var(--tenue);
-  font-size: 16px;
-  padding-bottom: 12px;
+  transition: color 0.3s;
 }
-
-/* Cifras y rondas */
-.athletics .ath-cifras,
-.athletics .ath-rondas ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.athletics .ath-cifras li {
-  display: grid;
-  gap: 4px;
-  padding: 20px 0;
-  border-top: 1px solid var(--linea);
-}
-.athletics .ath-cifra {
-  font-size: 64px;
-  line-height: 1;
-}
-.athletics .ath-rondas {
-  margin-top: 40px;
-}
-.athletics .ath-rondas li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 14px 0;
-  border-top: 1px solid var(--linea);
-}
-.athletics .ath-rondas p {
-  margin: 0;
-}
-.athletics .ath-corte {
-  font-size: 40px;
-}
-
-/* Pasos, ventajas, listas */
-.athletics .ath-pasos {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.athletics .ath-pasos li {
-  padding: 24px 0;
-  border-top: 1px solid var(--linea);
-}
-.athletics .ath-pasos li p {
-  margin: 0;
-  color: var(--tenue);
-}
-.athletics .ath-pasos .ath-etiqueta {
-  display: block;
-  margin-bottom: 12px;
-}
-.athletics .ath-etiquetas {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-  justify-items: start;
-}
-.athletics .ath-etiquetas li {
-  background: #fff;
-  color: #000;
-  border-radius: 24px;
-  padding: 12px 20px;
-  font-weight: 400;
-  font-size: 16px;
-}
-.athletics .ath-lista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-  font-size: 16px;
-}
-.athletics .ath-lista li {
-  padding-top: 10px;
-  border-top: 1px solid var(--linea);
-}
-
-/* Planes */
-.athletics .ath-planes {
-  display: grid;
-  gap: 16px;
-  margin-top: 64px;
-}
-.athletics .ath-tarjeta {
-  background: var(--lienzo);
-  border: 1px solid var(--linea);
-  border-radius: 8px;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.athletics .ath-tarjeta p {
-  margin: 0;
-}
-.athletics .ath-tarjeta .ath-boton {
-  margin-top: auto;
-}
-.athletics .ath-fila {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.athletics .ath-precio {
-  font-size: 56px;
-  line-height: 1;
-}
-
-/* Preguntas */
-.athletics .ath-preguntas details {
-  padding: 20px 0;
-  border-top: 1px solid var(--linea);
-}
-.athletics .ath-preguntas summary {
-  cursor: pointer;
-  list-style: none;
-  font-size: 22px;
-  font-weight: 400;
-}
-.athletics .ath-preguntas summary::-webkit-details-marker {
-  display: none;
-}
-.athletics .ath-preguntas details p {
-  margin: 12px 0 0;
-  color: var(--tenue);
-}
-
-/* Cierre y pie */
-.athletics .ath-cierre {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
-  padding-top: 128px;
-  padding-bottom: 128px;
-}
-.athletics .ath-pie {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 40px 20px 56px;
-  border-top: 1px solid var(--linea);
-  display: grid;
-  gap: 16px;
-  font-size: 14px;
-  color: var(--tenue);
-}
-.athletics .ath-pie p {
-  margin: 0;
-  max-width: 70ch;
-}
-.athletics .ath-hoja-pie {
-  width: 28px;
+.athletics .ath-fila-via:hover .ath-via-d {
   color: #fff;
 }
-.athletics .ath-pie-enlaces {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
+.athletics .ath-via-i {
+  display: none;
+  width: 64px;
+  height: 64px;
+  opacity: 0;
+  transform: translateX(-24px) rotate(-20deg);
+  transition: all 0.5s 0.05s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.athletics .ath-fila-via:hover .ath-via-i {
+  opacity: 1;
+  transform: none;
+}
+@media (min-width: 900px) {
+  .athletics .ath-fila-via {
+    grid-template-columns: 70px 1fr 320px 64px;
+    grid-template-areas: "l v d i";
+    padding: 34px 16px;
+  }
+  .athletics .ath-via-i {
+    display: block;
+    grid-area: i;
+  }
 }
 
-@media (min-width: 768px) {
-  .athletics .ath-nav {
-    padding: 32px 40px;
+/* Escena pegajosa */
+.athletics .ath-escena {
+  position: relative;
+  height: 340vh;
+}
+.athletics .ath-datos-esc {
+  height: 420vh;
+}
+.athletics .ath-fijo {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.athletics .ath-vivo .ath-fijo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.athletics .ath-vivo[data-fase="fijo"] .ath-fijo {
+  position: fixed;
+}
+.athletics .ath-vivo[data-fase="despues"] .ath-fijo {
+  top: auto;
+  bottom: 0;
+}
+.athletics .ath-ancla {
+  position: absolute;
+  top: 96px;
+  left: 20px;
+  margin: 0;
+}
+.athletics .ath-pasos-txt {
+  position: absolute;
+  inset: 0;
+}
+.athletics .ath-paso {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 17vh;
+  max-width: 640px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition:
+    opacity 0.7s,
+    transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1);
+  pointer-events: none;
+}
+.athletics .ath-paso p {
+  margin: 20px 0 0;
+  font-size: 19px;
+  color: var(--tenue);
+  max-width: 44ch;
+}
+.athletics .ath-paso-n {
+  display: block;
+  font-family: var(--fuente-athletics-serif), serif;
+  font-size: clamp(110px, 24vw, 280px);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--rojo);
+  margin-bottom: 8px;
+}
+.athletics [data-i="0"] .ath-paso[data-k="0"],
+.athletics [data-i="1"] .ath-paso[data-k="1"],
+.athletics [data-i="2"] .ath-paso[data-k="2"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.athletics [data-i="0"] .ath-paso[data-k="1"],
+.athletics [data-i="0"] .ath-paso[data-k="2"],
+.athletics [data-i="1"] .ath-paso[data-k="2"] {
+  transform: translateY(50px);
+}
+.athletics [data-i="1"] .ath-paso[data-k="0"],
+.athletics [data-i="2"] .ath-paso[data-k="0"],
+.athletics [data-i="2"] .ath-paso[data-k="1"] {
+  transform: translateY(-50px);
+}
+.athletics .ath-cordillera {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  width: 100%;
+  height: 280px;
+  color: #fff;
+  overflow: visible;
+}
+.athletics .ath-trazo {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--p, 0));
+}
+.athletics .ath-marcador {
+  offset-path: path("M0 270 90 180 160 230 290 70 380 170 450 120 560 210 650 110 800 250");
+  offset-distance: calc(var(--p, 0) * 100%);
+  offset-rotate: 0deg;
+  transform: scale(0.9) rotate(calc(var(--p, 0) * 720deg));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.athletics .ath-progreso {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 24px;
+  height: 1px;
+  background: rgb(255 255 255 / 0.25);
+}
+.athletics .ath-progreso span {
+  display: block;
+  height: 3px;
+  margin-top: -1px;
+  background: var(--rojo);
+  width: calc(var(--p, 0) * 100%);
+}
+@media (min-width: 900px) {
+  .athletics .ath-ancla,
+  .athletics .ath-paso {
+    left: 40px;
   }
-  .athletics .ath-enlaces {
-    display: flex;
+  .athletics .ath-progreso {
+    left: 40px;
+    right: 40px;
   }
-  .athletics .ath-seccion,
-  .athletics .ath-pie {
-    padding-left: 40px;
-    padding-right: 40px;
+  .athletics .ath-paso {
+    top: 20vh;
   }
-  .athletics .ath-banda {
-    padding-left: max(40px, calc((100% - 1320px) / 2));
-    padding-right: max(40px, calc((100% - 1320px) / 2));
-  }
-  .athletics .ath-seccion {
-    padding-top: 144px;
-    padding-bottom: 144px;
-  }
-  .athletics .ath-dos {
-    grid-template-columns: 3fr 2fr;
-    gap: 64px;
-  }
-  .athletics .ath-planes {
-    grid-template-columns: 1fr 1fr;
-  }
-  .athletics .ath-indice li {
-    grid-template-columns: 40px 1fr 280px;
-  }
-  .athletics .ath-via-d {
-    grid-column: 3;
-    padding-bottom: 0;
+  .athletics .ath-cordillera {
+    width: 66%;
+    height: auto;
+    left: auto;
+    right: 2%;
+    bottom: 70px;
   }
 }

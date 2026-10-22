@@ -1,0 +1,362 @@
+/* Recorrido pegajoso */
+.authkit .rec-malla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  margin-top: 48px;
+  align-items: start;
+}
+.authkit .rec-fijo {
+  align-self: stretch;
+}
+.authkit .rec-escena {
+  position: relative;
+  will-change: transform;
+  height: 420px;
+  padding: 28px;
+  overflow: hidden;
+}
+.authkit .rec-pts {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  display: grid;
+  gap: 8px;
+  translate: 0 -50%;
+}
+.authkit .rec-pts i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--linea-f);
+  transition:
+    height 0.4s,
+    background 0.4s;
+}
+.authkit .rec-pts i.on {
+  height: 22px;
+  border-radius: 4px;
+  background: var(--gb);
+}
+.authkit .rec-panel {
+  position: absolute;
+  inset: 28px 40px 28px 28px;
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+  pointer-events: none;
+}
+.authkit .rec-panel.on {
+  opacity: 1;
+  transform: none;
+}
+.authkit .pn {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.authkit .pn-campo {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--tx2);
+}
+.authkit .pn-campo i {
+  height: 40px;
+  border-radius: 6px;
+  background: var(--campo);
+  box-shadow: inset 0 0 0 1px var(--linea);
+  position: relative;
+  overflow: hidden;
+}
+.authkit .pn-campo i::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 17px;
+  height: 6px;
+  width: 0;
+  border-radius: 3px;
+  background: var(--gb);
+  opacity: 0.7;
+}
+.authkit .on .pn-campo i::after,
+.authkit .rec-movil .pn-campo i::after {
+  animation: escribe 1.6s ease calc(0.3s + var(--i) * 0.5s) forwards;
+}
+@keyframes escribe {
+  to {
+    width: calc(40% + 12% * var(--i));
+  }
+}
+.authkit .pn-btn {
+  height: 42px;
+  border-radius: 999px;
+  background: var(--btn);
+  color: var(--btn-tx);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+.authkit .pn-puertas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.authkit .pn-puertas li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 16px 6px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--linea);
+  color: var(--gb);
+  text-align: center;
+  opacity: 0.4;
+}
+.authkit .on .pn-puertas li,
+.authkit .rec-movil .pn-puertas li {
+  animation: luce 0.8s ease calc(0.2s + var(--i) * 0.18s) forwards;
+}
+@keyframes luce {
+  to {
+    opacity: 1;
+    background: var(--cam);
+    box-shadow:
+      inset 0 0 0 1px var(--gb),
+      0 0 22px var(--cam-v);
+  }
+}
+.authkit .pn-tarea {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--linea);
+  color: var(--tx2);
+}
+.authkit .pn-tarea b {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  background: var(--acento);
+  color: #fff;
+  transform: scale(0);
+}
+.authkit .on .pn-tarea b,
+.authkit .rec-movil .pn-tarea b {
+  animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.3s + var(--i) * 0.45s) forwards;
+}
+@keyframes pop {
+  to {
+    transform: scale(1);
+  }
+}
+.authkit .pn-barra {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--campo);
+  overflow: hidden;
+}
+.authkit .pn-barra i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--acento), var(--gb));
+}
+.authkit .on .pn-barra i,
+.authkit .rec-movil .pn-barra i {
+  animation: llena 1.8s ease 0.4s forwards;
+}
+@keyframes llena {
+  to {
+    width: 100%;
+  }
+}
+.authkit .rec-paso {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  opacity: 0.35;
+  transition: opacity 0.5s;
+}
+.authkit .rec-paso.on {
+  opacity: 1;
+}
+.authkit .rec-num {
+  font:
+    500 clamp(64px, 9vw, 120px) var(--fuente-grotesk),
+    sans-serif;
+  line-height: 1;
+  background: linear-gradient(0deg, var(--ga), var(--gb));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.authkit .rec-movil {
+  display: none;
+}
+
+/* Personalizador */
+.authkit .pers {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  margin-top: 40px;
+  align-items: stretch;
+}
+.authkit .panel {
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  align-self: start;
+}
+.authkit .muestras {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.authkit .muestras button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.25s;
+}
+.authkit .muestras button:hover {
+  transform: scale(1.15);
+}
+.authkit .muestras button.sel {
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 5px var(--tx);
+}
+.authkit .panel input[type="range"] {
+  width: 100%;
+  accent-color: var(--gb);
+}
+.authkit .codigo {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--campo);
+  box-shadow: inset 0 0 0 1px var(--linea);
+  font:
+    400 13px var(--fuente-mono),
+    monospace;
+  color: var(--tx2);
+}
+.authkit .demo-zona {
+  display: grid;
+  place-items: center;
+  min-height: 440px;
+  border-radius: 16px;
+  background-image: radial-gradient(var(--linea-f) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.authkit .demo {
+  --ac: #663af3;
+  --rd: 16px;
+  width: min(360px, 100% - 32px);
+  padding: 28px;
+  display: grid;
+  gap: 12px;
+  border-radius: var(--rd);
+  background: var(--vidrio-s);
+  transition: border-radius 0.2s;
+}
+.authkit .demo-logo {
+  width: 30px;
+  height: 30px;
+  color: var(--ac);
+  transition: color 0.3s;
+}
+.authkit .demo input {
+  border-radius: calc(var(--rd) / 2);
+}
+.authkit .demo-btn {
+  height: 44px;
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  font:
+    500 15px var(--fuente-inter),
+    sans-serif;
+  background: var(--ac);
+  border-radius: var(--rd);
+  transition:
+    background 0.3s,
+    border-radius 0.2s,
+    box-shadow 0.3s;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ac) 45%, transparent);
+}
+.authkit .demo-o {
+  text-align: center;
+  font-size: 13px;
+  color: var(--tx3);
+}
+.authkit .demo-soc {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.authkit .demo-soc i {
+  height: 38px;
+  background: var(--cam);
+  box-shadow: inset 0 0 0 1px var(--linea);
+  border-radius: calc(var(--rd) / 1.5);
+  transition: border-radius 0.2s;
+}
+@media (max-width: 900px) {
+  .authkit .rec-malla,
+  .authkit .pers {
+    grid-template-columns: 1fr;
+  }
+  .authkit .rec-fijo {
+    display: none;
+  }
+  .authkit .rec-paso {
+    min-height: 0;
+    opacity: 1;
+    padding: 28px 0;
+    gap: 8px;
+  }
+  .authkit .rec-movil {
+    display: block;
+    padding: 20px;
+    margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .authkit .rec-panel,
+  .authkit .rec-paso {
+    transition: none;
+  }
+  .authkit .pn-campo i::after {
+    width: 50%;
+    animation: none !important;
+  }
+  .authkit .pn-puertas li {
+    opacity: 1;
+    animation: none !important;
+  }
+  .authkit .pn-tarea b {
+    transform: none;
+    animation: none !important;
+  }
+  .authkit .pn-barra i {
+    width: 100%;
+    animation: none !important;
+  }
+}

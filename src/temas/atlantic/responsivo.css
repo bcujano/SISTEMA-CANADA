@@ -1,6 +1,6 @@
 @media (min-width: 640px) {
   .atlantic .atl-hero {
-    padding: 0 32px 96px;
+    padding: 0 32px 120px;
   }
   .atlantic .atl-nav,
   .atlantic .atl-seccion,
@@ -9,7 +9,16 @@
     padding-right: 32px;
   }
   .atlantic .atl-seccion {
-    padding-top: 100px;
+    padding-top: 128px;
+  }
+  .atlantic .atl-escena-pal,
+  .atlantic .atl-escena-barra {
+    padding-left: 32px;
+  }
+  .atlantic .atl-escena-barra {
+    left: 32px;
+    right: 32px;
+    padding: 0;
   }
   .atlantic .atl-grilla {
     grid-template-columns: repeat(3, 1fr);
@@ -21,24 +30,90 @@
     grid-template-columns: 1fr 1fr;
     padding: 48px;
   }
+  .atlantic .atl-pionero {
+    grid-template-columns: 300px 1fr;
+    gap: 56px;
+  }
+  .atlantic .atl-pionero:nth-child(even) {
+    grid-template-columns: 1fr 300px;
+  }
+  .atlantic .atl-pionero:nth-child(even) .atl-retrato-caja {
+    order: 2;
+    justify-self: end;
+  }
+  .atlantic .atl-enfoque {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .atlantic .atl-enfoque > div {
+    padding-right: 12px;
+  }
+  .atlantic .atl-titular {
+    grid-template-columns: 1fr;
+  }
 }
 @media (min-width: 900px) {
   .atlantic .atl-nav-items {
     display: flex;
   }
-  .atlantic .atl-pregon {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+}
+@media (max-width: 639px) {
+  .atlantic .atl-celda {
+    aspect-ratio: auto;
+    min-height: 220px;
+    gap: 24px;
   }
-  .atlantic .atl-gigante {
-    font-size: min(5.2vw, 72px);
+  .atlantic .atl-escena {
+    height: 360vh;
+  }
+  .atlantic .atl-escena-hoja {
+    right: -30vw;
+    opacity: 0.6;
+  }
+  .atlantic .atl-retrato-caja {
+    width: 200px;
+  }
+  .atlantic .atl-nav .atl-btn {
+    padding: 8px 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .atlantic .atl-scroll svg {
+  .atlantic .atl-scroll svg,
+  .atlantic .atl-destello,
+  .atlantic .atl-arce,
+  .atlantic .atl-pal > span,
+  .atlantic .atl-entra,
+  .atlantic .atl-cordillera {
     animation: none;
   }
-  .atlantic .atl-btn {
+  .atlantic .atl-btn,
+  .atlantic [data-foco],
+  .atlantic .atl-escena-pal li {
     transition: none;
+  }
+  .atlantic .atl-escena {
+    height: auto;
+  }
+  .atlantic .atl-escena-fijo {
+    position: static;
+    height: auto;
+    padding: 80px 0;
+  }
+  .atlantic .atl-escena-pal {
+    height: auto;
+    display: grid;
+    gap: 40px;
+  }
+  .atlantic .atl-escena-pal li {
+    position: static;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .atlantic .atl-escena-hoja path {
+    stroke-dashoffset: 0;
+  }
+  .atlantic .atl-escena-barra {
+    display: none;
   }
 }

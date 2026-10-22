@@ -3,8 +3,18 @@ import { MARCA } from '@/lib/marca'
 import type { DatosLanding } from '../tipos'
 import { anton, dmSans } from './fuente'
 import './caldera.css'
-import { Arce, Halftone, Montana } from './motivos'
-import { Cifras, Garantia, Pasos, Planes, Preguntas, Rondas, Ventaja, VIAS } from './secciones'
+import './caldera-secciones.css'
+import './caldera-escenas.css'
+import './caldera-heroe.css'
+import './caldera-cierre.css'
+import './caldera-resp.css'
+import { Cifras, Rondas } from './datos'
+import { Halftone, Montana } from './motivos'
+import { Movimiento } from './movimiento'
+import { Pasos, Vias } from './pasos'
+import { Asistente, Cierre, Cordillera, Garantia, Planes, Preguntas } from './resto'
+
+const VIAS = ['Express Entry', 'Nominación provincial', 'Estudio', 'Trabajo', 'Francés', 'Pilotos']
 
 function Nav() {
   return (
@@ -17,23 +27,35 @@ function Nav() {
         <a href="#como">Cómo funciona</a>
         <a href="#planes">Planes</a>
         <a href="#preguntas">Preguntas</a>
+        <Link href="/ingresar">Ingresar</Link>
       </div>
-      <Link href="/ingresar" className="c-boton c-boton-ember c-boton-chico">
-        Crear mi cuenta
+      <Link href="/puntaje" className="c-boton c-boton-ember c-boton-chico">
+        Mi puntaje
       </Link>
     </nav>
   )
 }
 
+const PALABRAS = ['Tu', 'camino', 'a']
+
 function Heroe() {
   return (
     <header className="c-heroe">
-      <p className="c-tag c-sulfur">De cero hasta aterrizar en Canadá</p>
+      <p className="c-tag c-sulfur c-entra" style={{ '--i': 0 } as React.CSSProperties}>
+        De cero hasta aterrizar en Canadá
+      </p>
       <h1 className="c-display">
-        Tu camino a <span className="c-display-e">Canadá</span>
+        {PALABRAS.map((p, i) => (
+          <span key={p} className="c-pal">
+            <span style={{ '--i': i + 1 } as React.CSSProperties}>{p}</span>
+          </span>
+        ))}
+        <span className="c-pal c-display-e">
+          <span style={{ '--i': 4 } as React.CSSProperties}>Canadá</span>
+        </span>
       </h1>
       <div className="c-heroe-fila">
-        <div className="c-heroe-txt">
+        <div className="c-heroe-txt c-entra" style={{ '--i': 5 } as React.CSSProperties}>
           <p className="c-sub">
             Tu camino a Canadá, con las reglas oficiales y sin inventos. Descubre cuántos puntos
             tienes hoy, qué puertas se abren para tu perfil y qué hacer primero.
@@ -41,7 +63,7 @@ function Heroe() {
           <div className="c-botones">
             <Link
               href="/ingresar"
-              className="c-boton c-boton-ember"
+              className="c-boton c-boton-ember c-boton-mag"
               data-evento="clic_cta:caldera_hero"
             >
               Crear mi cuenta
@@ -51,54 +73,11 @@ function Heroe() {
             </Link>
           </div>
         </div>
-        <Halftone />
+        <div className="c-entra c-entra-bloque" style={{ '--i': 3 } as React.CSSProperties}>
+          <Halftone />
+        </div>
       </div>
     </header>
-  )
-}
-
-function Vias() {
-  return (
-    <section className="c-vias" aria-label="Vías que revisamos">
-      {VIAS.map((v) => (
-        <p key={v}>{v}</p>
-      ))}
-    </section>
-  )
-}
-
-function Cierre() {
-  return (
-    <section className="c-oscura" id="cierre">
-      <Arce className="c-arce" />
-      <h2 className="c-h2 c-blanco">Tu viaje empieza aquí</h2>
-      <form action="/ingresar" method="get" className="c-form">
-        <input
-          type="email"
-          name="correo"
-          autoComplete="email"
-          placeholder="Tu correo"
-          aria-label="Tu correo"
-          className="c-input"
-        />
-        <button
-          type="submit"
-          className="c-boton c-boton-ember"
-          data-evento="clic_cta:caldera_final"
-        >
-          Crear mi cuenta
-        </button>
-      </form>
-      <footer className="c-pie">
-        <p>
-          {MARCA} es una herramienta de información, no asesoría migratoria ni representación legal.
-          No estamos afiliados al Gobierno de Canadá ni a IRCC.
-        </p>
-        <p>
-          <Link href="/aviso-legal">Aviso legal</Link> · <Link href="/privacidad">Privacidad</Link>
-        </p>
-      </footer>
-    </section>
   )
 }
 
@@ -106,14 +85,22 @@ function Cierre() {
 export function LandingCaldera({ datos }: { datos: DatosLanding }) {
   return (
     <div className={`caldera ${anton.variable} ${dmSans.variable}`}>
+      <Movimiento />
       <div className="c-pagina">
         <Nav />
         <Heroe />
-        <Vias />
+      </div>
+      <Vias lista={VIAS} />
+      <div className="c-pagina">
         <Cifras datos={datos} />
+      </div>
+      <Pasos />
+      <div className="c-pagina">
         <Rondas datos={datos} />
-        <Pasos />
-        <Ventaja />
+        <Asistente />
+      </div>
+      <Cordillera />
+      <div className="c-pagina">
         <Planes />
         <Garantia />
         <Preguntas />

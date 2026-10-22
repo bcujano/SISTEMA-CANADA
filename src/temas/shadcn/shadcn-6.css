@@ -1,0 +1,280 @@
+.shadcn .plan:hover {
+  transform: translateY(-4px);
+}
+.shadcn .plan.dest {
+  box-shadow:
+    0 0 0 2px var(--acento),
+    0 24px 50px -24px rgba(0, 0, 0, 0.3);
+}
+.shadcn .fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.shadcn .lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.shadcn .lista li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.shadcn .lista svg {
+  color: var(--acento);
+  margin-top: 4px;
+  flex: none;
+}
+.shadcn .gar-fila .lista li::before {
+  content: "·";
+  color: var(--acento);
+  font-weight: 700;
+}
+
+/* Garantía */
+.shadcn .gar-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.shadcn .gar-fila > :first-child {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.shadcn .sim {
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
+.shadcn .dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.shadcn .dias button {
+  aspect-ratio: 1;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  background: var(--carta);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.shadcn .dias button:hover {
+  border-color: var(--acento);
+  transform: scale(1.06);
+}
+.shadcn .dias button.on {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+}
+.shadcn .nota.ok {
+  color: #15803d;
+  font-weight: 500;
+}
+
+/* Preguntas */
+.shadcn .faq-fila {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: 56px;
+  align-items: start;
+}
+.shadcn .faq-fila > :first-child {
+  display: grid;
+  gap: 12px;
+}
+.shadcn .faq details {
+  border-bottom: 1px solid var(--linea);
+  padding: 4px 0;
+}
+.shadcn .faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 14px 0;
+  font-weight: 500;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.shadcn .faq summary::-webkit-details-marker {
+  display: none;
+}
+.shadcn .faq summary::after {
+  content: "+";
+  font-size: 20px;
+  line-height: 1;
+  color: var(--medio);
+  transition: transform 0.25s;
+}
+.shadcn .faq details[open] summary::after {
+  transform: rotate(45deg);
+  color: var(--acento);
+}
+.shadcn .faq details p {
+  padding-bottom: 16px;
+  animation: sh-sube 0.3s;
+}
+
+/* Cierre: cordillera y lago */
+.shadcn .cierre {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 0 0;
+  background: linear-gradient(var(--lienzo), color-mix(in srgb, var(--acento) 10%, var(--lienzo)));
+  text-align: center;
+}
+.shadcn .cierre-in {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  padding-bottom: 150px;
+}
+.shadcn .cierre .arce-gr {
+  color: var(--acento);
+  animation: sh-gira 30s linear infinite;
+}
+.shadcn .cordillera {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 43px;
+  height: 220px;
+  z-index: 1;
+}
+.shadcn .cordillera svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.shadcn .mt-1 {
+  fill: var(--acento);
+}
+.shadcn .mt-2 {
+  fill: color-mix(in srgb, var(--acento) 55%, var(--lienzo));
+}
+.shadcn .mt-3 {
+  fill: color-mix(in srgb, var(--acento) 25%, var(--lienzo));
+}
+.shadcn .lago {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: -2px;
+  background: var(--acento);
+}
+.shadcn .ola {
+  fill: none;
+  stroke: color-mix(in srgb, #fff 45%, transparent);
+  stroke-width: 1.5;
+}
+.shadcn .lago {
+  width: 100%;
+}
+.shadcn .ola-a {
+  animation: sh-ola 14s linear infinite;
+}
+.shadcn .ola-b {
+  animation: sh-ola 22s linear infinite reverse;
+}
+@keyframes sh-ola {
+  to {
+    transform: translateX(-1440px);
+  }
+}
+.shadcn .pie {
+  background: var(--acento);
+  color: #fff;
+  padding: 28px 0 40px;
+  font-size: 13px;
+  display: grid;
+  gap: 8px;
+  opacity: 1;
+}
+.shadcn .pie a {
+  text-decoration: underline;
+}
+.shadcn .pie .ancho {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+}
+
+/* Móvil */
+@media (max-width: 860px) {
+  .shadcn .oculta-m {
+    display: none;
+  }
+  .shadcn .pasos-fila,
+  .shadcn .datos-rej,
+  .shadcn .asis-fila,
+  .shadcn .gar-fila,
+  .shadcn .faq-fila,
+  .shadcn .rejilla.dos {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .shadcn .pasos-pega {
+    top: 64px;
+    z-index: 2;
+    background: var(--lienzo);
+    padding-bottom: 8px;
+  }
+  .shadcn .mock {
+    min-height: 230px;
+  }
+  .shadcn .pasos-lista {
+    gap: 40px;
+    padding-block: 12px;
+  }
+  .shadcn .faq-fila > :first-child {
+    position: static;
+  }
+  .shadcn .vt-cuerpo {
+    grid-template-columns: 1fr;
+  }
+  .shadcn .vt-lat {
+    display: none;
+  }
+  .shadcn .stats {
+    grid-template-columns: 1fr;
+  }
+  .shadcn .stat {
+    padding: 12px 14px;
+  }
+  .shadcn .grafica {
+    height: 170px;
+    gap: 8px;
+  }
+  .shadcn .arce-flota {
+    width: 140px;
+    right: -20px;
+  }
+  .shadcn .pasos-sec,
+  .shadcn .asis-sec,
+  .shadcn .gar-sec,
+  .shadcn .datos-sec,
+  .shadcn .faq-sec,
+  .shadcn .planes-sec {
+    padding: 64px 0;
+  }
+  .shadcn .busca span {
+    display: none;
+  }
+  .shadcn .temas {
+    gap: 4px;
+  }
+}

@@ -1,34 +1,19 @@
 import Link from 'next/link'
-import { fechaLarga, miles } from '@/lib/formato'
 import { MARCA } from '@/lib/marca'
-import { categoriaEnEspanol } from '@/lib/rondas'
 import type { DatosLanding } from '../tipos'
-import { Ambiente, Constelacion } from './adornos'
+import { Ambiente } from './adornos'
 import { Cerebro } from './cerebro'
 import './dala.css'
+import './dala-heroe.css'
+import './dala-secciones.css'
+import './dala-final.css'
+import { Cinta, Datos } from './datos'
+import { Cierre, Pie, Preguntas } from './final'
 import { inter } from './fuente'
-import { Cierre, Garantia, Pie, Planes, Preguntas, Ventaja } from './secciones'
-
-const PASOS = [
-  {
-    n: '01',
-    t: 'Cuenta tu historia',
-    d: 'Quién eres, qué has construido y qué puertas crees que tienes. Es lo que más mejora todo lo demás.',
-    f: 'anillo' as const,
-  },
-  {
-    n: '02',
-    t: 'Mira tus puertas',
-    d: 'Express Entry, provincias, estudio, trabajo, francés y las vías poco comunes, con las reglas oficiales y su fecha.',
-    f: 'rayos' as const,
-  },
-  {
-    n: '03',
-    t: 'Muévete',
-    d: 'Tu estrategia, un tablero de tareas y los empleadores que ya contrataron del extranjero para tu ocupación.',
-    f: 'camino' as const,
-  },
-]
+import { Pasos } from './pasos'
+import { Garantia, Planes } from './planes'
+import { Ventaja } from './ventaja'
+import { Vivo } from './vivo'
 
 function Logo() {
   return (
@@ -65,21 +50,36 @@ function Nav() {
           <a href="#preguntas">Preguntas</a>
         </li>
       </ul>
-      <Link href="/ingresar" className="da-pildora da-pildora-nav">
-        Crear mi cuenta
-      </Link>
+      <div className="da-nav-der">
+        <Link href="/ingresar" className="da-enlace da-nav-ing">
+          Ingresar
+        </Link>
+        <Link href="/ingresar" className="da-pildora da-pildora-nav">
+          Crear mi cuenta
+        </Link>
+      </div>
     </nav>
   )
 }
 
 function Heroe() {
   return (
-    <header className="da-fila da-heroe" id="inicio">
-      <div className="da-texto">
-        <p className="da-etq">De cero hasta aterrizar en Canadá</p>
-        <h1 className="da-h1">Tu camino a Canadá.</h1>
-        <p className="da-cuerpo">Con las reglas oficiales y sin inventos.</p>
-        <div className="da-acciones">
+    <header className="da-heroe" id="inicio">
+      <div className="da-heroe-texto">
+        <p className="da-etq da-entra" style={{ ['--i' as string]: 0 }}>
+          De cero hasta aterrizar en Canadá
+        </p>
+        <h1 className="da-h1">
+          {['Tu', 'camino', 'a', 'Canadá,'].map((w, i) => (
+            <span key={w} className="da-pal">
+              <span style={{ ['--i' as string]: i + 1 }}>{w}</span>
+            </span>
+          ))}
+        </h1>
+        <p className="da-cuerpo da-entra da-sub" style={{ ['--i' as string]: 6 }}>
+          con las reglas oficiales y sin inventos.
+        </p>
+        <div className="da-acciones da-entra" style={{ ['--i' as string]: 7 }}>
           <Link href="/ingresar" className="da-pildora" data-evento="clic_cta:dala_hero">
             Crear mi cuenta
           </Link>
@@ -88,70 +88,25 @@ function Heroe() {
           </Link>
         </div>
       </div>
-      <div className="da-visual">
+      <div className="da-heroe-visual">
         <Cerebro />
       </div>
     </header>
   )
 }
 
-function Datos({ datos }: { datos: DatosLanding }) {
-  const { cifras } = datos
-  return (
-    <section className="da-fila" id="datos">
-      <div className="da-visual da-cifra">
-        <p className="da-etq">Datos reales, no promesas</p>
-        <p className="da-h2 da-gigante">{miles(datos.rondasTotal)}</p>
-        <p className="da-cuerpo">rondas de Express Entry registradas</p>
-      </div>
-      <div className="da-texto">
-        <p className="da-h2">{miles(cifras.empleadores)}</p>
-        <p className="da-cuerpo">empleadores con permiso para contratar del extranjero</p>
-        <p className="da-h2">{miles(cifras.avisos)}</p>
-        <p className="da-cuerpo">avisos de empleo en {cifras.meses} meses</p>
-        {datos.rondas.length > 0 && (
-          <ul className="da-rondas">
-            {datos.rondas.map((x) => (
-              <li key={x.etiqueta}>
-                <span className="da-etq">{categoriaEnEspanol(x.categoria)}</span>
-                <span className="da-cuerpo">
-                  {fechaLarga(x.fecha)} · {miles(x.invitaciones)} invitaciones · corte {x.corte}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="da-cuerpo da-sec">
-          Fuente: Datos abiertos del Gobierno de Canadá
-          {datos.copiaDel ? ` · copia del ${fechaLarga(datos.copiaDel)}` : ''}
-        </p>
-      </div>
-    </section>
-  )
-}
-
-/** Constelación sobre terciopelo negro: fondo #000 en todo, sin cajas, y una firma de triángulos que respiran. */
+/** Constelación sobre terciopelo negro: un cerebro-hoja de triángulos que se arma y reacciona al mouse. */
 export function LandingDala({ datos }: { datos: DatosLanding }) {
   return (
     <div className={`dala ${inter.variable}`}>
       <Ambiente />
+      <Vivo />
       <Nav />
       <main>
         <Heroe />
+        <Cinta />
         <Datos datos={datos} />
-        <div id="como" />
-        {PASOS.map((p, i) => (
-          <section key={p.n} className={`da-fila ${i % 2 === 0 ? 'da-inv' : ''}`}>
-            <div className="da-visual">
-              <Constelacion forma={p.f} semilla={i + 2} />
-            </div>
-            <div className="da-texto">
-              <p className="da-etq">Paso {p.n}</p>
-              <h2 className="da-h2">{p.t}</h2>
-              <p className="da-cuerpo">{p.d}</p>
-            </div>
-          </section>
-        ))}
+        <Pasos />
         <Ventaja />
         <Planes />
         <Garantia />

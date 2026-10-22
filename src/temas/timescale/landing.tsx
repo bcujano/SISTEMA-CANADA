@@ -2,11 +2,21 @@ import Link from 'next/link'
 import { fechaLarga, miles } from '@/lib/formato'
 import { MARCA } from '@/lib/marca'
 import { categoriaEnEspanol } from '@/lib/rondas'
+import { Contador } from '../comun/contador'
+import { Revelar } from '../comun/revelar'
 import type { DatosLanding } from '../tipos'
+import { Plano } from './cliente'
 import { geist, geistMono } from './fuente'
-import { HojaArce, Icono, Isometrica } from './ilustracion'
-import { Cierre, Garantia, Pasos, Planes, Preguntas, Ventaja } from './secciones'
-import './timescale.css'
+import { HojaArce, Isometrica } from './ilustracion'
+import { Asistente, Pasos } from './secciones'
+import { Cierre, Garantia, Planes, Preguntas } from './secciones2'
+import './base.css'
+import './heroe.css'
+import './secciones.css'
+import './cierre.css'
+import './movimiento.css'
+
+const FUENTES = ['IRCC', 'ESDC', 'Statistics Canada', 'Express Entry', 'Datos abiertos']
 
 function Nav({ rondas }: { rondas: number }) {
   return (
@@ -33,79 +43,120 @@ function Nav({ rondas }: { rondas: number }) {
   )
 }
 
+const PALABRAS = ['con', 'las', 'reglas', 'oficiales', 'y', 'sin', 'inventos.']
+
 function Heroe() {
   return (
-    <section id="inicio" className="seccion rejilla-puntos heroe">
+    <Plano>
+      <span className="medida medida-v" aria-hidden>
+        N 45°25′
+      </span>
       <div className="ancho heroe-cols">
         <div>
-          <p className="mono-etq">PLANO 01 · DE CERO HASTA ATERRIZAR EN CANADÁ</p>
-          <h1 className="h1">
-            Tu camino a
-            <span className="ultima">
-              <span className="eco" aria-hidden>
-                Canadá
-              </span>
-              Canadá,
+          <p className="mono-etq entra" style={{ ['--i' as string]: 0 }}>
+            PLANO 01 · DE CERO HASTA ATERRIZAR EN CANADÁ
+          </p>
+          <h1
+            className="h1"
+            aria-label="Tu camino a Canadá, con las reglas oficiales y sin inventos."
+          >
+            <span className="linea" aria-hidden>
+              {['Tu', 'camino', 'a'].map((w, i) => (
+                <span className="pal" key={w} style={{ ['--i' as string]: i + 1 }}>
+                  {w}
+                </span>
+              ))}
             </span>
-            con las reglas oficiales y sin inventos.
+            <span className="ultima" aria-hidden>
+              <span className="eco">Canadá,</span>
+              <span className="pal" style={{ ['--i' as string]: 4 }}>
+                Canadá,
+              </span>
+            </span>
+            <span className="linea resto" aria-hidden>
+              {PALABRAS.map((w, i) => (
+                <span className="pal" key={w} style={{ ['--i' as string]: i + 5 }}>
+                  {w}
+                </span>
+              ))}
+            </span>
           </h1>
-          <p className="cuerpo">
+          <p className="cuerpo entra" style={{ ['--i' as string]: 12 }}>
             Descubre cuántos puntos tienes hoy, qué puertas se abren para tu perfil, también las
             poco comunes, y qué hacer primero.
           </p>
-          <div className="botones">
+          <div className="botones entra" style={{ ['--i' as string]: 13 }}>
             <Link href="/ingresar" className="btn btn-negro" data-evento="clic_cta:timescale_hero">
-              Crear mi cuenta
+              <span>Crear mi cuenta</span>
             </Link>
             <Link href="/puntaje" className="btn btn-borde">
-              Calcula tu puntaje gratis
+              <span>Calcula tu puntaje gratis</span>
             </Link>
           </div>
         </div>
-        <div className="tarjeta sombra figura">
+        <div className="tarjeta sombra figura flota">
           <Isometrica />
         </div>
       </div>
-    </section>
+    </Plano>
+  )
+}
+
+function Cinta() {
+  const fila = (
+    <span className="cinta-fila">
+      {FUENTES.map((f) => (
+        <span key={f}>
+          {f} <HojaArce className="cinta-hoja" />
+        </span>
+      ))}
+    </span>
+  )
+  return (
+    <div className="cinta mq" aria-hidden>
+      <div className="mq-pista" style={{ ['--mq-t' as string]: '28s' }}>
+        {fila}
+        {fila}
+        {fila}
+        {fila}
+      </div>
+    </div>
   )
 }
 
 function Datos({ datos }: { datos: DatosLanding }) {
   const { cifras, rondas } = datos
   const items = [
-    { n: miles(datos.rondasTotal), t: 'Rondas de Express Entry' },
-    { n: miles(cifras.empleadores), t: 'Empleadores con permiso' },
-    { n: miles(cifras.avisos), t: `Avisos en ${cifras.meses} meses` },
+    { n: datos.rondasTotal, t: 'Rondas de Express Entry' },
+    { n: cifras.empleadores, t: 'Empleadores con permiso' },
+    { n: cifras.avisos, t: `Avisos en ${cifras.meses} meses` },
   ]
+  const tope = Math.max(1, ...rondas.map((r) => r.corte))
   return (
-    <section className="seccion">
+    <section className="seccion papel">
       <div className="ancho">
-        <div className="logos">
-          <span className="mono-etq">CONFIABLE CON DATOS DE…</span>
-          <span>IRCC</span>
-          <span>ESDC</span>
-          <span>Statistics Canada</span>
-        </div>
-        <div className="banner sombra">
+        <Revelar className="banner sombra">
           {items.map((c) => (
             <div key={c.t}>
-              <p className="cifra-xl">{c.n}</p>
+              <p className="cifra-xl">
+                <Contador valor={c.n} />
+              </p>
               <p className="etq-may">{c.t}</p>
             </div>
           ))}
-        </div>
+        </Revelar>
         {rondas.length > 0 && (
-          <div className="tarjeta sombra rondas">
+          <Revelar desde="izq" className="tarjeta sombra rondas">
             <p className="mono-etq">[ 01 · Últimas rondas de Express Entry · IRCC ]</p>
             <ul className="filas">
               {rondas.map((r) => (
                 <li key={r.etiqueta} className="ronda">
-                  <span>
+                  <span className="ronda-txt">
                     <strong>{categoriaEnEspanol(r.categoria)}</strong>
                     <span className="sec">
-                      {' '}
-                      · {fechaLarga(r.fecha)} · {miles(r.invitaciones)} invitaciones
+                      {fechaLarga(r.fecha)} · {miles(r.invitaciones)} invitaciones
                     </span>
+                    <span className="barra" style={{ width: `${(r.corte / tope) * 100}%` }} />
                   </span>
                   <span className="cifra-n" title="Puntaje de corte">
                     {r.corte}
@@ -113,29 +164,12 @@ function Datos({ datos }: { datos: DatosLanding }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </Revelar>
         )}
         <p className="mono-etq fuente-dato">
           Datos abiertos del Gobierno de Canadá
           {datos.copiaDel ? ` · copia del ${fechaLarga(datos.copiaDel)}` : ''}
         </p>
-        <div className="cols-3 carac">
-          {(['mapa', 'reloj', 'escudo'] as const).map((i, k) => (
-            <div className="tarjeta sombra" key={i}>
-              <Icono n={i} />
-              <h3>{['Mapa de caminos', 'Radar de rondas', 'Reglas con fecha'][k]}</h3>
-              <p className="sec">
-                {
-                  [
-                    'Todas las vías para tu perfil, también las poco comunes.',
-                    'Cortes e invitaciones de cada ronda, tal como las publica IRCC.',
-                    'Cada regla con su fuente oficial y su fecha de verificación.',
-                  ][k]
-                }
-              </p>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   )
@@ -147,9 +181,12 @@ export function LandingTimescale({ datos }: { datos: DatosLanding }) {
       <div className="anuncio">Acceso por invitación: hoy entras sin pagar y sin tarjeta.</div>
       <Nav rondas={datos.rondasTotal} />
       <Heroe />
+      <Cinta />
       <Datos datos={datos} />
+      <div className="regla" aria-hidden />
       <Pasos />
-      <Ventaja />
+      <Asistente />
+      <div className="regla" aria-hidden />
       <Planes />
       <Garantia />
       <Preguntas />

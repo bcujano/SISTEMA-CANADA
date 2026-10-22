@@ -1,0 +1,147 @@
+/* Tramo pegajoso: riel horizontal que avanza con el scroll */
+.cafe .cf-tramo {
+  background: var(--cafe);
+  color: var(--crema);
+  height: 300vh;
+  position: relative;
+  --p: 0;
+}
+.cafe .cf-pega {
+  position: relative;
+  height: 100vh;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+  overflow: hidden;
+}
+.cafe .cf-tramo-cab {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 20px;
+}
+.cafe .cf-tramo h2,
+.cafe .cf-tramo .cf-etiqueta {
+  color: var(--oro);
+}
+.cafe .cf-riel {
+  display: flex;
+  gap: 32px;
+  padding: 0 max(20px, calc(50vw - 600px));
+  width: max-content;
+  transform: translate3d(calc(var(--p) * (100vw - 100%) * 1), 0, 0);
+}
+.cafe .cf-paso {
+  position: relative;
+  width: min(420px, 78vw);
+  min-height: 340px;
+  background: var(--crema);
+  color: #222;
+  border-radius: 28px;
+  padding: 44px 28px 28px;
+  box-shadow: var(--sombra);
+  rotate: calc((var(--i) - 1) * 2.2deg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+.cafe .cf-paso h3 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #000;
+}
+.cafe .cf-paso-n {
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--terra);
+}
+.cafe .cf-cinta-adh {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 84px;
+  height: 22px;
+  margin-left: -42px;
+  background: var(--oro);
+  opacity: 0.9;
+  border-radius: 4px;
+  rotate: -3deg;
+}
+.cafe .cf-paso-ilu {
+  position: absolute;
+  right: 18px;
+  top: 40px;
+  width: 80px;
+}
+.cafe .cf-mapa {
+  width: 140px;
+}
+.cafe .cf-paso .cf-giro {
+  color: var(--terra);
+}
+.cafe .cf-ruta {
+  animation: cf-marcha 1.2s linear infinite;
+}
+@keyframes cf-marcha {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.cafe .cf-barra {
+  width: min(360px, 70vw);
+  height: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 0 auto;
+  overflow: hidden;
+}
+.cafe .cf-barra span {
+  display: block;
+  height: 100%;
+  background: var(--oro);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+.cafe .cf-tramo + .cf-asistente .cf-ola-arriba {
+  display: block;
+}
+
+@media (max-width: 800px) {
+  .cafe .cf-paso-ilu {
+    width: 64px;
+  }
+  .cafe .cf-mapa {
+    width: 110px;
+  }
+}
+/* Sin movimiento: los pasos se apilan quietos y visibles */
+@media (prefers-reduced-motion: reduce) {
+  .cafe .cf-tramo {
+    height: auto;
+    padding: 72px 0;
+  }
+  .cafe .cf-pega {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .cafe .cf-riel {
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    transform: none;
+    padding: 0 20px;
+  }
+  .cafe .cf-barra {
+    display: none;
+  }
+  .cafe .cf-pop {
+    display: none;
+  }
+}

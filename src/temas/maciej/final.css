@@ -1,0 +1,125 @@
+/* Planes */
+.maciej .mm-planes {
+  background: #1b1c22;
+  padding: 100px 0;
+}
+.maciej .mm-nota {
+  max-width: 640px;
+  margin-top: 16px;
+}
+.maciej .mm-planes-g {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+  perspective: 1200px;
+}
+.maciej .mm-inclina {
+  height: 100%;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+  transform-style: preserve-3d;
+}
+.maciej .mm-planes-g > * {
+  height: 100%;
+}
+.maciej .mm-plan {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #383a42;
+  border-radius: 28px;
+  padding: 36px 32px;
+}
+.maciej .mm-plan-d {
+  background: #384270;
+}
+.maciej .mm-plan-et {
+  color: #c9cdea;
+}
+.maciej .mm-plan-p {
+  color: #c9cdea;
+}
+.maciej .mm-plan .mm-boton {
+  margin-top: auto;
+  background: #25262d;
+}
+.maciej .mm-plan .mm-lista {
+  margin: 8px 0 16px;
+}
+
+/* Garantía */
+.maciej .mm-garantia {
+  padding-top: 110px;
+  padding-bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.maciej .mm-linea {
+  position: relative;
+  padding-top: 8px;
+}
+.maciej .mm-riel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15px;
+  height: 3px;
+  background: #383a42;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.maciej .mm-relleno {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ee7fb2, #f2c230, #3cae5c, #2f6fe0);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+}
+.maciej .rv-ya .mm-relleno {
+  transform: scaleX(1);
+}
+.maciej .mm-hitos {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.maciej .mm-hitos li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 36px;
+  position: relative;
+}
+.maciej .mm-punto {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #25262d;
+  border: 3px solid #f2f2f3;
+  transform: scale(0);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maciej .rv-ya .mm-hitos li:nth-child(1) .mm-punto {
+  transform: scale(1);
+  transition-delay: 0.3s;
+}
+.maciej .rv-ya .mm-hitos li:nth-child(2) .mm-punto {
+  transform: scale(1);
+  transition-delay: 0.9s;
+}
+.maciej .rv-ya .mm-hitos li:nth-child(3) .mm-punto {
+  transform: scale(1);
+  transition-delay: 1.5s;
+}
+.maciej .rv-ya .mm-hitos li:nth-child(4) .mm-punto {
+  transform: scale(1);
+  transition-delay: 2.1s;
+}

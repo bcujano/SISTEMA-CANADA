@@ -1,0 +1,165 @@
+.superhuman .s-heroe {
+  --mx: 0;
+  --my: 0;
+  --sy: 0;
+  --gx: 50%;
+  --gy: 40%;
+  position: relative;
+  margin-top: -65px;
+  min-height: max(820px, 100svh);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.superhuman .s-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.superhuman .s-capa {
+  transition: transform 0.25s ease-out;
+}
+.superhuman .s-capa-sol {
+  transform: translate(calc(var(--mx) * -6px), calc(var(--sy) * 0.18px));
+}
+.superhuman .s-capa-1 {
+  transform: translate(calc(var(--mx) * -10px), calc(var(--sy) * 0.14px));
+}
+.superhuman .s-capa-2 {
+  transform: translate(calc(var(--mx) * -20px), calc(var(--sy) * 0.08px));
+}
+.superhuman .s-capa-3 {
+  transform: translate(calc(var(--mx) * -32px), calc(var(--sy) * 0.03px));
+}
+.superhuman .s-capa-4 {
+  transform: translate(calc(var(--mx) * -52px), calc(var(--sy) * -0.04px));
+}
+.superhuman .s-capa-pajaros {
+  transform: translate(calc(var(--mx) * 24px), calc(var(--sy) * 0.22px));
+}
+.superhuman .s-sol {
+  transform-origin: 760px 500px;
+  animation: s-respira 7s ease-in-out infinite;
+}
+.superhuman .s-niebla-1 {
+  animation: s-deriva 46s linear infinite alternate;
+}
+.superhuman .s-niebla-2 {
+  animation: s-deriva 34s linear infinite alternate-reverse;
+}
+.superhuman .s-reflejo {
+  transform-origin: 760px 700px;
+  animation: s-respira 7s ease-in-out infinite;
+}
+.superhuman .s-ondas path {
+  animation: s-ondula 5s ease-in-out infinite alternate;
+}
+.superhuman .s-ondas path:nth-child(2) {
+  animation-delay: -1.6s;
+}
+.superhuman .s-ondas path:nth-child(3) {
+  animation-delay: -3.2s;
+}
+.superhuman .s-arce-sway {
+  transform-origin: 1236px 702px;
+  animation: s-mece 6s ease-in-out infinite alternate;
+}
+.superhuman .s-pajaro {
+  animation: s-vuela 9s ease-in-out infinite alternate;
+}
+.superhuman .s-pajaro-2 {
+  animation-delay: -3s;
+}
+.superhuman .s-pajaro-3 {
+  animation-delay: -6s;
+}
+@keyframes s-respira {
+  50% {
+    transform: scale(1.1);
+    opacity: 0.85;
+  }
+}
+@keyframes s-deriva {
+  to {
+    transform: translateX(160px);
+  }
+}
+@keyframes s-ondula {
+  to {
+    transform: translateX(26px);
+    opacity: 0.5;
+  }
+}
+@keyframes s-mece {
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+@keyframes s-vuela {
+  to {
+    transform: translate(70px, -16px);
+  }
+}
+.superhuman .s-brillo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--gx) var(--gy),
+    rgba(255, 246, 216, 0.5),
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+}
+.superhuman .s-borde {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 90px;
+  display: block;
+}
+
+/* Entrada al cargar: palabras que suben desde una máscara */
+.superhuman .s-heroe-texto {
+  margin-top: 150px;
+  padding: 0 16px 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+  max-width: 1000px;
+  transform: translateY(calc(var(--sy) * -0.12px));
+}
+.superhuman .s-pal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+.superhuman .s-pal > span {
+  display: inline-block;
+  animation: s-sube 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.12s + var(--i) * 0.07s);
+}
+.superhuman .s-entra {
+  animation: s-aparece 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.1s + var(--i) * 0.08s);
+}
+@keyframes s-sube {
+  from {
+    transform: translateY(110%) rotate(4deg);
+  }
+}
+@keyframes s-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}

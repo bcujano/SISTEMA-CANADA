@@ -1,0 +1,45 @@
+/* Hoja 3D */
+.oryzo .hoja {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 1;
+  perspective: 900px;
+  justify-self: center;
+}
+.oryzo .hoja-luz {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 80% 15%, rgba(255, 190, 120, 0.28), transparent 55%);
+}
+.oryzo .hoja-giro {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: oz-giro 24s linear infinite;
+}
+.oryzo .hoja-capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(calc(var(--i) * 3px - 13px));
+  overflow: visible;
+}
+@keyframes oz-giro {
+  from {
+    transform: rotateX(-14deg) rotateY(0);
+  }
+  to {
+    transform: rotateX(-14deg) rotateY(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oryzo .hoja-giro {
+    animation: none;
+    transform: rotateX(-14deg) rotateY(-24deg);
+  }
+  .oryzo * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

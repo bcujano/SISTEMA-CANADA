@@ -1,10 +1,16 @@
 import { fechaLarga, miles } from '@/lib/formato'
 import { categoriaEnEspanol } from '@/lib/rondas'
+import { Contador } from '../comun/contador'
 import type { DatosLanding } from '../tipos'
 
 /** Captura del tablero hecha en HTML/CSS con los datos reales de IRCC y de datos abiertos. */
 export function PanelProducto({ datos }: { datos: DatosLanding }) {
   const { cifras } = datos
+  const mini = [
+    ['Rondas', datos.rondasTotal],
+    ['Empleadores', cifras.empleadores],
+    ['Avisos', cifras.avisos],
+  ] as const
   return (
     <div className="dp-halo">
       <div
@@ -17,26 +23,23 @@ export function PanelProducto({ datos }: { datos: DatosLanding }) {
           <span />
           <span />
           <p>Tablero · Express Entry</p>
+          <b className="dp-vivo">en vivo</b>
         </div>
         <div className="dp-marco-cuerpo">
           <div className="dp-mini">
-            <div>
-              <p className="dp-cap">Rondas</p>
-              <p className="dp-num">{miles(datos.rondasTotal)}</p>
-            </div>
-            <div>
-              <p className="dp-cap">Empleadores</p>
-              <p className="dp-num">{miles(cifras.empleadores)}</p>
-            </div>
-            <div>
-              <p className="dp-cap">Avisos</p>
-              <p className="dp-num">{miles(cifras.avisos)}</p>
-            </div>
+            {mini.map(([t, n]) => (
+              <div key={t}>
+                <p className="dp-cap">{t}</p>
+                <p className="dp-num">
+                  <Contador valor={n} />
+                </p>
+              </div>
+            ))}
           </div>
           {datos.rondas.length > 0 && (
             <ul className="dp-filas">
-              {datos.rondas.map((r) => (
-                <li key={r.etiqueta}>
+              {datos.rondas.map((r, i) => (
+                <li key={r.etiqueta} style={{ '--i': i } as React.CSSProperties}>
                   <div>
                     <p>{categoriaEnEspanol(r.categoria)}</p>
                     <p className="dp-cap">

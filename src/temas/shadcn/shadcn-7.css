@@ -1,0 +1,49 @@
+@media (max-width: 860px) {
+  .shadcn table {
+    min-width: 0;
+    font-size: 13px;
+  }
+  .shadcn td,
+  .shadcn th {
+    padding: 10px 4px;
+  }
+  .shadcn .tabla-c {
+    padding: 14px;
+  }
+  .shadcn .mock {
+    min-height: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    display: grid;
+    gap: 12px;
+  }
+  .shadcn .mock-p {
+    position: static;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    padding: 16px;
+    background: var(--carta);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+  }
+  .shadcn .paso-c {
+    padding: 18px;
+  }
+  .shadcn .paso-n {
+    font-size: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shadcn *,
+  .shadcn *::before,
+  .shadcn *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .shadcn .mock-p.on {
+    transform: none;
+  }
+}

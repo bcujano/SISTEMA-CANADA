@@ -1,0 +1,225 @@
+/* Banda verde oscura con arte geométrico */
+.superhuman .s-laguna {
+  position: relative;
+  margin-top: 120px;
+  background: var(--laguna);
+  color: #fff;
+  padding: 140px 16px 130px;
+  overflow: hidden;
+  clip-path: polygon(
+    0 40px,
+    8% 0,
+    16% 40px,
+    24% 0,
+    32% 40px,
+    40% 0,
+    48% 40px,
+    56% 0,
+    64% 40px,
+    72% 0,
+    80% 40px,
+    88% 0,
+    96% 40px,
+    100% 14px,
+    100% calc(100% - 40px),
+    92% 100%,
+    84% calc(100% - 40px),
+    76% 100%,
+    68% calc(100% - 40px),
+    60% 100%,
+    52% calc(100% - 40px),
+    44% 100%,
+    36% calc(100% - 40px),
+    28% 100%,
+    20% calc(100% - 40px),
+    12% 100%,
+    4% calc(100% - 40px),
+    0 calc(100% - 14px)
+  );
+}
+.superhuman .s-laguna-int {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.superhuman .s-laguna-int .s-h2 {
+  margin-top: 12px;
+}
+.superhuman .s-laguna-cab {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.superhuman .s-geo {
+  position: relative;
+  height: 380px;
+  pointer-events: none;
+}
+.superhuman .s-geo-par {
+  position: absolute;
+  inset: 0;
+}
+.superhuman .s-giro,
+.superhuman .s-anillo,
+.superhuman .s-media {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.superhuman .s-giro {
+  border: 1.5px solid rgba(212, 199, 255, 0.45);
+  animation: s-gira 60s linear infinite;
+}
+.superhuman .s-giro-1 {
+  width: 320px;
+  height: 320px;
+}
+.superhuman .s-giro-2 {
+  width: 250px;
+  height: 250px;
+  border-color: rgba(212, 199, 255, 0.8);
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+.superhuman .s-giro-3 {
+  width: 170px;
+  height: 170px;
+  background: rgba(212, 199, 255, 0.14);
+  border-radius: 20px;
+  animation-duration: 28s;
+}
+.superhuman .s-anillo {
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.28);
+  animation: s-gira 90s linear infinite;
+}
+.superhuman .s-anillo-2 {
+  width: 210px;
+  height: 210px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.18);
+  animation-direction: reverse;
+}
+.superhuman .s-media {
+  inset: auto;
+  left: 50%;
+  top: 30px;
+  margin: 0;
+  width: 130px;
+  height: 65px;
+  background: var(--lila);
+  border-radius: 130px 130px 0 0;
+  opacity: 0.9;
+  transform: translateX(-50%);
+}
+.superhuman .s-geo-arce {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 84px;
+  height: 84px;
+  color: #fff;
+  animation: s-respira-arce 6s ease-in-out infinite;
+}
+@keyframes s-respira-arce {
+  50% {
+    transform: scale(1.14) rotate(4deg);
+  }
+}
+.superhuman .s-cifras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.superhuman .s-cifra-caja {
+  border-top: 1px solid rgba(212, 199, 255, 0.5);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.superhuman .s-cifra-caja.rv-ya:hover {
+  transform: translateY(-6px);
+}
+.superhuman .s-cifra-caja p:last-child {
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 26ch;
+}
+.superhuman .s-rondas {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 199, 255, 0.3);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(6px);
+}
+.superhuman .s-rondas ul {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 16px;
+}
+.superhuman .s-rondas li {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.2fr) 2fr auto;
+  gap: 20px;
+  align-items: center;
+}
+.superhuman .s-rondas .s-pista {
+  background: rgba(255, 255, 255, 0.14);
+}
+.superhuman .s-rondas .s-pista b {
+  background: linear-gradient(90deg, #8d6fd6, var(--lila));
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) calc(0.3s + var(--k) * 0.15s);
+}
+.superhuman .s-rondas.rv-ya .s-pista b {
+  transform: scaleX(1);
+}
+.superhuman .s-rondas .s-cifra-med {
+  min-width: 3ch;
+  text-align: right;
+}
+@media (max-width: 900px) {
+  .superhuman .s-laguna {
+    padding: 110px 16px 100px;
+  }
+  .superhuman .s-laguna-cab {
+    grid-template-columns: 1fr;
+  }
+  .superhuman .s-geo {
+    height: 300px;
+  }
+  .superhuman .s-geo-par {
+    transform: scale(0.78);
+  }
+  .superhuman .s-cifras {
+    grid-template-columns: 1fr;
+  }
+  .superhuman .s-rondas li {
+    grid-template-columns: 1fr auto;
+  }
+  .superhuman .s-rondas .s-pista {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .superhuman .s-giro,
+  .superhuman .s-anillo,
+  .superhuman .s-geo-arce {
+    animation: none;
+  }
+  .superhuman .s-rondas .s-pista b {
+    transform: none;
+    transition: none;
+  }
+}

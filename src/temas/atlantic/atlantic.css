@@ -181,3 +181,9 @@
     transform: translateY(3px);
   }
 }
+
+/* El sitio global recorta el desborde del body, lo que rompe el scroll pegajoso: aquí se usa clip. */
+html:has(.atlantic),
+body:has(.atlantic) {
+  overflow-x: clip;
+}

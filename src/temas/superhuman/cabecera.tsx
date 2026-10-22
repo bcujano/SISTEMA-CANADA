@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { MARCA } from '@/lib/marca'
 import { Arce } from './foto'
 
-/** Cabecera pegajosa y transparente; el borde inferior aparece al bajar. */
+/** Cabecera pegajosa y de vidrio; el borde y el fondo aparecen al bajar. */
 export function Cabecera() {
   const [bajo, setBajo] = useState(false)
 
@@ -24,15 +24,20 @@ export function Cabecera() {
           {MARCA}
         </Link>
         <nav className="s-enlaces" aria-label="Principal">
-          <a href="#puertas">Puertas</a>
+          <a href="#pasos">Cómo funciona</a>
           <a href="#suite">Herramientas</a>
           <a href="#datos">Datos</a>
           <a href="#planes">Planes</a>
           <a href="#preguntas">Preguntas</a>
         </nav>
-        <Link href="/ingresar" className="s-boton s-boton-chico">
-          Crear mi cuenta
-        </Link>
+        <div className="s-cab-der">
+          <Link href="/ingresar" className="s-ingresar">
+            Ingresar
+          </Link>
+          <Link href="/ingresar" className="s-boton s-boton-chico">
+            Crear mi cuenta
+          </Link>
+        </div>
       </div>
     </header>
   )

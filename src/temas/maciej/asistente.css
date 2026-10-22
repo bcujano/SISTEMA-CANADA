@@ -1,0 +1,226 @@
+/* Asistente: ventana de ancho completo */
+.maciej .mm-asis {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.maciej .mm-ventana {
+  background: #1b1c22;
+  border: 1px solid #383a42;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.maciej .mm-ventana-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #383a42;
+}
+.maciej .mm-ventana-bar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #e0443e;
+}
+.maciej .mm-ventana-bar i:nth-child(2) {
+  background: #f2c230;
+}
+.maciej .mm-ventana-bar i:nth-child(3) {
+  background: #3cae5c;
+}
+.maciej .mm-ventana-bar span {
+  margin-left: 12px;
+}
+.maciej .mm-ventana-cuerpo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  min-height: 420px;
+}
+.maciej .mm-mapa {
+  width: 100%;
+  height: auto;
+}
+.maciej .mm-ruta-trazo {
+  fill: none;
+  stroke: #f2c230;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  animation: mm-traza 6s ease-in-out infinite;
+}
+@keyframes mm-traza {
+  0% {
+    stroke-dashoffset: 700;
+  }
+  60%,
+  90% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -700;
+  }
+}
+.maciej .mm-pulso {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mm-onda 2s ease-out infinite;
+}
+@keyframes mm-onda {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+.maciej .mm-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.maciej .mm-burbuja {
+  background: #383a42;
+  border-radius: 18px 18px 18px 4px;
+  padding: 14px 18px;
+  font-size: 16px;
+  line-height: 1.3;
+  max-width: 92%;
+  animation: mm-burbuja 14s ease-in-out infinite;
+  animation-delay: var(--bd);
+  opacity: 0;
+}
+.maciej .mm-yo {
+  align-self: flex-end;
+  background: #384270;
+  border-radius: 18px 18px 4px 18px;
+}
+.maciej .mm-b1 {
+  --bd: 0s;
+}
+.maciej .mm-b2 {
+  --bd: 1.6s;
+}
+.maciej .mm-b3 {
+  --bd: 3.2s;
+}
+.maciej .mm-b4 {
+  --bd: 4.8s;
+}
+@keyframes mm-burbuja {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  5%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.maciej .mm-escribe {
+  display: flex;
+  gap: 6px;
+  width: fit-content;
+}
+.maciej .mm-escribe i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #858893;
+  animation: mm-punto 1s ease-in-out infinite;
+}
+.maciej .mm-escribe i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.maciej .mm-escribe i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes mm-punto {
+  50% {
+    transform: translateY(-5px);
+    background: #f2f2f3;
+  }
+}
+.maciej .mm-reglas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.maciej .mm-regla {
+  background: #383a42;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.maciej .mm-regla .mm-t20 {
+  font-size: 17px;
+}
+@media (max-width: 900px) {
+  .maciej .mm-cifras-grid {
+    grid-template-columns: 1fr;
+  }
+  .maciej .mm-cifras-grid > :nth-child(2) {
+    margin-top: 0;
+  }
+  .maciej .mm-cifra {
+    min-height: 260px;
+  }
+  .maciej .mm-fila {
+    grid-template-columns: 1fr auto;
+  }
+  .maciej .mm-fila-f,
+  .maciej .mm-fila-d {
+    grid-column: 1 / -1;
+  }
+  .maciej .mm-fila-n {
+    font-size: 28px;
+  }
+  .maciej .mm-ventana-cuerpo {
+    grid-template-columns: 1fr;
+  }
+  .maciej .mm-reglas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .maciej .mm-reglas {
+    grid-template-columns: 1fr;
+  }
+  .maciej .mm-cifras {
+    padding: 90px 0 100px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maciej .mm-mancha,
+  .maciej .mm-ruta-trazo,
+  .maciej .mm-pulso,
+  .maciej .mm-burbuja,
+  .maciej .mm-escribe i {
+    animation: none;
+  }
+  .maciej .mm-burbuja {
+    opacity: 1;
+  }
+  .maciej .mm-ruta-trazo {
+    stroke-dashoffset: 0;
+  }
+  .maciej .mm-fila {
+    transition: none;
+  }
+}

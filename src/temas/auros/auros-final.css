@@ -1,0 +1,262 @@
+/* Asistente */
+.auros .a-asistente {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 68px;
+  align-items: center;
+  padding-top: 140px;
+}
+.auros .a-asis-izq {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.auros .a-ventajas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.auros .a-ventajas li {
+  display: flex;
+  gap: 14px;
+  color: var(--bruma);
+  font-size: 17px;
+}
+.auros .a-check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  color: var(--lavanda);
+}
+.auros .a-terminal {
+  background: var(--hondo);
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px -40px rgba(0, 181, 166, 0.35);
+}
+.auros .a-term-barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--linea);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.auros .a-term-barra i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--kelp);
+}
+.auros .a-term-barra span {
+  margin-left: auto;
+  color: var(--bruma);
+}
+.auros .a-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 24px 32px;
+}
+.auros .a-msg {
+  max-width: 86%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+  animation: a-aparece 0.7s ease calc(0.6s + var(--i, 4) * 0.9s) both;
+}
+.auros .a-msg-ia {
+  background: var(--kelp);
+  color: var(--bruma);
+  border-top-left-radius: 4px;
+}
+.auros .a-msg-yo {
+  align-self: flex-end;
+  background: linear-gradient(90deg, #cbfffc, #fad1ff);
+  color: #222;
+  border-top-right-radius: 4px;
+}
+.auros .a-msg-fuente {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lavanda);
+  padding: 0 4px;
+}
+.auros .a-escribiendo {
+  display: flex;
+  gap: 5px;
+  width: fit-content;
+  animation-delay: 4.4s;
+}
+.auros .a-escribiendo i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--plata);
+  animation: a-punto 1.1s ease-in-out infinite;
+}
+.auros .a-escribiendo i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.auros .a-escribiendo i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes a-punto {
+  50% {
+    transform: translateY(-5px);
+    opacity: 0.4;
+  }
+}
+
+/* Frase que se enciende con el scroll */
+.auros .a-frase-caja {
+  max-width: 1304px;
+  margin: 0 auto;
+  padding: 180px 68px 60px;
+}
+.auros .a-frase {
+  color: #fff;
+  font-weight: 500;
+  font-size: clamp(34px, 6.4vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.auros .a-frase span {
+  opacity: calc(0.14 + 0.86 * clamp(0, var(--p, 1) * (var(--n) + 3) * 1.1 - var(--i) - 2, 1));
+}
+
+@media (max-width: 1000px) {
+  .auros .a-nav {
+    padding: 20px 24px;
+  }
+  .auros .a-nav-enlaces,
+  .auros .a-nav-ing {
+    display: none;
+  }
+  .auros .a-seccion {
+    padding: 72px 24px 0;
+  }
+  .auros .a-seccion > .a-cinetico {
+    margin-inline: -24px;
+    padding-inline: 24px;
+  }
+  .auros .a-explora,
+  .auros .a-garantia,
+  .auros .a-dos,
+  .auros .a-stats,
+  .auros .a-camino,
+  .auros .a-asistente,
+  .auros .a-faq {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .auros .a-molecula {
+    padding: 16px;
+  }
+  .auros .a-vias {
+    gap: 40vh;
+    padding: 20vh 0;
+  }
+  .auros .a-via {
+    padding: 24px 20px;
+  }
+  .auros .a-via-on {
+    transform: none;
+  }
+  .auros .a-claro {
+    padding: 24px 24px 16px;
+  }
+  .auros .a-horiz {
+    height: auto;
+  }
+  .auros .a-horiz-fijo {
+    transform: none;
+    height: auto;
+    overflow: visible;
+    padding: 56px 0;
+  }
+  .auros .a-pista {
+    width: 100%;
+    transform: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-inline: 24px;
+  }
+  .auros .a-panel {
+    width: 78vw;
+    height: 320px;
+    padding: 28px;
+    scroll-snap-align: center;
+  }
+  .auros .a-panel-intro {
+    width: 78vw;
+  }
+  .auros .a-pasos {
+    padding: 360px 24px 72px;
+  }
+  .auros .a-sol {
+    left: 55%;
+    width: 100px;
+    height: 100px;
+  }
+  .auros .a-hilo {
+    display: none;
+  }
+  .auros .a-hundido {
+    padding: 32px 24px;
+  }
+  .auros .a-frase-caja {
+    padding: 100px 24px 20px;
+  }
+  .auros .a-cierre-int {
+    padding: 0 24px;
+  }
+  .auros .a-pie {
+    padding: 72px 24px;
+  }
+  .auros .a-boton {
+    padding: 20px 24px;
+  }
+  .auros .a-cifra-gigante {
+    font-size: 96px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auros .a-horiz {
+    height: auto;
+  }
+  .auros .a-horiz-fijo {
+    height: auto;
+    overflow: visible;
+    padding: 56px 0;
+    transform: none;
+  }
+  .auros .a-pista {
+    width: 100%;
+    transform: none;
+    overflow-x: auto;
+  }
+  .auros .a-orbe,
+  .auros .a-cinetico span,
+  .auros .a-orbita,
+  .auros .a-sol,
+  .auros .a-onda,
+  .auros .a-pulso,
+  .auros .a-baja i,
+  .auros .a-escribiendo i {
+    animation: none;
+  }
+  .auros .a-pal > span,
+  .auros .a-entra,
+  .auros .a-msg {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

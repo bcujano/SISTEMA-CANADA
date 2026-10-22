@@ -1,0 +1,61 @@
+/* Herramientas de movimiento compartidas por las landings: aparecer al hacer scroll, paralaje y cintas. */
+.rv {
+  opacity: 0;
+  transform: translate3d(0, var(--rv-y, 28px), 0) scale(var(--rv-s, 1));
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-d, 0s),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-d, 0s);
+  will-change: opacity, transform;
+}
+.rv.rv-ya {
+  opacity: 1;
+  transform: none;
+}
+.rv-izq {
+  --rv-y: 0px;
+  transform: translate3d(-48px, 0, 0);
+}
+.rv-der {
+  --rv-y: 0px;
+  transform: translate3d(48px, 0, 0);
+}
+.rv-zoom {
+  --rv-y: 0px;
+  --rv-s: 0.92;
+}
+.rv-izq.rv-ya,
+.rv-der.rv-ya,
+.rv-zoom.rv-ya {
+  transform: none;
+}
+/* Cinta infinita: poner el contenido dos veces dentro de .mq-pista. */
+.mq {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mq-pista {
+  display: inline-flex;
+  min-width: 200%;
+  animation: mq-corre var(--mq-t, 30s) linear infinite;
+}
+.mq-pista > * {
+  flex: none;
+}
+@keyframes mq-corre {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv,
+  .rv-izq,
+  .rv-der,
+  .rv-zoom {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .mq-pista {
+    animation: none;
+  }
+}

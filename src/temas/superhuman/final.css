@@ -1,0 +1,142 @@
+/* Banda de degradados */
+.superhuman .s-atmosfera {
+  position: relative;
+  margin-top: 140px;
+  padding: 150px 16px;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f1e3d8;
+  clip-path: ellipse(120% 100% at 50% 100%);
+}
+.superhuman .s-mancha {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.85;
+}
+.superhuman .s-mancha-1 {
+  width: 560px;
+  height: 560px;
+  left: -140px;
+  top: -140px;
+  background: #d4c7ff;
+  animation: s-flota-a 14s ease-in-out infinite alternate;
+}
+.superhuman .s-mancha-2 {
+  width: 520px;
+  height: 520px;
+  right: -120px;
+  top: -40px;
+  background: #ffc9a8;
+  animation: s-flota-a 17s ease-in-out infinite alternate-reverse;
+}
+.superhuman .s-mancha-3 {
+  width: 600px;
+  height: 400px;
+  left: 30%;
+  bottom: -200px;
+  background: #9ad8c6;
+  animation: s-flota-a 20s ease-in-out infinite alternate;
+}
+@keyframes s-flota-a {
+  to {
+    transform: translate(120px, 60px) scale(1.15);
+  }
+}
+.superhuman .s-atm-int {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+.superhuman .s-atm-int .s-h2 {
+  font-size: clamp(34px, 5.4vw, 72px);
+  max-width: 16ch;
+}
+
+/* Pie vino */
+.superhuman .s-pie {
+  position: relative;
+  background: var(--vino);
+  color: #fff;
+  padding: 80px 16px 32px;
+  overflow: hidden;
+}
+.superhuman .s-pie-int {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+  font-size: 14px;
+}
+.superhuman .s-pie-int > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.superhuman .s-pie-int a {
+  opacity: 0.8;
+  width: fit-content;
+}
+.superhuman .s-pie-int a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+.superhuman .s-pie-t {
+  font-weight: 500;
+  opacity: 0.6;
+}
+.superhuman .s-pie-marca {
+  margin: 56px auto 0;
+  max-width: 1280px;
+  font-size: clamp(56px, 16.5vw, 240px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(212, 199, 255, 0.45);
+  user-select: none;
+}
+.superhuman .s-pie-aviso {
+  max-width: 1280px;
+  margin: 24px auto 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+@media (max-width: 900px) {
+  .superhuman .s-asistente,
+  .superhuman .s-dos,
+  .superhuman .s-garantia {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .superhuman .s-garantia {
+    padding: 28px;
+  }
+  .superhuman .s-aro {
+    max-width: 150px;
+  }
+  .superhuman .s-pie-int {
+    grid-template-columns: 1fr 1fr;
+  }
+  .superhuman .s-atmosfera {
+    padding: 100px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .superhuman .s-burbuja {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .superhuman .s-puntos i,
+  .superhuman .s-mancha,
+  .superhuman .s-plan[data-sel="true"],
+  .superhuman .rv-ya .s-aro-arco,
+  .superhuman .rv-ya .s-burbuja {
+    animation: none;
+  }
+}

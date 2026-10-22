@@ -1,0 +1,132 @@
+/* Cinta */
+.papeles .pa-cinta {
+  background: var(--hivis);
+  border-block: 3px solid #000;
+  transform: rotate(-1.4deg) scale(1.03);
+  margin: -26px 0 -10px;
+  position: relative;
+  z-index: 4;
+  padding: 14px 0;
+}
+.papeles .pa-cinta-fila {
+  display: flex;
+  flex: none;
+  width: 50%;
+  justify-content: space-around;
+}
+.papeles .pa-cinta-t {
+  font:
+    400 40px / 1 var(--fuente-anton),
+    "Anton",
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+.papeles .pa-cinta-h {
+  width: 34px;
+  flex: none;
+  animation: pa-gira 6s linear infinite;
+}
+@keyframes pa-cae {
+  0% {
+    transform: translateY(-140%) rotate(-24deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(6%) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes pa-bota {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-22%) rotate(-9deg);
+    color: var(--bone);
+  }
+}
+@keyframes pa-respira {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg) scaleY(1);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg) scaleY(1.02);
+  }
+}
+@keyframes pa-salto {
+  0% {
+    transform: translateY(0) scale(1.1, 0.85);
+  }
+  35% {
+    transform: translateY(-120px) scale(0.9, 1.15) rotate(-12deg);
+  }
+  70% {
+    transform: translateY(0) scale(1.12, 0.88) rotate(6deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes pa-parpadea {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes pa-saludo {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+@keyframes pa-paso {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes pa-vuelo {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+  50% {
+    transform: translate(60px, -22px) rotate(8deg);
+  }
+}
+@keyframes pa-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pa-flota {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-22px) rotate(40deg);
+  }
+}

@@ -1,0 +1,235 @@
+/* Movimiento: bucles, cierre, pie y «reducir movimiento» */
+.bigpicture .cargador {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--tinta);
+  color: var(--papel);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 28px;
+  font-family: var(--fuente-jb), monospace;
+  font-size: clamp(28px, 6vw, 72px);
+  animation: oculta 0.6s ease 1.15s forwards;
+}
+.bigpicture .cargador i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 6px;
+  width: 100%;
+  background: var(--papel);
+  transform-origin: left;
+}
+.bigpicture .brillo {
+  position: fixed;
+  left: -150px;
+  top: -150px;
+  width: 300px;
+  height: 300px;
+  z-index: 30;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.55), transparent 65%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.4s;
+  margin: 0;
+}
+.bigpicture .brillo.on {
+  opacity: 1;
+}
+.bigpicture .destello {
+  animation: titila 2.8s ease-in-out infinite;
+}
+.bigpicture .hoja-flota svg {
+  animation: balancea 6s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.bigpicture .lago path {
+  animation: ondula 5s ease-in-out infinite alternate;
+}
+.bigpicture .lago path:nth-child(2n) {
+  animation-delay: -2s;
+}
+.bigpicture .sello {
+  width: 100%;
+  display: block;
+}
+.bigpicture .sello-giro {
+  transform-origin: 100px 100px;
+  animation: gira 22s linear infinite;
+}
+.bigpicture .globo .mer {
+  transform-origin: 50px 50px;
+  animation: meridiano 5s linear infinite;
+}
+.bigpicture .globo .m2 {
+  animation-delay: -2.5s;
+}
+.bigpicture .ruta {
+  animation: camina 1.6s linear infinite;
+}
+.bigpicture .pin .onda {
+  transform-origin: center;
+  animation: onda 2.2s ease-out infinite;
+}
+.bigpicture .punto {
+  animation: titila 3s ease-in-out infinite;
+}
+.bigpicture .giro-lento {
+  transform-origin: 232px 83px;
+  animation: gira 8s linear infinite;
+}
+.bigpicture .flota {
+  animation: sube-baja 3s ease-in-out infinite;
+}
+.bigpicture .luz {
+  animation: pulso 3s ease-in-out infinite;
+}
+.bigpicture .puntos circle {
+  animation: escribe 1.4s ease-in-out infinite;
+}
+.bigpicture .puntos circle:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.bigpicture .puntos circle:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes oculta {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes titila {
+  50% {
+    transform: scale(0.5) rotate(45deg);
+    opacity: 0.5;
+  }
+}
+@keyframes balancea {
+  50% {
+    transform: translateY(-14px) rotate(7deg);
+  }
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes ondula {
+  to {
+    transform: translateX(26px);
+  }
+}
+@keyframes gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes meridiano {
+  0% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.05);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes camina {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+@keyframes onda {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+@keyframes sube-baja {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes pulso {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes escribe {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes rebota {
+  50% {
+    transform: translateY(6px) rotate(45deg);
+  }
+}
+@keyframes empuja {
+  50% {
+    transform: translateX(8px) rotate(-45deg);
+  }
+}
+@keyframes abre {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bigpicture .cargador {
+    display: none;
+  }
+  .bigpicture .l,
+  .bigpicture .heroe .l {
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+  .bigpicture .circulo-mano path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .bigpicture .horiz-fijo {
+    position: relative;
+    height: auto;
+    overflow-x: auto;
+    padding: 40px 0;
+  }
+  .bigpicture .horiz-barra,
+  .bigpicture .brillo {
+    display: none;
+  }
+  .bigpicture [class*="giro"],
+  .bigpicture .destello,
+  .bigpicture .hoja-flota svg,
+  .bigpicture .lago path,
+  .bigpicture .sello-giro,
+  .bigpicture .mer,
+  .bigpicture .ruta,
+  .bigpicture .onda,
+  .bigpicture .punto,
+  .bigpicture .flota,
+  .bigpicture .luz,
+  .bigpicture .puntos circle,
+  .bigpicture .fin-hoja,
+  .bigpicture .baja i,
+  .bigpicture .desliza i {
+    animation: none;
+  }
+  .bigpicture .pilar,
+  .bigpicture .valla,
+  .bigpicture .cartel,
+  .bigpicture .nota {
+    transition: none;
+  }
+}

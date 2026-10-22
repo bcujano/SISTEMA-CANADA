@@ -1,0 +1,239 @@
+/* Banda de vías: cinta inclinada en obsidiana */
+.c-banda {
+  background: var(--obsidian);
+  color: var(--chalk);
+  padding: 20px 0;
+  transform: rotate(-1.4deg);
+  margin: 24px -20px 40px;
+}
+.c-via {
+  font-family: var(--fuente-anton), Impact, sans-serif;
+  font-size: clamp(32px, 5vw, 56px);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0 24px;
+}
+.c-via i {
+  color: var(--ember);
+  font-style: normal;
+  margin-left: 24px;
+}
+.c-via-fila {
+  display: flex;
+  min-width: 100%;
+}
+.c-mq-grande {
+  font-family: var(--fuente-anton), Impact, sans-serif;
+  font-size: clamp(80px, 16vw, 220px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.25);
+  width: 100%;
+}
+/* Secciones */
+.c-seccion {
+  display: grid;
+  gap: 32px;
+  align-content: start;
+}
+.c-tarjeta {
+  border-radius: 40px;
+  padding: 40px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.c-lima {
+  background: var(--limestone);
+}
+.c-ember {
+  background: var(--ember);
+  color: var(--chalk);
+}
+.c-glow {
+  position: relative;
+  overflow: hidden;
+}
+.c-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    260px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(245, 242, 142, 0.55),
+    transparent 70%
+  );
+}
+.c-glow:hover::after {
+  opacity: 1;
+}
+/* Cifras: tarjetas a distintas alturas */
+.c-cifras-cab {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.c-cuatro {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+.c-cifra-t {
+  height: 100%;
+  min-height: 280px;
+  align-content: end;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.c-cifra-t:hover {
+  transform: rotate(-2deg) translateY(-8px);
+}
+.c-cifra-arce {
+  position: absolute;
+  width: 72px;
+  right: 24px;
+  top: 24px;
+  color: var(--sulfur);
+  opacity: 0.9;
+  transition: transform 0.6s;
+}
+.c-cifra-t:hover .c-cifra-arce {
+  transform: rotate(40deg) scale(1.2);
+}
+.c-cifra {
+  font-size: clamp(64px, 9vw, 96px);
+  line-height: 1;
+}
+/* Rondas como noticias */
+.c-rondas-cab {
+  display: grid;
+  gap: 12px;
+}
+.c-noticias {
+  display: grid;
+  border-top: 2px solid var(--obsidian);
+}
+.c-fila {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 28px 8px;
+  border-bottom: 2px solid var(--obsidian);
+  transition:
+    background 0.3s,
+    padding 0.3s,
+    color 0.3s;
+}
+.c-fila:hover {
+  background: var(--ember);
+  color: var(--chalk);
+  padding-inline: 28px;
+}
+.c-fila .c-tag {
+  grid-column: 1;
+  justify-self: start;
+}
+.c-fila-t {
+  grid-column: 1;
+  font-size: 18px;
+}
+.c-corte {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: clamp(56px, 8vw, 96px);
+  line-height: 1;
+}
+.c-flecha {
+  display: none;
+}
+.c-precio {
+  font-size: 48px;
+  line-height: 1;
+  margin-top: 8px;
+}
+.c-lista {
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+/* Asistente */
+.c-asistente {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 40px;
+  background: var(--plasma);
+  color: var(--chalk);
+  border-radius: 40px;
+  padding: 48px 28px;
+}
+.c-asistente-txt {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  justify-items: start;
+}
+.c-ht-blanco {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.45) 30%, transparent 34%);
+  background-size: 12px 12px;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 60%);
+  mask-image: linear-gradient(to left, #000, transparent 60%);
+  pointer-events: none;
+}
+.c-chat {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  align-content: center;
+}
+.c-burbuja {
+  max-width: 88%;
+  background: var(--limestone);
+  color: var(--obsidian);
+  border-radius: 24px 24px 24px 6px;
+  padding: 14px 20px;
+}
+.c-yo {
+  justify-self: end;
+  background: var(--sulfur);
+  border-radius: 24px 24px 6px 24px;
+}
+.c-js .c-burbuja {
+  animation: c-chat 14s infinite both;
+  animation-delay: calc(var(--k) * 1.6s);
+}
+.c-b1 {
+  --k: 0;
+}
+.c-b2 {
+  --k: 1;
+}
+.c-b3 {
+  --k: 2;
+}
+.c-b4 {
+  --k: 3;
+}
+@keyframes c-chat {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  6%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
