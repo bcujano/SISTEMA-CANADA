@@ -6,7 +6,7 @@ import { ahorroAnual, PLANES, porDia } from '@/lib/planes'
 import { categoriaEnEspanol } from '@/lib/rondas'
 import { PREGUNTAS } from '@/modulos/inicio/preguntas'
 import type { DatosLanding } from '../tipos'
-import { Arce, Aviso, Edificio, Estrella, Mapa, Maleta, Sol, Tren } from './ilustraciones'
+import { Arce, Aviso, Edificio, Estrella, Maleta, Mapa, Sol, Tren } from './ilustraciones'
 
 const usd = (n: number) => `US$${n.toLocaleString('es', { maximumFractionDigits: 2 })}`
 
@@ -130,7 +130,9 @@ export function Ventaja() {
         <h2 className="m-sec">Tu ventaja</h2>
         <h3 className="m-h3">Un asistente que conoce tu caso y revisa todas las puertas</h3>
         <ul className="m-lista">
-          <li>Se presenta siempre como asistente virtual automático y puedes pasar con una persona.</li>
+          <li>
+            Se presenta siempre como asistente virtual automático y puedes pasar con una persona.
+          </li>
           <li>Usa tus datos y los cálculos oficiales; no inventa números.</li>
           <li>Cita la fuente oficial y dice qué debe revisar un profesional regulado.</li>
           <li>Nunca te ayuda a falsear información: eso cierra todas las puertas.</li>
@@ -167,7 +169,11 @@ export function Planes() {
                 <li key={x}>{x}</li>
               ))}
             </ul>
-            <Link href="/ingresar" className="m-enlace" data-evento={`clic_cta:miranda_plan_${p.id}`}>
+            <Link
+              href="/ingresar"
+              className="m-enlace"
+              data-evento={`clic_cta:miranda_plan_${p.id}`}
+            >
               {p.anual === 0 ? 'Empezar gratis' : 'Crear mi cuenta'}
             </Link>
           </article>
@@ -182,7 +188,9 @@ export function Garantia() {
     <section className="m-seccion m-dos">
       <div>
         <h2 className="m-sec">Garantía de {VENTANA_DIAS} días</h2>
-        <h3 className="m-h3">Si trabajas de verdad y no ves resultados, te devolvemos tu dinero.</h3>
+        <h3 className="m-h3">
+          Si trabajas de verdad y no ves resultados, te devolvemos tu dinero.
+        </h3>
         <p>
           No es una garantía de visa: nadie puede prometerla. Es una garantía de que la herramienta
           funciona cuando la usas a fondo.

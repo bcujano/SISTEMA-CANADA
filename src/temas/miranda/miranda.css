@@ -8,7 +8,7 @@
   --hueco: 43px;
   background: var(--parchment);
   color: var(--ink);
-  font-family: var(--fuente-serif), 'Source Serif 4', Georgia, serif;
+  font-family: var(--fuente-serif), "Source Serif 4", Georgia, serif;
   font-weight: 300;
   font-size: 18px;
   line-height: 1.5;
@@ -49,7 +49,7 @@
 .m-banner p,
 .m-precio,
 .m-corte {
-  font-family: var(--fuente-bodoni), 'Bodoni Moda', 'Playfair Display', serif;
+  font-family: var(--fuente-bodoni), "Bodoni Moda", "Playfair Display", serif;
   font-weight: 900;
   letter-spacing: -0.07em;
   line-height: 0.85;
@@ -65,7 +65,7 @@
 }
 .m-sec,
 .m-h3 {
-  font-family: var(--fuente-playfair), 'Playfair Display', serif;
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
   font-weight: 500;
   letter-spacing: -0.01em;
 }
@@ -102,7 +102,7 @@
   font-size: 16px;
 }
 .m-marca {
-  font-family: var(--fuente-playfair), 'Playfair Display', serif;
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
   font-weight: 900;
   font-size: 19px;
   text-decoration: none;
@@ -156,7 +156,7 @@
   border-radius: 0;
 }
 .m-sub {
-  font-family: var(--fuente-playfair), 'Playfair Display', serif;
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
   font-weight: 500;
   font-size: 19px;
 }
@@ -193,7 +193,7 @@
 }
 .m-columnas p:first-child::first-letter {
   float: left;
-  font-family: var(--fuente-bodoni), 'Bodoni Moda', serif;
+  font-family: var(--fuente-bodoni), "Bodoni Moda", serif;
   font-weight: 900;
   font-size: 5.6em;
   line-height: 0.78;
@@ -255,7 +255,7 @@
   gap: 12px;
 }
 .m-proyecto h3 {
-  font-family: var(--fuente-playfair), 'Playfair Display', serif;
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
   font-weight: 500;
   font-size: 20px;
   line-height: 1.2;
@@ -319,7 +319,7 @@
   border-bottom: 1px solid var(--ink);
 }
 .m-gotica {
-  font-family: var(--fuente-gotica), 'Pirata One', serif;
+  font-family: var(--fuente-gotica), "Pirata One", serif;
   font-size: clamp(72px, 11vw, 158px);
   line-height: 0.9;
   letter-spacing: 0;
@@ -358,7 +358,7 @@
 }
 .m-faq summary {
   cursor: pointer;
-  font-family: var(--fuente-playfair), 'Playfair Display', serif;
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
   font-weight: 500;
   font-size: 22px;
 }
@@ -384,7 +384,7 @@
   width: 100%;
 }
 .m-sello::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border: 9px dotted var(--parchment);
@@ -397,14 +397,14 @@
 }
 .m-sello-t {
   text-align: center;
-  font-family: var(--fuente-playfair), 'Playfair Display', serif;
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 14px;
 }
 .m-firma {
-  font-family: var(--fuente-playfair), 'Playfair Display', serif;
+  font-family: var(--fuente-playfair), "Playfair Display", serif;
   font-style: italic;
   font-weight: 500;
   font-size: 30px;

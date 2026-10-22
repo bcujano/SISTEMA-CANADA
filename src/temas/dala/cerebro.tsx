@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react'
 /** Silueta de hoja de arce (viewBox 0 0 100 100). */
 const HOJA =
   'M50 3 L57 21 L67 14 L64 37 L84 28 L78 45 L97 47 L80 62 L86 71 L56 66 L56 94 L44 94 L44 66 L14 71 L20 62 L3 47 L22 45 L16 28 L36 37 L33 14 L43 21 Z'
-const COLORES = ['#8052ff', '#ffb829', '#15846e', '#e0409a', '#3d7bff']
+const COLORES: string[] = ['#8052ff', '#ffb829', '#15846e', '#e0409a', '#3d7bff']
 const OBJETIVO = 2400
 
 type Tri = { x: number; y: number; r: number; t: number; fase: number; v: number; c: number }
@@ -24,19 +24,21 @@ function muestrear(): Tri[] {
   g.scale((N * 0.92) / 100, (N * 0.86) / 100)
   g.fill(new Path2D(HOJA))
   g.restore()
-  for (const [cx, cy, rx, ry] of [
+  const LOBULOS: [number, number, number, number][] = [
     [0.36, 0.3, 0.2, 0.17],
     [0.64, 0.3, 0.2, 0.17],
     [0.5, 0.2, 0.14, 0.1],
-  ]) {
+  ]
+  for (const [cx, cy, rx, ry] of LOBULOS) {
     g.beginPath()
     g.ellipse(N * cx, N * cy, N * rx, N * ry, 0, 0, Math.PI * 2)
     g.fill()
   }
   const px = g.getImageData(0, 0, N, N).data
-  const dentro = (x: number, y: number) => px[(Math.floor(y) * N + Math.floor(x)) * 4 + 3] > 128
+  const dentro = (x: number, y: number) =>
+    (px[(Math.floor(y) * N + Math.floor(x)) * 4 + 3] ?? 0) > 128
   let area = 0
-  for (let i = 3; i < px.length; i += 4) if (px[i] > 128) area++
+  for (let i = 3; i < px.length; i += 4) if ((px[i] ?? 0) > 128) area++
   const paso = Math.sqrt(area / OBJETIVO)
   const res: Tri[] = []
   for (let y = paso / 2; y < N; y += paso) {
@@ -85,7 +87,7 @@ export function Cerebro() {
       ctx.lineWidth = lado < 360 ? 1 : 1.4
       ctx.lineJoin = 'round'
       for (let c = 0; c < COLORES.length; c++) {
-        ctx.strokeStyle = COLORES[c]
+        ctx.strokeStyle = COLORES[c] ?? '#fff'
         ctx.beginPath()
         for (const q of tris) {
           if (q.c !== c) continue
@@ -120,7 +122,7 @@ export function Cerebro() {
     })
     ro.observe(cv)
     const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting
+      visible = e?.isIntersecting ?? true
     })
     io.observe(cv)
     if (!quieto) raf = requestAnimationFrame(bucle)

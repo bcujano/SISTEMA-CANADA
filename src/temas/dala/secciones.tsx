@@ -83,7 +83,9 @@ export function Garantia() {
       </div>
       <div className="da-texto">
         <p className="da-etq">Garantía de {VENTANA_DIAS} días</p>
-        <h2 className="da-h2">Si trabajas de verdad y no ves resultados, te devolvemos tu dinero.</h2>
+        <h2 className="da-h2">
+          Si trabajas de verdad y no ves resultados, te devolvemos tu dinero.
+        </h2>
         <p className="da-cuerpo">
           No es una garantía de visa: nadie puede prometerla. Para pedirla, el sistema debe mostrar
           que completaste tu perfil y tu mapa, que trabajaste al menos {DIAS_ACTIVOS_MIN} de los{' '}

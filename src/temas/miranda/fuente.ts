@@ -1,4 +1,4 @@
-import { Bodoni_Moda, Playfair_Display, Pirata_One, Source_Serif_4 } from 'next/font/google'
+import { Bodoni_Moda, Pirata_One, Playfair_Display, Source_Serif_4 } from 'next/font/google'
 
 /** Titulares y banners: Bodoni Moda extranegra, el sustituto libre de la tipografía del diseño. */
 export const bodoni = Bodoni_Moda({

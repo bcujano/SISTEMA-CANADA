@@ -1,4 +1,4 @@
-const COLORES = ['#8052ff', '#ffb829', '#15846e', '#e0409a', '#3d7bff']
+const COLORES: string[] = ['#8052ff', '#ffb829', '#15846e', '#e0409a', '#3d7bff']
 
 /** Pseudoaleatorio con semilla: mismo resultado en servidor y cliente. */
 function azar(semilla: number) {
@@ -23,7 +23,15 @@ export function Ambiente() {
   return (
     <svg className="da-ambiente" aria-hidden="true" focusable="false">
       {items.map((t) => (
-        <svg key={t.i} x={`${t.x}%`} y={`${t.y}%`} width={t.s} height={t.s} viewBox="-6 -6 12 12">
+        <svg
+          key={t.i}
+          aria-hidden="true"
+          x={`${t.x}%`}
+          y={`${t.y}%`}
+          width={t.s}
+          height={t.s}
+          viewBox="-6 -6 12 12"
+        >
           <polygon
             points="0,-5 4.3,3.5 -4.3,3.5"
             transform={`rotate(${t.g})`}
@@ -38,7 +46,13 @@ export function Ambiente() {
 }
 
 /** Visual de sección: un racimo de triángulos de contorno siguiendo una forma, sin cajas ni bordes. */
-export function Constelacion({ forma, semilla }: { forma: 'anillo' | 'camino' | 'rayos'; semilla: number }) {
+export function Constelacion({
+  forma,
+  semilla,
+}: {
+  forma: 'anillo' | 'camino' | 'rayos'
+  semilla: number
+}) {
   const r = azar(semilla * 97)
   const n = 90
   const pts = Array.from({ length: n }, (_, i) => {

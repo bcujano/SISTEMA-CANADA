@@ -15,18 +15,37 @@ function Marco({ children, titulo }: { children: React.ReactNode; titulo: string
 }
 
 const rayas = (x: number, y: number, w: number, h: number, paso = 6) =>
-  Array.from({ length: Math.floor(h / paso) }, (_, i) => (
-    <line key={i} x1={x} x2={x + w} y1={y + i * paso} y2={y + i * paso} />
+  Array.from({ length: Math.floor(h / paso) }, (_, i) => i * paso).map((d) => (
+    <line key={d} x1={x} x2={x + w} y1={y + d} y2={y + d} />
   ))
 
 export function Maleta() {
   return (
     <Marco titulo="Grabado de una maleta de viaje">
       <path d="M118 62v-14h64v14" fill="none" stroke={TINTA} strokeWidth="6" />
-      <rect x="60" y="62" width="180" height="116" rx="6" fill={HUESO} stroke={TINTA} strokeWidth="3" />
-      <g stroke={TINTA} strokeWidth="1">{rayas(66, 68, 168, 104, 5)}</g>
+      <rect
+        x="60"
+        y="62"
+        width="180"
+        height="116"
+        rx="6"
+        fill={HUESO}
+        stroke={TINTA}
+        strokeWidth="3"
+      />
+      <g stroke={TINTA} strokeWidth="1">
+        {rayas(66, 68, 168, 104, 5)}
+      </g>
       <rect x="60" y="106" width="180" height="14" fill={TINTA} />
-      <rect x="138" y="100" width="24" height="26" fill={PERGAMINO} stroke={TINTA} strokeWidth="2" />
+      <rect
+        x="138"
+        y="100"
+        width="24"
+        height="26"
+        fill={PERGAMINO}
+        stroke={TINTA}
+        strokeWidth="2"
+      />
       <path d="M76 178v14M224 178v14" stroke={TINTA} strokeWidth="5" />
       <circle cx="84" cy="144" r="14" fill={PERGAMINO} stroke={TINTA} strokeWidth="2" />
       <path d="M84 134l3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8z" fill={CARBON} />
@@ -44,8 +63,12 @@ export function Mapa() {
         strokeWidth="3"
       />
       <path d="M100 56v94M154 72v94M210 54v94" stroke={TINTA} strokeWidth="1.5" />
-      <g stroke={CARBON} strokeWidth="1">{rayas(44, 80, 52, 60, 5)}</g>
-      <g stroke={CARBON} strokeWidth="1">{rayas(158, 100, 48, 50, 5)}</g>
+      <g stroke={CARBON} strokeWidth="1">
+        {rayas(44, 80, 52, 60, 5)}
+      </g>
+      <g stroke={CARBON} strokeWidth="1">
+        {rayas(158, 100, 48, 50, 5)}
+      </g>
       <path
         d="M60 140C90 100 120 150 150 110s60-30 92-50"
         fill="none"
@@ -73,7 +96,12 @@ export function Tren() {
       <rect x="192" y="76" width="44" height="68" fill={TINTA} />
       <rect x="200" y="86" width="28" height="22" fill={PERGAMINO} />
       <rect x="72" y="52" width="14" height="42" fill={TINTA} />
-      <path d="M76 44c-8-10 6-16 0-26M88 40c-8-10 6-16 0-26" fill="none" stroke={CARBON} strokeWidth="3" />
+      <path
+        d="M76 44c-8-10 6-16 0-26M88 40c-8-10 6-16 0-26"
+        fill="none"
+        stroke={CARBON}
+        strokeWidth="3"
+      />
       {[84, 130, 176, 220].map((x) => (
         <circle key={x} cx={x} cy="146" r="12" fill={PERGAMINO} stroke={TINTA} strokeWidth="4" />
       ))}
@@ -92,7 +120,11 @@ export function Arce() {
         strokeWidth="3"
         strokeLinejoin="round"
       />
-      <path d="M150 168V70M150 120l-38-24M150 120l38-24M150 140l-30-8M150 140l30-8" stroke={TINTA} strokeWidth="1.5" />
+      <path
+        d="M150 168V70M150 120l-38-24M150 120l38-24M150 140l-30-8M150 140l30-8"
+        stroke={TINTA}
+        strokeWidth="1.5"
+      />
     </Marco>
   )
 }
@@ -103,13 +135,33 @@ export function Aviso() {
       <rect x="60" y="40" width="180" height="140" fill={HUESO} stroke={TINTA} strokeWidth="3" />
       {[0, 1, 2].map((i) => (
         <g key={i}>
-          <rect x={74 + i * 54} y="56" width="44" height="52" fill={PERGAMINO} stroke={TINTA} strokeWidth="1.5" />
-          <g stroke={TINTA} strokeWidth="1.5">{rayas(80 + i * 54, 64, 32, 36, 6)}</g>
+          <rect
+            x={74 + i * 54}
+            y="56"
+            width="44"
+            height="52"
+            fill={PERGAMINO}
+            stroke={TINTA}
+            strokeWidth="1.5"
+          />
+          <g stroke={TINTA} strokeWidth="1.5">
+            {rayas(80 + i * 54, 64, 32, 36, 6)}
+          </g>
           <circle cx={96 + i * 54} cy="56" r="3" fill={TINTA} />
         </g>
       ))}
-      <rect x="74" y="122" width="152" height="46" fill={PERGAMINO} stroke={TINTA} strokeWidth="1.5" />
-      <g stroke={TINTA} strokeWidth="1.5">{rayas(82, 130, 136, 30, 7)}</g>
+      <rect
+        x="74"
+        y="122"
+        width="152"
+        height="46"
+        fill={PERGAMINO}
+        stroke={TINTA}
+        strokeWidth="1.5"
+      />
+      <g stroke={TINTA} strokeWidth="1.5">
+        {rayas(82, 130, 136, 30, 7)}
+      </g>
     </Marco>
   )
 }

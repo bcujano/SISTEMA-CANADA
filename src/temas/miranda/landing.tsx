@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { MARCA } from '@/lib/marca'
 import type { DatosLanding } from '../tipos'
 import { bodoni, gotica, playfair, serif } from './fuente'
-import { Arce, Estrella, Mapa, Maleta, Tren } from './ilustraciones'
+import { Arce, Estrella, Maleta, Mapa, Tren } from './ilustraciones'
 import './miranda.css'
 import { Garantia, Planes, Preguntas, Proyectos, Rondas, Sello, Ventaja } from './secciones'
 
