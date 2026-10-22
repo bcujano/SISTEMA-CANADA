@@ -1,0 +1,329 @@
+/* Diseño «Flying Papers»: cartulina riso, plano, sin sombras ni degradados. Todo cuelga de .papeles. */
+.papeles {
+  --dusk: #8584bd;
+  --hivis: #f4ed36;
+  --buttery: #f9cc73;
+  --lilac: #61609a;
+  --bub: #f8c1ba;
+  --mat: #b5c995;
+  --mag: #ac4f98;
+  --fire: #c94245;
+  --bone: #f9f5f2;
+  --ink: #1a1a1a;
+  background: var(--dusk);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: clip;
+  font-family: var(--fuente-mono-papeles), "Space Mono", monospace;
+  font-size: 12px;
+  line-height: 1;
+}
+.papeles *,
+.papeles *::before,
+.papeles *::after {
+  box-sizing: border-box;
+}
+.papeles a {
+  color: inherit;
+}
+.papeles .pa-y {
+  color: var(--hivis);
+}
+.papeles .pa-b {
+  color: var(--buttery);
+}
+.papeles .pa-mono {
+  font-family: var(--fuente-mono-papeles), "Space Mono", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+.papeles .pa-wordmark {
+  font:
+    400 30px / 1 var(--fuente-anton),
+    "Anton",
+    Impact,
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--hivis);
+  text-align: center;
+  margin: 0;
+  padding: 22px 16px 0;
+}
+.papeles .pa-titular,
+.papeles .pa-h2 {
+  font-family: var(--fuente-anton), "Anton", Impact, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.papeles .pa-titular {
+  font-size: clamp(84px, 21vw, 341px);
+  line-height: 0.82;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+.papeles .pa-titular span {
+  display: block;
+  white-space: nowrap;
+}
+.papeles .pa-chico {
+  font-size: clamp(64px, 14vw, 184px);
+  align-items: center;
+  text-align: center;
+}
+.papeles .pa-h2 {
+  font-size: clamp(72px, 13vw, 184px);
+  line-height: 0.85;
+  margin-bottom: 40px;
+}
+.papeles .pa-h3 {
+  font:
+    400 28px / 0.9 var(--fuente-anton),
+    "Anton",
+    Impact,
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 12px 0;
+}
+.papeles .pa-hero {
+  min-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 40px;
+  position: relative;
+}
+.papeles .pa-hero-cuerpo {
+  position: relative;
+  margin-top: auto;
+  padding-top: 140px;
+}
+.papeles .pa-hero-cuerpo .pa-titular {
+  transform: translateX(-1.5vw);
+}
+.papeles .pa-mascota {
+  position: absolute;
+  width: clamp(110px, 17vw, 260px);
+  right: 8vw;
+  top: 0;
+  z-index: 0;
+  transform-origin: 50% 100%;
+  animation: pa-asoma 3.4s ease-in-out infinite;
+}
+.papeles .pa-avion {
+  position: absolute;
+  width: clamp(48px, 7vw, 110px);
+  left: 6vw;
+  top: 30px;
+  animation: pa-vuelo 9s ease-in-out infinite;
+}
+.papeles .pa-hero-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 40px 24px 0;
+  position: relative;
+  z-index: 2;
+}
+.papeles .pa-sub {
+  max-width: 440px;
+  background: var(--lilac);
+  padding: 17px;
+  border-radius: 6px;
+  color: var(--bone);
+}
+.papeles .pa-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+.papeles .pa-boton {
+  font-family: var(--fuente-dm-papeles), "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding: 16px 28px;
+  border-radius: 100px;
+  text-decoration: none;
+  display: inline-block;
+  border: 3px solid transparent;
+  transition: transform 0.15s;
+}
+.papeles .pa-boton:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+.papeles .pa-crema {
+  background: var(--bone);
+  color: #000;
+  border-color: var(--bone);
+}
+.papeles .pa-contorno {
+  background: transparent;
+  color: var(--hivis);
+  border-color: var(--hivis);
+}
+.papeles .pa-enlace {
+  color: var(--bone);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.papeles .pa-boton:focus-visible,
+.papeles .pa-enlace:focus-visible,
+.papeles summary:focus-visible {
+  outline: 3px solid var(--hivis);
+  outline-offset: 3px;
+}
+.papeles .pa-seccion {
+  padding: 96px 24px;
+}
+.papeles .pa-intro {
+  color: var(--bone);
+  max-width: 560px;
+  margin-bottom: 40px;
+}
+.papeles .pa-confeti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
+}
+.papeles .pa-carta {
+  flex: 1 1 260px;
+  max-width: 380px;
+  padding: 17px;
+  border-radius: 6px;
+  border: 2px solid #000;
+  color: var(--ink);
+  transform: rotate(var(--giro, 0deg));
+}
+.papeles .pa-bub {
+  background: var(--bub);
+}
+.papeles .pa-mat {
+  background: var(--mat);
+}
+.papeles .pa-bon {
+  background: var(--bone);
+}
+.papeles .pa-mag {
+  background: var(--mag);
+  color: var(--bone);
+}
+.papeles .pa-etiqueta {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.papeles .pa-cifra {
+  font:
+    400 64px / 0.85 var(--fuente-anton),
+    "Anton",
+    Impact,
+    sans-serif;
+  letter-spacing: 0.02em;
+  margin: 8px 0 12px;
+  word-break: break-word;
+}
+.papeles .pa-bloque {
+  background: var(--lilac);
+  border-radius: 6px;
+  padding: 17px;
+  margin-top: 40px;
+  color: var(--bone);
+}
+.papeles .pa-bloque .pa-etiqueta {
+  color: var(--hivis);
+}
+.papeles .pa-rondas,
+.papeles .pa-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.papeles .pa-ronda {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 2px solid var(--dusk);
+}
+.papeles .pa-ronda:last-child {
+  border-bottom: 0;
+}
+.papeles .pa-corte {
+  font:
+    400 56px / 0.85 var(--fuente-anton),
+    "Anton",
+    Impact,
+    sans-serif;
+  color: var(--buttery);
+}
+.papeles .pa-lista li {
+  padding: 8px 0 8px 18px;
+  position: relative;
+}
+.papeles .pa-lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid currentColor;
+  border-radius: 100px;
+}
+.papeles .pa-fuente {
+  color: var(--bone);
+  margin-top: 24px;
+}
+.papeles .pa-det {
+  border-bottom: 2px solid var(--dusk);
+  padding: 16px 0;
+}
+.papeles .pa-det:last-child {
+  border-bottom: 0;
+}
+.papeles .pa-resumen {
+  cursor: pointer;
+  font:
+    400 24px / 1 var(--fuente-anton),
+    "Anton",
+    Impact,
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--buttery);
+}
+.papeles .pa-det p {
+  margin-top: 12px;
+}
+.papeles .pa-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+.papeles .pa-pie {
+  background: #375027;
+  color: var(--bone);
+  padding: 40px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+.papeles .pa-pie a {
+  color: var(--bone);
+}

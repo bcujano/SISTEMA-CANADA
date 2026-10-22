@@ -1,0 +1,104 @@
+/* Secciones */
+.shadcn .seccion {
+  padding-top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.shadcn .fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.shadcn .lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.shadcn .lista li::before {
+  content: "— ";
+  color: var(--medio);
+}
+.shadcn .seccion .btn {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+.shadcn .faq {
+  gap: 0;
+  padding: 8px 20px;
+}
+.shadcn .faq details {
+  padding: 14px 0;
+  border-top: 1px solid var(--linea);
+}
+.shadcn .faq details:first-child {
+  border-top: 0;
+}
+.shadcn summary {
+  cursor: pointer;
+  font-weight: 500;
+  list-style: none;
+}
+.shadcn summary::-webkit-details-marker {
+  display: none;
+}
+.shadcn .faq details p {
+  margin-top: 8px;
+}
+.shadcn .cierre {
+  padding-top: 80px;
+  padding-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.shadcn .pie {
+  background: var(--alt);
+  border-top: 1px solid var(--linea);
+  padding: 32px 0;
+  color: var(--medio);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+.shadcn .pie a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .shadcn .tres,
+  .shadcn .dos,
+  .shadcn .bento {
+    grid-template-columns: 1fr;
+  }
+  .shadcn .lateral {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .shadcn h1 {
+    font-size: 36px;
+  }
+  .shadcn h2 {
+    font-size: 28px;
+  }
+  .shadcn .heroe {
+    padding-top: 48px;
+  }
+  .shadcn .cab-nav a:not(.btn) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shadcn * {
+    transition: none;
+    animation: none;
+  }
+}

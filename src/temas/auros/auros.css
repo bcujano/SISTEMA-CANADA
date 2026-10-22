@@ -1,0 +1,540 @@
+.auros {
+  --abismo: #012624;
+  --hondo: #011d1c;
+  --kelp: #003734;
+  --plata: #bbc7c6;
+  --bruma: #edfffe;
+  --lavanda: #fde9ff;
+  --linea: rgba(237, 255, 254, 0.14);
+  background: var(--abismo);
+  color: var(--plata);
+  font-family: var(--fuente-auros), "DM Sans", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: clip;
+  position: relative;
+}
+.auros *,
+.auros *::before,
+.auros *::after {
+  box-sizing: border-box;
+}
+.auros a {
+  color: inherit;
+  text-decoration: none;
+}
+.auros p,
+.auros h1,
+.auros h2,
+.auros h3,
+.auros ul {
+  margin: 0;
+  padding: 0;
+}
+.auros ul {
+  list-style: none;
+}
+
+/* Tipografía */
+.auros .a-display {
+  color: #fff;
+  font-weight: 500;
+  font-size: clamp(40px, 7vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.auros .a-display-med {
+  font-size: clamp(36px, 5vw, 61px);
+}
+.auros .a-h2 {
+  color: #fff;
+  font-weight: 500;
+  font-size: clamp(32px, 4.2vw, 61px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  max-width: 18ch;
+}
+.auros .a-h3 {
+  color: #fff;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.auros .a-etiqueta {
+  color: var(--bruma);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.auros .a-etiqueta-chica {
+  color: var(--bruma);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.auros .a-realce {
+  color: var(--bruma);
+  font-weight: 500;
+}
+.auros .a-nota {
+  font-size: 14px;
+  color: var(--plata);
+}
+.auros .a-sub {
+  font-size: 18px;
+  max-width: 56ch;
+  margin-inline: auto;
+}
+.auros .a-izq {
+  margin-inline: 0;
+}
+.auros .a-cifra {
+  color: var(--lavanda);
+  font-weight: 500;
+  font-size: clamp(56px, 8vw, 86px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.auros .a-cifra-med {
+  font-size: clamp(36px, 4vw, 48px);
+}
+.auros .a-cinetico {
+  color: var(--kelp);
+  font-weight: 500;
+  font-size: clamp(86px, 20.5vw, 295px);
+  line-height: 0.9;
+  letter-spacing: -0.046em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  user-select: none;
+}
+.auros .a-cinetico span {
+  display: inline-block;
+  animation: a-deriva 22s ease-in-out infinite alternate;
+}
+@keyframes a-deriva {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-6%);
+  }
+}
+
+/* Botones */
+.auros .a-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  padding: 22px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  border: 1px solid transparent;
+  transition: opacity 0.2s;
+}
+.auros .a-boton:hover {
+  opacity: 0.85;
+}
+.auros .a-boton-aurora {
+  color: #222;
+  background: linear-gradient(90deg, #cbfffc 0%, #edfffe 26%, #fffdfa 48%, #fad1ff 89%);
+}
+.auros .a-boton-kelp {
+  background: var(--kelp);
+  color: var(--bruma);
+}
+.auros .a-boton-borde {
+  border-color: rgba(237, 255, 254, 0.35);
+  color: var(--bruma);
+}
+.auros .a-boton-chico {
+  padding: 14px 20px;
+  font-size: 12px;
+}
+.auros .a-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 40px;
+}
+.auros a:focus-visible,
+.auros summary:focus-visible {
+  outline: 2px solid var(--bruma);
+  outline-offset: 3px;
+}
+
+/* Héroe */
+.auros .a-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 80px;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.auros .a-esfera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.auros .a-orbe {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  z-index: -2;
+  animation: a-flota 14s ease-in-out infinite alternate;
+}
+.auros .a-orbe-1 {
+  width: 520px;
+  height: 520px;
+  left: -140px;
+  top: 8%;
+  background: #00b5a6;
+  opacity: 0.35;
+}
+.auros .a-orbe-2 {
+  width: 440px;
+  height: 440px;
+  right: -120px;
+  bottom: 6%;
+  background: #7be8e0;
+  opacity: 0.22;
+  animation-delay: -5s;
+}
+.auros .a-orbe-3 {
+  width: 300px;
+  height: 300px;
+  right: 22%;
+  top: 4%;
+  background: #fad1ff;
+  opacity: 0.14;
+  animation-delay: -9s;
+}
+@keyframes a-flota {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(40px, -50px) scale(1.12);
+  }
+}
+.auros .a-hero-centro {
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.auros .a-hero-centro .a-botones {
+  margin-top: 16px;
+}
+
+/* Nav */
+.auros .a-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.auros .a-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.auros .a-logo-arce {
+  width: 20px;
+  height: 20px;
+  color: var(--bruma);
+}
+.auros .a-nav-enlaces {
+  display: flex;
+  gap: 36px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bruma);
+}
+.auros .a-nav-enlaces a:hover {
+  color: #fff;
+}
+
+/* Secciones */
+.auros .a-seccion {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 100px 68px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.auros .a-seccion > .a-cinetico {
+  margin-inline: -68px;
+  padding-inline: 68px;
+}
+.auros .a-explora {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 68px;
+  align-items: start;
+}
+.auros .a-vias {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.auros .a-via {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 36px 48px;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  background: transparent;
+}
+.auros .a-flecha {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: rgba(3, 81, 75, 0.5);
+  color: var(--bruma);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+.auros .a-molecula {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  padding: 36px;
+}
+.auros .a-diagrama {
+  width: 100%;
+  height: auto;
+}
+.auros .a-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 68px;
+}
+.auros .a-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.auros .a-tarjeta {
+  background: var(--kelp);
+  border-radius: 16px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.auros .a-rondas ul {
+  display: flex;
+  flex-direction: column;
+}
+.auros .a-rondas li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--linea);
+}
+.auros .a-rondas li:first-child {
+  border-top: 0;
+}
+.auros .a-fuente {
+  margin-top: -8px;
+}
+.auros .a-tres,
+.auros .a-dos {
+  display: grid;
+  gap: 68px;
+  grid-template-columns: repeat(3, 1fr);
+}
+.auros .a-dos {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+.auros .a-ventajas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.auros .a-ventajas li {
+  color: var(--bruma);
+  font-size: 18px;
+}
+.auros .a-plan .a-boton {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.auros .a-plan-sel {
+  outline: 1px solid rgba(237, 255, 254, 0.4);
+}
+.auros .a-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 20px;
+}
+.auros .a-lista li {
+  padding-left: 18px;
+  position: relative;
+}
+.auros .a-lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bruma);
+}
+.auros .a-hundido {
+  background: var(--hondo);
+  border-radius: 16px;
+  padding: 64px;
+}
+.auros .a-garantia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 68px;
+}
+.auros .a-garantia > div {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+}
+.auros .a-preguntas {
+  border-top: 1px solid var(--linea);
+}
+.auros .a-preguntas details {
+  border-bottom: 1px solid var(--linea);
+  padding: 24px 0;
+}
+.auros .a-preguntas summary {
+  cursor: pointer;
+  list-style: none;
+  color: #fff;
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.auros .a-preguntas summary::-webkit-details-marker {
+  display: none;
+}
+.auros .a-preguntas details p {
+  margin-top: 12px;
+  max-width: 70ch;
+}
+.auros .a-cierre {
+  align-items: center;
+  text-align: center;
+  padding-bottom: 100px;
+}
+.auros .a-cierre .a-display {
+  max-width: 18ch;
+}
+
+/* Pie */
+.auros .a-pie {
+  background: var(--hondo);
+  padding: 120px 68px;
+}
+.auros .a-pie-int {
+  max-width: 1304px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.auros .a-pie-enlaces {
+  display: flex;
+  gap: 28px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bruma);
+}
+
+@media (max-width: 1000px) {
+  .auros .a-nav {
+    padding: 20px 24px;
+  }
+  .auros .a-nav-enlaces {
+    display: none;
+  }
+  .auros .a-seccion {
+    padding: 72px 24px 0;
+  }
+  .auros .a-seccion > .a-cinetico {
+    margin-inline: -24px;
+    padding-inline: 24px;
+  }
+  .auros .a-explora,
+  .auros .a-garantia,
+  .auros .a-ventajas,
+  .auros .a-dos,
+  .auros .a-tres,
+  .auros .a-stats {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .auros .a-via {
+    padding: 28px 24px;
+  }
+  .auros .a-hundido {
+    padding: 32px 24px;
+  }
+  .auros .a-pie {
+    padding: 72px 24px;
+  }
+  .auros .a-boton {
+    padding: 20px 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auros .a-orbe,
+  .auros .a-cinetico span {
+    animation: none;
+  }
+}

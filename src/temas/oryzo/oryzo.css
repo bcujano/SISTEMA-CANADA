@@ -1,0 +1,421 @@
+.oryzo {
+  --nogal: #100904;
+  --crema: #ffedd7;
+  --corteza: #382416;
+  --corcho: #40372e;
+  --madera: #6c5f51;
+  --brasa: #dc5000;
+  background: var(--nogal);
+  color: var(--crema);
+  font-family: var(--fuente-oryzo), "Inter", system-ui, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: normal;
+  min-height: 100vh;
+  overflow-x: clip;
+  position: relative;
+}
+.oryzo *,
+.oryzo *::before,
+.oryzo *::after {
+  box-sizing: border-box;
+  margin: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+.oryzo a {
+  color: inherit;
+  text-decoration: none;
+}
+.oryzo ul {
+  list-style: none;
+  padding: 0;
+}
+.oryzo hr {
+  border: 0;
+  border-top: 1px dashed var(--madera);
+  margin: 16px 0;
+}
+.oryzo html {
+  scroll-behavior: smooth;
+}
+
+.oryzo .oz-h1,
+.oryzo .oz-h2,
+.oryzo .oz-h3 {
+  font-weight: 500;
+  line-height: 0.9;
+}
+.oryzo .oz-h1 {
+  font-size: clamp(30px, 7vw, 51px);
+}
+.oryzo .oz-h2 {
+  font-size: clamp(28px, 6vw, 41px);
+}
+.oryzo .oz-h3 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.oryzo .oz-grande {
+  font-size: clamp(34px, 9vw, 51px);
+}
+.oryzo .oz-cuerpo {
+  text-transform: none;
+  font-weight: 400;
+  font-size: clamp(19px, 4.6vw, 29px);
+  line-height: 1.26;
+  text-align: left;
+}
+.oryzo .oz-cuerpo.oz-s {
+  font-size: clamp(17px, 4vw, 21px);
+}
+.oryzo .oz-etq {
+  font-size: 13px;
+  line-height: 1.3;
+}
+.oryzo .oz-num {
+  font-size: clamp(34px, 7vw, 51px);
+  line-height: 0.9;
+  margin: 14px 0 8px;
+}
+
+/* Navegación */
+.oryzo .oz-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+}
+.oryzo .oz-marca {
+  font-size: 14px;
+}
+.oryzo .oz-nav ul {
+  display: flex;
+  gap: clamp(10px, 3vw, 32px);
+}
+.oryzo .oz-nav li a {
+  font-size: 13px;
+  padding-bottom: 3px;
+  border-bottom: 1px dashed transparent;
+}
+.oryzo .oz-nav li a.activo {
+  border-bottom-color: var(--crema);
+}
+.oryzo .oz-vertical {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  z-index: 20;
+  font-size: 12px;
+  white-space: nowrap;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: center;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .oryzo .oz-marca {
+    display: none;
+  }
+  .oryzo .oz-nav {
+    padding: 14px 16px;
+  }
+}
+
+/* Héroe */
+.oryzo .oz-heroe {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 84px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.oryzo .mesa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.oryzo .oz-wordmark {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(56px, 17vw, 260px);
+  line-height: 0.9;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.oryzo .oz-tarjeta {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+  padding: 22px;
+  border-radius: 12px;
+  background: rgba(16, 9, 4, 0.72);
+  margin-top: 32px;
+}
+.oryzo .oz-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.oryzo .oz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 14px;
+  border: 1px solid transparent;
+  transition: opacity 0.2s;
+}
+.oryzo .oz-btn:hover {
+  opacity: 0.8;
+}
+.oryzo .oz-btn:focus-visible,
+.oryzo summary:focus-visible,
+.oryzo a:focus-visible {
+  outline: 2px dashed var(--crema);
+  outline-offset: 3px;
+}
+.oryzo .oz-lleno {
+  background: var(--corteza);
+  border-radius: 36px;
+}
+.oryzo .oz-contorno {
+  border-color: var(--crema);
+  border-radius: 22.5px;
+  background: transparent;
+}
+.oryzo .oz-video {
+  position: absolute;
+  z-index: 1;
+  right: 24px;
+  bottom: 24px;
+  width: 190px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(16, 9, 4, 0.72);
+}
+.oryzo .oz-video-hoja {
+  display: block;
+  height: 100px;
+  position: relative;
+  overflow: hidden;
+}
+.oryzo .oz-video-hoja .hoja {
+  width: 90px;
+  height: 90px;
+  margin: 5px auto;
+}
+.oryzo .oz-video-t {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  border-top: 1px dashed var(--madera);
+}
+.oryzo .oz-play {
+  width: 0;
+  height: 0;
+  border-left: 9px solid var(--crema);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+@media (max-width: 760px) {
+  .oryzo .oz-video {
+    display: none;
+  }
+  .oryzo .oz-tarjeta {
+    max-width: none;
+    padding: 18px;
+  }
+}
+
+/* Secciones */
+.oryzo .oz-seccion {
+  padding: 96px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  border-top: 1px dashed var(--corcho);
+}
+.oryzo .oz-seccion > .oz-h2 {
+  margin-bottom: 32px;
+}
+.oryzo .oz-cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  margin: 28px 0;
+}
+.oryzo .oz-rondas li {
+  display: grid;
+  grid-template-columns: 1.4fr 2fr auto;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px dashed var(--corcho);
+  font-size: 14px;
+  align-items: baseline;
+}
+.oryzo .oz-corte {
+  font-size: 28px;
+}
+.oryzo .oz-fuente {
+  margin-top: 20px;
+  color: var(--crema);
+}
+@media (max-width: 640px) {
+  .oryzo .oz-rondas li {
+    grid-template-columns: 1fr auto;
+  }
+  .oryzo .oz-rondas li span:nth-child(2) {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+.oryzo .oz-vacio {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 420px) 1fr;
+  align-items: center;
+  gap: clamp(20px, 4vw, 60px);
+  padding: 80px 32px;
+  border-top: 1px dashed var(--corcho);
+  background: var(--nogal);
+}
+.oryzo .oz-vacio .oz-cuerpo {
+  max-width: 460px;
+}
+@media (max-width: 860px) {
+  .oryzo .oz-vacio {
+    grid-template-columns: 1fr;
+    padding: 96px 24px;
+    text-align: left;
+  }
+  .oryzo .oz-vacio .hoja {
+    order: -1;
+    margin: 0 auto;
+  }
+}
+
+.oryzo .oz-lista li {
+  padding: 20px 0;
+  border-top: 1px dashed var(--corcho);
+  max-width: 900px;
+}
+.oryzo .oz-planes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.oryzo .oz-plan {
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px dashed var(--madera);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+.oryzo .oz-puntos {
+  margin: 14px 0 20px;
+  display: grid;
+  gap: 8px;
+}
+.oryzo .oz-puntos li {
+  padding-left: 14px;
+  border-left: 1px dashed var(--madera);
+}
+.oryzo .oz-seccion > .oz-btn {
+  margin-top: 12px;
+}
+.oryzo .oz-faq details {
+  border-top: 1px dashed var(--corcho);
+  padding: 18px 0;
+  max-width: 900px;
+}
+.oryzo .oz-faq summary {
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1.1;
+}
+.oryzo .oz-faq details p {
+  margin-top: 12px;
+}
+.oryzo .oz-cierre {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.oryzo .oz-pie {
+  padding: 32px 24px 48px;
+  border-top: 1px dashed var(--corcho);
+  display: grid;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.oryzo .oz-pie a {
+  border-bottom: 1px dashed var(--madera);
+}
+.oryzo .oz-pie a.oz-credito {
+  color: var(--brasa);
+  border-bottom-color: var(--brasa);
+}
+
+/* Hoja 3D */
+.oryzo .hoja {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 1;
+  perspective: 900px;
+  justify-self: center;
+}
+.oryzo .hoja-luz {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 80% 15%, rgba(255, 190, 120, 0.28), transparent 55%);
+}
+.oryzo .hoja-giro {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: oz-giro 24s linear infinite;
+}
+.oryzo .hoja-capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(calc(var(--i) * 3px - 13px));
+  overflow: visible;
+}
+@keyframes oz-giro {
+  from {
+    transform: rotateX(-14deg) rotateY(0);
+  }
+  to {
+    transform: rotateX(-14deg) rotateY(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oryzo .hoja-giro {
+    animation: none;
+    transform: rotateX(-14deg) rotateY(-24deg);
+  }
+  .oryzo * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
