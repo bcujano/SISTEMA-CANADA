@@ -94,6 +94,29 @@ export const TRATADOS: Via[] = [
       ),
   },
   {
+    id: 'tlc-ecuador',
+    nombre: 'Tratado Canadá-Ecuador',
+    grupo: 'tratado',
+    estado: 'pausada',
+    resumen:
+      'Firmado el 2026-07-24 en Ottawa; entra en vigor cuando ambos países terminen la ratificación, sin fecha anunciada. No se ha confirmado que incluya un capítulo de entrada temporal de profesionales.',
+    requisitos: [],
+    falla: 'Aún no está vigente: hoy no da ningún permiso.',
+    valida: 'Abogado o RCIC, cuando entre en vigor',
+    fuente: {
+      url: 'https://www.canada.ca/en/global-affairs/news/2026/07/canada-and-ecuador-sign-a-free-trade-agreement.html',
+      fecha: F,
+      verificacion: 'oficial',
+    },
+    evaluar: (e) =>
+      tieneNac(e, 'ec')
+        ? noHoy(
+            'Eres ecuatoriano: el tratado está firmado pero todavía no vigente.',
+            'Que entre en vigor; mientras, una oferta con LMIA o una provincia.',
+          )
+        : noHoy('Es para ecuatorianos.', '—'),
+  },
+  {
     id: 'ceta',
     nombre: 'CETA (Unión Europea)',
     grupo: 'tratado',
