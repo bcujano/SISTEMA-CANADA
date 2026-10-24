@@ -1,0 +1,91 @@
+# Estudio y puentes (permiso de estudio, PGWP, de estudiante a residente, credenciales)
+
+Investigado el 2026-10-24. Etiquetas: [OFICIAL] = página gubernamental que se abrió y leyó; [PRENSA/ANÁLISIS] = noticia, despacho o blog;
+[NO VERIFICADO] = no se pudo confirmar. Varias páginas de canada.ca (p. ej. «who-can-apply» del PGWP) dieron 404 al leerlas: lo que dependa
+de ellas queda marcado. Antes de usar cualquier cifra en cálculos, un humano debe re-verificarla en canada.ca (regla del proyecto).
+
+## 1. Resumen (10 líneas)
+1. Tope nacional 2026: hasta **408 000** permisos de estudio (155 000 llegadas nuevas + 253 000 extensiones), 7 % menos que 2025 (437 000) [OFICIAL].
+2. Solo **180 000** permisos salen de la bolsa que exige carta de atestación provincial (PAL/TAL); hay 309 670 espacios de solicitud repartidos por provincia [OFICIAL].
+3. Desde el **1-ene-2026** maestría y doctorado en institución pública designada (DLI) **ya no necesitan PAL/TAL** (meta 49 000), pero siguen contando en los 408 000 [OFICIAL].
+4. La prueba de fondos subió: **23 448 CAD** (una persona, fuera de Quebec) para solicitudes desde el 1-sep-2026; antes 22 895 [PRENSA/ANÁLISIS, a confirmar en canada.ca]. Quebec: 24 617 CAD [PRENSA/ANÁLISIS].
+5. El Student Direct Stream (SDS) fue cerrado por IRCC en noviembre de 2024 (no hay vía rápida para Latinoamérica) [NO VERIFICADO en fuente oficial en esta sesión; la búsqueda no lo devolvió].
+6. PGWP: lista de campos de estudio **congelada todo 2026** (1 107 códigos CIP); idioma obligatorio desde 1-nov-2024 (CLB 7 universidad / CLB 5 resto) [OFICIAL parcial + PRENSA/ANÁLISIS].
+7. Ontario **cerró** la corriente de maestría (30-may-2026) y rediseñó el OINP (26-jun-2026): hoy casi todo exige oferta de empleo [OFICIAL + PRENSA/ANÁLISIS]. Manitoba reestructuró su vía de educación (jun-2026) [PRENSA/ANÁLISIS].
+8. Express Entry 2026: sorteos por categoría dominados por **francés** (~72 % de las invitaciones del primer semestre, cortes 393-419 CRS); CEC cerró entre 507 y 523 todo el año [PRENSA/ANÁLISIS].
+9. Aprobación de permisos nuevos en el primer semestre de 2025: poco más de 30 % (51 % el año previo) [PRENSA/ANÁLISIS: ICEF]; llegadas reales primer semestre 2026: 22 405 vs. meta de 155 000 [PRENSA/ANÁLISIS: CP24].
+10. Estudiar ya no es una puerta fácil a la residencia: el camino realista es posgrado en institución pública, programa con empleo regulado o francés, con dinero y plan de estudio sólidos. Para perfiles sin dinero hay rutas indirectas (sección 2, filas «sin-dinero»).
+
+## 2. Tabla de vías
+| id | nombre | para quién | requisitos clave (literal de la fuente) | qué la hace fallar | quién valida | fuente y fecha |
+|---|---|---|---|---|---|---|
+| estudio-permiso-con-pal | Permiso de estudio con PAL/TAL | Quien tiene carta de aceptación de un DLI y dinero | «up to 408,000 study permits» en 2026; 309 670 espacios PAL/TAL; la carta depende de la asignación provincial de cada DLI | Sin carta (cupos agotados), falta de fondos, plan de estudio débil, duda de que salga de Canadá | RCIC o abogado; la escuela (DLI) | https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/2026-provincial-territorial-allocations-under-international-student-cap.html · 2026-10-24 · [OFICIAL] |
+| estudio-posgrado-exento | Maestría/doctorado en DLI público (sin PAL/TAL) | Profesionales con licenciatura que quieren un posgrado | «As of January 1, 2026, master's and doctoral level students enrolled at a public designated learning institution (DLI) will not need…» PAL/TAL | Solo institución pública; lista de DLI elegibles «to be published later» [NO VERIFICADO si ya salió]; sigue la prueba de fondos y la intención de salir | RCIC; admisiones de la universidad | misma URL · 2026-10-24 · [OFICIAL] |
+| estudio-prueba-fondos | Prueba de fondos | Todos | 23 448 CAD vida (1 persona, fuera de Quebec) + matrícula + transporte, solicitudes desde 1-sep-2026 | Dinero «prestado» o recién depositado sin origen claro; no mostrar que seguirá disponible | RCIC | https://assist.applyboard.com/hc/en-us/articles/48505036826509 y propakistani.pk/2026/08/31/… · 2026-10-24 · [PRENSA/ANÁLISIS] (confirmar monto en canada.ca) |
+| estudio-sds-cerrado | Student Direct Stream | Ninguno hoy | Cerrado nov-2024 | No existe; no creer a quien lo ofrezca | RCIC | [NO VERIFICADO] |
+| estudio-fr-quebec | Estudio en francés/Quebec | Hispanohablantes que aprendan francés | Quebec exige CAQ aparte, fondos 24 617 CAD, 93 069 espacios PAL/TAL en 2026 | Rechazo del CAQ; reglas propias de Quebec cambian seguido | Abogado/RCIC con experiencia en Quebec | allocaciones (oficial) + fondos [PRENSA/ANÁLISIS] · 2026-10-24 |
+| pgwp-base | Permiso de trabajo posgraduación | Egresados de programa elegible de ≥8 meses | «Most PGWP applicants now need to give proof of language results» (desde 1-nov-2024); ≥8 meses; hasta 3 años si ≥2 años; solo un PGWP en la vida; vigencia limitada por el pasaporte | Escuela/programa fuera de la lista, idioma insuficiente (CLB 7 universidad / CLB 5 otros [PRENSA/ANÁLISIS]), solicitar tarde (plazo de 180 días [NO VERIFICADO en esta sesión]) | RCIC | https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html · 2026-10-24 · [OFICIAL] |
+| pgwp-campo-estudio | Lista de campos de estudio PGWP | Quien estudia certificado/diploma no universitario | Lista congelada en 2026: 1 107 CIP; título de licenciatura/maestría/doctorado exento; en jun-2025 se quitaron 178 y se añadieron 119, luego se repuso parte (4-jul-2025) | Elegir programa «de moda» que salga de la lista cuando se descongele | RCIC | https://www.cicnews.com/2026/01/ircc-freezes-list-of-pgwp-eligible-fields-of-study-for-2026-0167305.html · 2026-10-24 · [PRENSA/ANÁLISIS] (anuncio del 15-ene-2026; contraste con canada.ca pendiente) |
+| residencia-cec | Experience Class tras PGWP | Quien trabaja 12 meses calificados en Canadá | Cortes CEC 2026: 507-523; 15-oct-2026: 2 500 invitaciones, corte 519 | CRS bajo; trabajo no calificado (NOC); poca ventaja de edad | RCIC | https://www.cicnews.com/2026/04/third-express-entry-draw-of-april-0474123.html y búsquedas · 2026-10-24 · [PRENSA/ANÁLISIS] |
+| residencia-francés | Categoría francés en Express Entry | Quien alcance CLB 7 francés | Categoría francés: «at least 1 year of recent work experience in a targeted occupation or CLB 7 in French»; cortes 393-419 en 1.er semestre 2026; ~30 500 ITA | Nivel de francés demostrado con examen reconocido; reglas cambian cada año | RCIC | https://moving2canada.com/2026/07/french-draws-express-entry-first-half-2026/ · 2026-10-24 · [PRENSA/ANÁLISIS] |
+| residencia-pnp-ontario | OINP tras cierre de Maestría | Graduados en Ontario | Corriente de Maestría «closed as of May 30, 2026, as part of the OINP redesign»; nuevo Ontario Workforce Priority exige oferta de empleo (según prensa) | EOI cerrado a nuevos perfiles; sin oferta de empleo no hay camino | RCIC; sitio OINP | https://ontario.ca/page/oinp-masters-graduate-stream (ley 2026-07-27) · [OFICIAL]; rediseño 26-jun-2026 [PRENSA/ANÁLISIS: immigration.ca] |
+| residencia-pnp-otras | BC, Manitoba, Quebec PEQ | Graduados en esas provincias | Manitoba: ruta de empleo de graduados se está integrando a Skilled Worker (jun-2026); BC: reforma con nuevas corrientes para graduados [NO VERIFICADO el detalle]; PEQ: Quebec anunció reapertura el 2-jul-2026 [NO VERIFICADO] | Criterios que cambian por cupo y por provincia | Oficina provincial; RCIC | immigration.ca/manitoba-phases-out-standalone-graduate-immigration-route-in-major-mpnp-change/ · 2026-10-24 · [PRENSA/ANÁLISIS] |
+| oficios-redseal | Oficios y Red Seal | Quien tiene experiencia en un oficio | Programa de oficios elegible para PGWP; Express Entry tiene categoría de oficios; la categoría de cocineros (NOC 63200) fue retirada de la lista de oficios en 2026 [PRENSA/ANÁLISIS] | No verificado el proceso Red Seal y aprendiz en esta sesión | Provincia (autoridad de aprendizaje), RCIC | [NO VERIFICADO] |
+| beca-elap | ELAP (becas de movilidad) | Estudiante de pregrado/posgrado en universidad latinoamericana | Lo piden las instituciones canadienses; ciudadano de Caribe, Centroamérica, Sudamérica o México, matriculado a tiempo completo en su país; 4-6 meses; ejemplo McMaster: 8 600 CAD (un término) / 12 400 CAD (5-6 meses posgrado) | Es una estancia corta, no da vía a residencia por sí misma; ciclo 2026-27 cerró 31-mar-2026 | Oficina internacional de su universidad de origen | https://www.educanada.ca/scholarships-bourses/news-nouvelles/2026/2026-01-22.aspx?lang=eng · [OFICIAL] (no se abrió; datos vía búsqueda); https://global.mcmaster.ca/emerging-leaders-in-the-americas-program-elap/ · 2026-10-24 · [PRENSA/ANÁLISIS] |
+| credencial-eca | Evaluación de credenciales (ECA) | Quien vaya por Express Entry/FSW | Organismos designados: WES, ICAS, IQAS, CES, ICES; WES ~220 CAD; IQAS ~200 CAD, 12-16 semanas | Documentos no enviados directo por la universidad; plazos | RCIC | https://silaws.com/eca-educational-credential-assessment-canada-2026-en/ · 2026-10-24 · [PRENSA/ANÁLISIS] |
+| profesion-regulada | Profesión regulada (médicos, enfermería, ingeniería, docencia, abogacía) | Quien ejerce una profesión con colegio | Médicos: Medical Council of Canada; farmacia: PEBC [PRENSA/ANÁLISIS]. Enfermería (NNAS), ingeniería (Engineers Canada/colegios provinciales), docencia y abogacía (NCA): [NO VERIFICADO en esta sesión] | Reconocimiento lleva años y exámenes; trabajar sin licencia es ilegal en la profesión | Colegio profesional de la provincia | [NO VERIFICADO] |
+| curso-puente | Cursos puente | Profesionales extranjeros sin licencia | [NO VERIFICADO] | — | Provincia/colegio | [NO VERIFICADO] |
+| trabajo-mientras-estudia | Trabajo fuera del campus durante estudios | Estudiante con permiso que lo autorice | Límite de 24 horas por semana en periodo de clases (desde 8-nov-2024); tiempo completo en recesos programados | Excederse viola la condición del permiso; el tope de 180 días por año en recesos es [NO VERIFICADO] | RCIC | https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/updates/2025-terms-definitions-tr.html (boletín 5-nov-2025) · [OFICIAL, vía búsqueda]; cicnews.com/2026/05/off-campus-work-rules… · [PRENSA/ANÁLISIS] |
+| sin-dinero-posgrado-financiado | Posgrado con financiamiento universitario (ruta de bajo dinero) | Profesional con buen promedio e inglés/francés | Maestría de investigación o doctorado con asistencia/estipendio de la universidad; exenta de PAL/TAL si pública; aun así exige prueba de fondos, que el estipendio puede cubrir | Competencia académica; sin carta de supervisor no hay admisión | Universidad; RCIC | [PRENSA/ANÁLISIS] lógica derivada; estipendios [NO VERIFICADO] |
+| sin-dinero-francés-ELAP | Ruta de bajo dinero por francés o movilidad | Joven universitario | ELAP (arriba) + francés para categoría francés | Competencia por plaza; ELAP solo desde universidad de origen | Oficina internacional | véase filas anteriores |
+
+## 3. Casos reales y antecedentes
+| # | Hecho | Resultado | Lección | Enlace |
+|---|---|---|---|---|
+| 1 | Federal Court, *Jaya Bista v. Canada*, 2026 FC 128: rechazo de permiso de estudio con razones que solo repetían el texto legal | Revisión judicial concedida; el tribunal dijo que el abogado no puede suplir razones después | Un rechazo genérico se puede impugnar; guardar el texto íntegro y los plazos de revisión judicial | https://decisions.fct-cf.gc.ca (resultado vía búsqueda 2026-10-24) [PRENSA/ANÁLISIS; sentencia no abierta] |
+| 2 | *Abdul Samad*, 2025 FC 1408: negativa por condiciones del país y duda de que saliera de Canadá | Concedida; faltó análisis individual | Pedir revisión cuando la negativa se base en el país de origen sin analizar al solicitante | idem [NO VERIFICADO el texto] |
+| 3 | *Mohammod*, 2025 FC 1512: propósito de estudio dudoso por el costo del programa | La revisión giró sobre si el oficial atendió las razones y las finanzas familiares | Explicar con evidencia por qué el programa vale el costo | idem [NO VERIFICADO] |
+| 4 | Fallo sobre plan de estudio descartado como «sweeping statements» (*Amini*, sin cita completa) | Anulado y devuelto a otro oficial | Un plan de estudio concreto (programa, costo, empleo en el país de origen) es la pieza más atacada | https://www.paxlaw.ca/unreasonable-study-permit-refusal [PRENSA/ANÁLISIS] |
+| 5 | Caso del solicitante SAIT: oficial cuestionó el costo-beneficio y las metas profesionales | Anulado: enfoque indebido en planes de carrera | El oficial no puede sustituir el criterio del estudiante sobre su carrera | https://canadianlawyermag.com/news/general/federal-court-overturns-study-permit-denial-citing-unreasonable-focus-on-applicants-career-plans/389340 [PRENSA/ANÁLISIS] |
+| 6 | *Animasaun*: el oficial cometió un error de hecho sobre un monto | Anulado y devuelto | Revisar cifras de la nota del oficial (GCMS) con un abogado | https://www.paxlaw.ca (vía búsqueda) [PRENSA/ANÁLISIS] |
+| 7 | 2023: unos 700 estudiantes (mayormente de Punjab) con cartas de admisión falsas emitidas por un consultor | Orden de deportación; algunas suspendidas; el consultor fue acusado bajo IRPA | La víctima también carga con la prohibición; verificar la carta con el propio colegio, nunca solo con el consultor | https://scroll.in/latest/1050479/punjab-seeks-centres-intervention-to-help-over-700-indian-students-facing-deportation-from-canada [PRENSA/ANÁLISIS] |
+| 8 | Sept-2026: ILAC (escuela de inglés privada) quiebra | KPMG como síndico; número de estudiantes no claro | Pagar poco por adelantado; revisar si la escuela es DLI y registrada | https://www.ctvnews.ca/toronto/article/one-of-canadas-largest-private-english-language-schools-ceases-operations-files-for-bankruptcy/ [PRENSA/ANÁLISIS] |
+| 9 | Colegio de artes escénicas de Toronto obligado a dejar de operar como colegio de carrera (vocacional no aprobado) | Debe devolver pagos hechos después del 31-ene-2026 | Verificar que el programa esté aprobado por la provincia | https://www.ctvnews.ca/toronto/article/toronto-performing-arts-school-must-cease-operating-as-a-career-college-province-orders/ [PRENSA/ANÁLISIS] |
+| 10 | Datos de transición: ~3 de cada 10 estudiantes obtienen residencia en 10 años; más de la mitad en maestría/doctorado; 6 de 10 si trabajaron | Cifra de Statistics Canada con datos de IRCC (cohortes de los años 2000) | Posgrado + trabajo canadiense suben mucho la probabilidad; la cifra es histórica, hoy es menor [NO VERIFICADO] | https://www150.statcan.gc.ca/n1/pub/36-28-0001/2021006/article/00002-eng.htm [OFICIAL, vía búsqueda] |
+| 11 | Primer semestre 2025: aprobación de permisos nuevos ~30 % | Frente a 51 % del año previo | Con perfil débil el rechazo es la norma | https://monitor.icef.com/?p=46529 [PRENSA/ANÁLISIS] |
+| 12 | Colombia 2022: 65 % de aprobación (8 231 aprobados / 4 455 negados) | Dato anterior a los topes | Referencia histórica solamente | https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-mar-24-2022/student-approval-rates.html [OFICIAL] |
+
+No hallé cifras 2025-2026 por país latinoamericano ni éxitos individuales documentados con enlace: [NO VERIFICADO].
+
+## 4. Fraudes y errores comunes
+- **Cartas de aceptación falsas** (caso 7). Verificar la carta directo con la oficina de admisiones y que el programa/DLI aparezca en la lista oficial. Fuente: Scroll.in (arriba).
+- **Colegios que quiebran o cierran** (casos 8-9): no pagar más del 25 % antes de empezar a estudiantes internacionales en colegios de carrera de Ontario; hay un fondo de finalización (TCAF) [PRENSA/ANÁLISIS: tcu.gov.on.ca/pepg/audiences/pcc/new.html].
+- **«Visa de estudio garantizada» o SDS:** el SDS ya no existe [NO VERIFICADO en fuente oficial]. Nadie garantiza un permiso.
+- **Consultores no autorizados:** solo un RCIC, abogado o notario pueden representar (IRPA art. 91). Verificar en el registro del CICC [NO VERIFICADO en esta sesión].
+- **Fondos «prestados» para la prueba:** es tergiversación (IRPA art. 40, prohibición de 5 años). El proyecto nunca ayuda a esto.
+- **Escoger programa solo por la lista PGWP:** la lista cambió en 2025 y puede cambiar tras el congelamiento de 2026.
+- **Comprar la carta PAL/TAL:** la asigna la provincia a cada DLI; no se compra.
+
+## 5. Preguntas del perfil
+1. ¿Edad, país de residencia, estado civil e hijos?
+2. ¿Último título (universidad, año, promedio) y campo? ¿Tiene el título legalizado y el historial de notas?
+3. ¿Profesión u oficio? ¿Está regulado en Canadá (médico, enfermería, ingeniería, docencia, abogacía)?
+4. ¿Años de experiencia laboral y en qué ocupación?
+5. ¿Nivel de inglés y de francés (examen y puntaje)? ¿Estaría dispuesto a estudiar francés?
+6. ¿Cuánto dinero demostrable tiene, de dónde viene y desde cuándo está en sus cuentas? ¿Quién lo patrocinaría?
+7. ¿Ha tenido visas negadas a Canadá, EE. UU., Reino Unido o Schengen? ¿Cuántas y por qué?
+8. ¿Cuáles son sus vínculos con su país (empleo, propiedades, familia) y su plan de carrera allí?
+9. ¿Tiene familiares en Canadá y en qué estatus?
+10. ¿Quiere maestría o doctorado? ¿Cuántos años de estudio puede costear?
+11. ¿Acepta ir a una provincia pequeña o a Quebec?
+12. ¿Ya usó asesor o escuela? Pedir los documentos para revisar que la carta sea real.
+
+## 6. Qué NO sé o no pude verificar
+- Fin del SDS (nov-2024), CLB del PGWP, plazo de 180 días y campo de estudio: sin lectura de la página oficial de PGWP (404); basado en prensa.
+- Monto exacto de prueba de fondos 23 448 CAD (viene de prensa) y de Quebec 24 617 CAD.
+- Si ya se publicó la lista de DLI públicos para el exento de posgrado.
+- Detalles de BC, Manitoba y PEQ de Quebec en 2026; criterios del nuevo stream de Ontario.
+- Red Seal, cursos puente, NNAS, Engineers Canada, docencia y abogacía (NCA): no investigados con fuente.
+- Sentencias de la Corte Federal: solo vía resúmenes, sin abrir el texto; las citas (2026 FC 128, 2025 FC 1408, 2025 FC 1512) deben validarse en CanLII.
+- Cambios de IRCC de 2026 sobre trabajo de estudiantes (proyecto de expansión, Bill C-12, fin del permiso de prácticas del 1-abr-2026): solo en blogs.
+- Tasas actuales de transición a residencia por cohorte reciente (2020 en adelante): no encontradas.

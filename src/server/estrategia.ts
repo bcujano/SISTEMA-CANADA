@@ -11,6 +11,7 @@ import {
 } from '@/lib/estrategia/historia'
 import { INSTRUCCIONES_ESTRATEGIA } from '@/lib/estrategia/prompt'
 import type { ArchivoDemanda, ArchivoEmpleadores } from '@/lib/ingesta/tipos'
+import { CATALOGO_PARA_IA } from '@/lib/vias/para-ia'
 import demanda from '../../public/datos/demanda.json'
 import empleadores from '../../public/datos/empleadores.json'
 import { autorizar, esEquipo, type Falla, falla, registrarUso, usadasHoy } from './acceso'
@@ -106,7 +107,7 @@ async function pedir(pedido: string, delEquipo: boolean) {
       esfuerzo: 'low',
       limiteMs: 170_000,
       hastaMs: inicio + PRESUPUESTO_MS,
-      sistema: [INSTRUCCIONES, INSTRUCCIONES_ESTRATEGIA],
+      sistema: [INSTRUCCIONES, CATALOGO_PARA_IA, INSTRUCCIONES_ESTRATEGIA],
       mensajes: [{ role: 'user', content: aviso ? `${pedido}\n\n${aviso}` : pedido }],
       maxTokens: 20000,
       sensible: !delEquipo,

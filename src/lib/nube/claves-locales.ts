@@ -7,4 +7,8 @@ export const CLAVES_LOCALES = [
   'consentimiento_asistente',
   'historia',
   'tablero',
+  'trayectoria',
+  'contacto_cv',
+  'curriculos',
+  'senales',
 ]

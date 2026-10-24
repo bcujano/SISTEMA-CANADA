@@ -2,7 +2,7 @@
 
 export type UsoFila = {
   usuario_id: string
-  tipo: 'chat' | 'estrategia'
+  tipo: 'chat' | 'estrategia' | 'curriculo'
   tokens_entrada: number
   tokens_salida: number
 }
@@ -35,7 +35,7 @@ export function costosPorPersona(filas: UsoFila[], precios: Precios | null): Cos
       costo: null,
     }
     c.usos += 1
-    if (f.tipo === 'estrategia') c.estrategias += 1
+    if (f.tipo === 'estrategia' || f.tipo === 'curriculo') c.estrategias += 1
     else c.chat += 1
     c.tokensEntrada += f.tokens_entrada
     c.tokensSalida += f.tokens_salida

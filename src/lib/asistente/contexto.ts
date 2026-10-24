@@ -6,6 +6,8 @@ import { ETAPAS, leerProspectos } from '../prospectos'
 import { calcularCRS } from '../reglas/crs'
 import type { Ronda } from '../rondas'
 import { categoriaEnEspanol } from '../rondas'
+import { puertas } from '../vias'
+import { leerSenales } from '../vias/senales'
 
 export type DatosCaso = Record<string, unknown>
 
@@ -43,6 +45,17 @@ export function contextoDelCaso(
         lineas.push(`- ${c.nombre} [${c.estado}]${pasos ? ` pasos: ${pasos}` : ''}`)
       }
     }
+  }
+
+  const senales = leerSenales(datos.senales)
+  if (senales) {
+    const edad = perfil ? Number.parseInt(String(perfil.edad), 10) : Number.NaN
+    lineas.push(`Respuestas de «Todas tus puertas»: ${JSON.stringify(senales)}`)
+    const lista = puertas({ ...senales, edad: Number.isFinite(edad) ? edad : null })
+    const vistas = lista.filter((p) => p.lectura.nivel !== 'no_hoy')
+    lineas.push('Lectura del catálogo de vías (calculada por el sistema):')
+    for (const p of vistas)
+      lineas.push(`- ${p.via.nombre} [${p.lectura.nivel}] ${p.lectura.porque}`)
   }
 
   const historia = leerHistoria(datos.historia)
