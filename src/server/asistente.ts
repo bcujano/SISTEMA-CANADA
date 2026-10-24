@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { contextoDelCaso } from '@/lib/asistente/contexto'
 import { INSTRUCCIONES } from '@/lib/asistente/sistema'
 import { esEstrategia } from '@/lib/estrategia/esquema'
+import { CATALOGO_PARA_IA } from '@/lib/vias/para-ia'
 import { autorizar, esEquipo, type Falla, falla, registrarUso, usadasHoy } from './acceso'
 import { ErrorProveedor, generarTexto } from './modelo'
 import { leerRondas } from './rondas'
@@ -77,7 +78,7 @@ async function consultar(
   delEquipo: boolean,
 ) {
   const r = await generarTexto({
-    sistema: [INSTRUCCIONES, contexto],
+    sistema: [INSTRUCCIONES, CATALOGO_PARA_IA, contexto],
     mensajes,
     maxTokens: 8000,
     busqueda: CON_BUSQUEDA,

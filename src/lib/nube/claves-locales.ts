@@ -10,4 +10,5 @@ export const CLAVES_LOCALES = [
   'trayectoria',
   'contacto_cv',
   'curriculos',
+  'senales',
 ]
