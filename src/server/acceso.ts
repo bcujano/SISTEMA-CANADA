@@ -72,7 +72,7 @@ export async function autorizar(token: string): Promise<Acceso | Falla> {
 /** El equipo (super admin y admin) usa el sistema con sus propios datos de prueba. */
 export const esEquipo = (rol: string | null) => rol === 'super_admin' || rol === 'admin'
 
-export type TipoUso = 'chat' | 'estrategia'
+export type TipoUso = 'chat' | 'estrategia' | 'curriculo'
 
 /** Cuántas veces usó la función hoy. Si no se puede contar, falla: sin cuenta no hay tope. */
 export async function usadasHoy(a: Acceso, tipo: TipoUso): Promise<number | Falla> {

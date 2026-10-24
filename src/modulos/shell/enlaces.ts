@@ -7,6 +7,7 @@ import {
   ChartColumn,
   Coins,
   Compass,
+  FileText,
   Funnel,
   ListChecks,
   type LucideIcon,
@@ -25,6 +26,7 @@ export const GRUPOS: { titulo: string; enlaces: Enlace[] }[] = [
     enlaces: [
       { href: '/empieza', texto: 'Empieza aquí', Icono: ListChecks },
       { href: '/estrategia', texto: 'Mi estrategia', Icono: Target },
+      { href: '/curriculos', texto: 'Mis currículos', Icono: FileText },
       { href: '/diagnostico', texto: 'Mis caminos', Icono: Compass },
       { href: '/puntaje', texto: 'Mi puntaje', Icono: Calculator },
       { href: '/empleadores', texto: 'Empleadores', Icono: Building },
