@@ -1,9 +1,14 @@
-import { Bodoni_Moda, Pirata_One, Playfair_Display, Source_Serif_4 } from 'next/font/google'
+import { Pirata_One, Playfair_Display, Source_Serif_4 } from 'next/font/google'
+import localFont from 'next/font/local'
 
-/** Titulares y banners: Bodoni Moda extranegra, el sustituto libre de la tipografía del diseño. */
-export const bodoni = Bodoni_Moda({
-  weight: ['800', '900'],
-  subsets: ['latin', 'latin-ext'],
+/**
+ * Titulares y banners: Bodoni Moda extranegra, el sustituto libre de la tipografía del diseño.
+ * Va servida desde el repo (variable 800–900, subconjunto latino: cubre tildes y ñ, licencia OFL)
+ * porque `next/font/google` dejó de compilar esta familia en Turbopack (2026-11-12).
+ */
+export const bodoni = localFont({
+  src: './fuentes/bodoni-moda-latin.woff2',
+  weight: '800 900',
   variable: '--fuente-bodoni',
   display: 'swap',
 })
