@@ -1,14 +1,20 @@
-# Verificación en cada push y PR: tipos, estilo, pruebas y compilación.
+# Verificación en cada solicitud de revisión: tipos, estilo, pruebas y compilación.
+# Ahorro de minutos de GitHub (2026-11-16): solo en solicitudes de revisión (no se repite al unir a main)
+# y con una sola corrida por rama.
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_dispatch: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verificar:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
