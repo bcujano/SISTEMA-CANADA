@@ -2,6 +2,8 @@
 
 Actualizado: 2026-10-18 (segunda sesión).
 
+> **2026-12-23 · Auditoría:** hay fallas graves en puntaje y datos. Leer `AUDITORIA-2026-12-23.md` antes de seguir.
+
 ## Hecho
 - Plan maestro, arquitectura, decisiones y reglas de desarrollo (`docs/`).
 - 2026-10-18, Byron: marca después; precios aprobados (mensual y anual); cobro como persona mientras la LLC está vencida.
