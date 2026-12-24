@@ -8,18 +8,9 @@ import {
 } from '@/lib/perfil-diagnostico'
 import type { Oferta } from '@/lib/reglas/programas/comun'
 import { Campo, CampoConAyuda, Casilla } from '../puntaje/campos'
+import { SelectorTeer } from '../puntaje/teer'
 
 type Props = { datos: Datos; cambiar: (parcial: Partial<Datos>) => void }
-
-const TEERS: { valor: Datos['teer']; texto: string }[] = [
-  { valor: '', texto: 'No lo sé' },
-  { valor: '0', texto: 'TEER 0 · gerencia' },
-  { valor: '1', texto: 'TEER 1 · profesión universitaria' },
-  { valor: '2', texto: 'TEER 2 · técnico, oficio con aprendizaje o supervisión' },
-  { valor: '3', texto: 'TEER 3 · técnico corto u oficio intermedio' },
-  { valor: '4', texto: 'TEER 4 · secundaria o formación en el trabajo' },
-  { valor: '5', texto: 'TEER 5 · sin formación formal' },
-]
 
 const OFERTAS: { valor: Oferta; texto: string }[] = [
   { valor: 'ninguna', texto: 'No tengo oferta de empleo' },
@@ -28,31 +19,6 @@ const OFERTAS: { valor: Oferta; texto: string }[] = [
   { valor: 'rural', texto: 'De un empleador designado de una comunidad rural' },
   { valor: 'francofona', texto: 'De un empleador designado de una comunidad francófona' },
 ]
-
-function SelectorTeer({
-  valor,
-  onChange,
-  ...aria
-}: {
-  valor: Datos['teer']
-  onChange: (v: Datos['teer']) => void
-  'aria-labelledby'?: string
-}) {
-  return (
-    <select
-      {...aria}
-      className={claseCampo}
-      value={valor}
-      onChange={(e) => onChange(e.target.value as Datos['teer'])}
-    >
-      {TEERS.map((t) => (
-        <option key={t.valor} value={t.valor}>
-          {t.texto}
-        </option>
-      ))}
-    </select>
-  )
-}
 
 function SelectorAnios({
   valor,
@@ -103,9 +69,6 @@ export function Preguntas({ datos, cambiar }: Props) {
           />
         </Campo>
       </div>
-      <CampoConAyuda etiqueta="Nivel de la ocupación en que más trabajaste" ayuda="teer">
-        <SelectorTeer valor={datos.teer} onChange={(v) => cambiar({ teer: v })} />
-      </CampoConAyuda>
       <div className="grid gap-4 sm:grid-cols-2">
         <Campo etiqueta="Años trabajados en los últimos 5 años">
           <SelectorAnios

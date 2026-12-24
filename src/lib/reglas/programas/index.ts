@@ -1,5 +1,10 @@
 import type { ResultadoFSW } from '../fsw'
-import type { EstadoPrograma, EvaluacionPrograma, PerfilProgramas } from './comun'
+import {
+  type EstadoPrograma,
+  type EvaluacionPrograma,
+  esfuerzo,
+  type PerfilProgramas,
+} from './comun'
 import { evaluarCEC, evaluarFST, evaluarFSW, evaluarPNP } from './express-entry'
 import { evaluarEstudio, evaluarIEC } from './puentes'
 import { evaluarAtlantico, evaluarFrancofono, evaluarRural } from './regionales'
@@ -25,13 +30,13 @@ const ORDEN: Record<EstadoPrograma, number> = { cumples: 0, falta_dato: 1, te_fa
 
 /**
  * Mapa de caminos: primero lo que ya cumples, luego lo que solo espera un dato, luego lo que
- * está a menos pasos. Las vías cerradas van al final, para que se vean como cerradas.
+ * pide menos esfuerzo (un paso de años pesa más que varios cortos). Las vías cerradas van al final, para que se vean como cerradas.
  */
 export function mapaDeCaminos(evaluaciones: EvaluacionPrograma[]) {
   return [...evaluaciones].sort(
     (a, b) =>
       ORDEN[a.estado] - ORDEN[b.estado] ||
-      a.pasos.length - b.pasos.length ||
+      esfuerzo(a) - esfuerzo(b) ||
       (a.tipo === b.tipo ? 0 : a.tipo === 'residencia' ? -1 : 1),
   )
 }

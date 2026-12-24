@@ -36,7 +36,11 @@ export async function leerRondas(): Promise<LecturaRondas> {
   try {
     const respuesta = await fetch(FUENTE_RONDAS.url, {
       next: { revalidate: 3600 },
-      headers: { Accept: 'application/json' },
+      // Algunas protecciones de sitios oficiales rechazan peticiones sin identificación.
+      headers: {
+        Accept: 'application/json',
+        'User-Agent': 'Mozilla/5.0 (compatible; lector-rondas)',
+      },
       signal: AbortSignal.timeout(10_000),
     })
     if (respuesta.ok) {
@@ -46,6 +50,7 @@ export async function leerRondas(): Promise<LecturaRondas> {
   } catch (e) {
     motivo = e instanceof Error ? e.message : 'Error desconocido'
   }
+  console.warn('rondas: sin lectura en vivo, se usa la copia', motivo)
   const rondas = copia.rondas as Ronda[]
   if (rondas.length > 0) {
     return { ok: true, rondas, leido_en: copia.leido_en, origen: 'copia' }

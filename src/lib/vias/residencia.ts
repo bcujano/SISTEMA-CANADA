@@ -13,7 +13,7 @@ export const RESIDENCIA: Via[] = [
       'El sistema federal de puntos (CRS). Invita por rondas generales y por categorías. Tu cálculo exacto está en «Mi puntaje» y «Mis caminos».',
     requisitos: [
       'Requisitos de cada programa calculados por el sistema con sus fuentes oficiales.',
-      'Desde el 2025-03-25 una oferta de empleo ya no suma puntos CRS (prensa; confirmar en canada.ca).',
+      'Desde el 2026-11-03 una oferta de empleo suma 50, 70 o 100 puntos CRS solo si la ocupación está en la lista oficial de salario alto; ya no pide LMIA.',
     ],
     falla:
       'Puntaje por debajo de los cortes; experiencia mal asignada a una NOC; idioma sin examen.',

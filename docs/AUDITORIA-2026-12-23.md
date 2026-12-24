@@ -52,5 +52,12 @@ catálogo están desactualizados o mal calculados.
 Estrategia, asistente y currículos con IA (piden plan Ruta), recuperación de contraseña, cobro, panel del equipo,
 medición de Meta. Sin verificar: si México u otros países de la región están en Experiencia Internacional.
 
-## Orden propuesto de arreglo
-1, 2, 5, 6, 7 (puntaje) → 3, 4 (datos) → 8, 10, 11 (promesas) → resto.
+## Estado al 2026-12-24
+- **Arreglados:** 1, 2, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17.
+- **3:** datos al 2026-12-21 en la app; la lectura en vivo ahora se identifica y deja registro si falla. Verificar en
+  producción.
+- **4:** falta que Byron active «Allow GitHub Actions to create and approve pull requests».
+- **8 y 9:** el sistema ya muestra el contacto donde dice «soporte» y no promete un canal que no existe; faltan el correo y
+  la forma de pago en Equipo → Configuración.
+- **Ojo (11):** con la meta ajustada a la ocupación, elegir una con muy pocos empleadores baja la exigencia de la garantía.
+  La devolución la revisa una persona; decidir antes de cobrar si hace falta un mínimo.

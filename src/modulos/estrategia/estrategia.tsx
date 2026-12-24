@@ -23,6 +23,8 @@ import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
 import { leerListaDeTextos } from '@/lib/validadores'
 import { EstadoCuenta } from '../cuenta/estado'
 import { EVENTO_ESTRATEGIA } from '../empieza/usar-progreso'
+import { AvisoRuta } from '../plan/solo-ruta'
+import { usePlan } from '../plan/usar-plan'
 import { Plan } from './plan'
 
 type Version = { id: string; creado_en: string; resultado: TipoEstrategia }
@@ -46,6 +48,7 @@ export function Estrategia() {
     leerListaDeTextos,
   )
   const router = useRouter()
+  const plan = usePlan()
   const [versiones, setVersiones] = useState<Version[]>([])
   const [elegida, setElegida] = useState(0)
   const [generando, setGenerando] = useState(false)
@@ -141,6 +144,7 @@ export function Estrategia() {
 
   return (
     <div className="space-y-8">
+      {plan === 'sin_plan' && <AvisoRuta que="Armar tu estrategia" conSesion />}
       <Tarjeta className="space-y-5 print:hidden">
         <div className="flex items-center justify-between gap-4">
           <h2 className="font-display text-2xl font-semibold">Mi historia</h2>
@@ -163,7 +167,9 @@ export function Estrategia() {
           </label>
         ))}
 
-        {!acepto ? (
+        {plan === 'sin_plan' ? (
+          <p className="text-sm text-tenue">Tu historia queda guardada en tu cuenta.</p>
+        ) : !acepto ? (
           <div className="space-y-3 rounded-xl bg-superficie-2 p-4">
             <p className="text-sm">
               La estrategia la arma una inteligencia artificial: envía tu historia y tu perfil a un

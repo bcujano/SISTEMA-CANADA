@@ -11,6 +11,7 @@ import {
   type Oferta,
   type PerfilProgramas,
   parejo,
+  pasoGrande,
   pregunta,
   type Requisito,
   requisitoFondos,
@@ -29,7 +30,7 @@ const teerObjetivo = (p: PerfilProgramas, oferta: Oferta) =>
   p.oferta === oferta && p.oferta_teer !== null ? p.oferta_teer : p.teer
 
 function requisitoOferta(p: PerfilProgramas, oferta: Oferta, texto: string, paso: string) {
-  if (p.oferta !== oferta) return falta(texto, paso)
+  if (p.oferta !== oferta) return pasoGrande(falta(texto, paso))
   if (p.oferta_teer === null)
     return pregunta(texto, '¿Qué nivel (TEER) tiene el puesto que te ofrecen?')
   return si(true, texto, paso)

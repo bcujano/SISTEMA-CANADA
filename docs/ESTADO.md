@@ -2,7 +2,10 @@
 
 Actualizado: 2026-10-18 (segunda sesión).
 
-> **2026-12-23 · Auditoría:** hay fallas graves en puntaje y datos. Leer `AUDITORIA-2026-12-23.md` antes de seguir.
+> **2026-12-24 · Arreglos de la auditoría** (`AUDITORIA-2026-12-23.md`): puntaje con las reglas del 2026-11-03,
+> datos al 2026-12-21 y promesas corregidas. Pendiente de Byron: permiso de GitHub Actions para la actualización semanal,
+> correo de soporte y forma de pago en Equipo → Configuración. Las estrategias ya generadas conservan el puntaje viejo:
+> hay que armar una versión nueva.
 
 ## Hecho
 - Plan maestro, arquitectura, decisiones y reglas de desarrollo (`docs/`).

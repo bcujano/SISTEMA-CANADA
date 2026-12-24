@@ -99,8 +99,8 @@ export function Resultado({ crs, fsw, fondos, mejoras, lecturas }: Props) {
           )}
         </div>
         <p className="mt-3 text-xs text-tenue">
-          Estimación rápida: toma tu experiencia como calificada y continua, y sin oferta de empleo.
-          El diagnóstico completo lo confirma.
+          Estimación rápida: toma tu experiencia como continua y, si elegiste la ocupación de una
+          oferta, la toma como válida. El diagnóstico completo lo confirma.
         </p>
       </Tarjeta>
 

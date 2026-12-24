@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Etiqueta } from '@/components/ui/primitivos'
 import { Curriculos } from '@/modulos/curriculos/curriculos'
+import { SoloRuta } from '@/modulos/plan/solo-ruta'
 
 export const metadata: Metadata = { title: 'Mis currículos' }
 
@@ -18,7 +19,9 @@ export default function PaginaCurriculos() {
         </p>
       </div>
       <div className="mt-10">
-        <Curriculos />
+        <SoloRuta que="Tus currículos por perfil">
+          <Curriculos />
+        </SoloRuta>
       </div>
     </div>
   )

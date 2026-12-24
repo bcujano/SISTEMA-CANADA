@@ -1,6 +1,6 @@
 import { diagnosticar, type FormularioDiagnostico } from './perfil-diagnostico'
 import { faltantes } from './perfil-formulario'
-import type { Prospecto } from './prospectos'
+import { diasDe, fueContactado, type Prospecto } from './prospectos'
 
 /**
  * Garantía de devolución: las condiciones son reglas de negocio (no datos migratorios) y salen de
@@ -36,28 +36,33 @@ const dias = (a: string, b: string) =>
 
 /** Días distintos con movimiento en la lista, dentro de la ventana que arranca en `inicio`. */
 export function diasActivos(lista: Prospecto[], inicio: string): number {
-  const vistos = new Set<string>()
-  for (const p of lista) {
-    const d = dias(inicio, p.actualizado)
-    if (d >= 0 && d < VENTANA_DIAS) vistos.add(p.actualizado)
-  }
-  return vistos.size
+  return new Set(lista.flatMap(diasDe).filter((dia) => enVentana(inicio, dia))).size
 }
+
+const enVentana = (inicio: string, dia: string) => {
+  const d = dias(inicio, dia)
+  return d >= 0 && d < VENTANA_DIAS
+}
+
+/**
+ * Meta de contactos: 500, o todos los empleadores de las ocupaciones elegidas si hay menos (la
+ * devolución la revisa siempre una persona).
+ */
+export const metaContactos = (disponibles: number | null) =>
+  disponibles && disponibles > 0 ? Math.min(CONTACTOS_MIN, disponibles) : CONTACTOS_MIN
 
 export function evaluarGarantia(
   perfil: FormularioDiagnostico,
   lista: Prospecto[],
   hoy: string,
+  disponibles: number | null = null,
 ): Garantia {
-  const fechas = lista.map((p) => p.actualizado).sort()
+  const fechas = lista.flatMap(diasDe).sort()
   const inicio = fechas[0] ?? null
-  const dentro = inicio
-    ? lista.filter((p) => {
-        const d = dias(inicio, p.actualizado)
-        return d >= 0 && d < VENTANA_DIAS
-      })
+  const contactados = inicio
+    ? lista.filter((p) => fueContactado(p) && enVentana(inicio, p.contactado_en ?? p.actualizado))
     : []
-  const contactados = dentro.filter((p) => p.etapa !== 'por_contactar' && p.etapa !== 'descartado')
+  const meta = metaContactos(disponibles)
   const provincias = new Set(contactados.map((p) => p.provincia).filter(Boolean))
   const perfilListo =
     faltantes(perfil).length === 0 &&
@@ -82,10 +87,13 @@ export function evaluarGarantia(
     },
     {
       id: 'contactos',
-      titulo: `Contactaste a ${CONTACTOS_MIN} empleadores o más`,
-      cumple: contactados.length >= CONTACTOS_MIN,
+      titulo:
+        meta < CONTACTOS_MIN
+          ? `Contactaste a los ${meta} empleadores de tus ocupaciones`
+          : `Contactaste a ${CONTACTOS_MIN} empleadores o más`,
+      cumple: contactados.length >= meta,
       actual: contactados.length,
-      meta: CONTACTOS_MIN,
+      meta,
     },
     {
       id: 'provincias',

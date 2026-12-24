@@ -7,6 +7,7 @@ import { fechaLarga } from '@/lib/formato'
 import { olvidarCasos } from '@/lib/nube/caso'
 import { CLAVES_LOCALES } from '@/lib/nube/claves-locales'
 import { type Rol, useSesion } from '@/lib/nube/sesion'
+import { useContacto } from '../contacto/soporte'
 import { BorrarCuenta } from './borrar'
 
 const NOMBRE_ROL: Record<Rol, string> = {
@@ -21,19 +22,7 @@ const NOMBRE_PLAN: Record<string, string> = { explorar: 'Explorar', ruta: 'Ruta'
 export function Cuenta() {
   const { disponible, cliente, usuario, rol, cargando } = useSesion()
   const [plan, setPlan] = useState<string | null>(null)
-  const [contacto, setContacto] = useState(process.env.NEXT_PUBLIC_CONTACTO ?? '')
-
-  useEffect(() => {
-    if (!cliente) return
-    cliente
-      .from('ajustes_sitio')
-      .select('valor')
-      .eq('clave', 'contacto_soporte')
-      .maybeSingle()
-      .then(({ data }) => {
-        if (data?.valor) setContacto(String(data.valor))
-      })
-  }, [cliente])
+  const contacto = useContacto()
 
   useEffect(() => {
     if (!cliente || !usuario) return

@@ -3,18 +3,28 @@
 import { Check, X } from 'lucide-react'
 import { useMemo } from 'react'
 import { Etiqueta, Tarjeta } from '@/components/ui/primitivos'
+import { FILTROS_INICIALES, filtrarEmpleadores } from '@/lib/empleadores-filtro'
 import { evaluarGarantia, VENTANA_DIAS } from '@/lib/garantia'
+import type { ArchivoEmpleadores } from '@/lib/ingesta/tipos'
 import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
 import { DIAGNOSTICO_INICIAL, leerPerfil } from '@/lib/perfil-diagnostico'
 import { leerProspectos, type Prospecto } from '@/lib/prospectos'
+import { useDatos } from '@/lib/usar-datos'
+import { leerListaDeTextos } from '@/lib/validadores'
 
 /** Avance de la persona contra las condiciones de la garantía de devolución. */
 export function AvanceGarantia() {
   const [perfil] = useGuardadoCuenta('perfil', DIAGNOSTICO_INICIAL, leerPerfil)
   const [lista] = useGuardadoCuenta<Prospecto[]>('prospectos', [], leerProspectos)
+  const [nocs] = useGuardadoCuenta<string[]>('ocupaciones', [], leerListaDeTextos)
+  const carga = useDatos<ArchivoEmpleadores>('/datos/empleadores.json')
+  const disponibles = useMemo(() => {
+    if (carga.estado !== 'listo' || nocs.length === 0) return null
+    return filtrarEmpleadores(carga.datos.empleadores, { ...FILTROS_INICIALES, nocs }).length
+  }, [carga, nocs])
   const g = useMemo(
-    () => evaluarGarantia(perfil, lista, new Date().toISOString().slice(0, 10)),
-    [perfil, lista],
+    () => evaluarGarantia(perfil, lista, new Date().toISOString().slice(0, 10), disponibles),
+    [perfil, lista, disponibles],
   )
 
   return (

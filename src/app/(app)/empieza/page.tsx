@@ -12,9 +12,8 @@ export default function PaginaEmpieza() {
         Tu ruta de arranque
       </h1>
       <p className="mt-4 max-w-2xl text-tenue">
-        Empieza contando tu historia: con ella el sistema arma tu estrategia y todo lo demás —tus
-        caminos, tus empleadores, el asistente— trabaja para tu caso. Cada paso se marca solo cuando
-        lo haces.
+        Cuenta tu historia y completa tu perfil: así tus caminos, tus empleadores y el asistente
+        trabajan para tu caso. Cada paso se marca solo cuando lo haces.
       </p>
       <div className="mt-10">
         <Empieza />

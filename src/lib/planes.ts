@@ -38,6 +38,7 @@ export const PLANES: Plan[] = [
       'Lista de seguimiento por etapas y mensajes de contacto',
       'Mercado laboral por ocupación, provincia y ciudad',
       'Asistente virtual con tu caso',
+      'Tu estrategia y currículos por perfil, armados con inteligencia artificial',
       'Garantía de devolución de 14 días',
     ],
   },

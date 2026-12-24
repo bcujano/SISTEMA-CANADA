@@ -52,15 +52,15 @@ export default async function PaginaPagar() {
       {!payphone && !transferencia && (
         <Tarjeta>
           <p className="text-sm">
-            El pago se coordina directamente con nosotros
-            {contacto ? `: escríbenos a ${contacto}.` : '. Escríbenos desde tu invitación.'}
+            El pago en línea todavía no está activado. Se coordina directamente con nosotros
+            {contacto ? `: escríbenos a ${contacto}.` : '. Escríbele a quien te invitó.'}
           </p>
         </Tarjeta>
       )}
 
       <p className="text-sm text-tenue">
         Después de pagar, envía tu comprobante{contacto ? ` a ${contacto}` : ''} con el correo de tu
-        cuenta. Activamos tu plan en cuanto lo recibimos. La factura se emite como asesoría.
+        cuenta. Activamos tu plan en cuanto lo recibimos.
       </p>
     </article>
   )

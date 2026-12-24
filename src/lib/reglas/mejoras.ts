@@ -101,6 +101,20 @@ export function planDeMejora(perfil: PerfilCRS): Mejora[] {
     )
   }
 
+  if (!perfil.noc_oferta) {
+    agregar(
+      {
+        id: 'oferta-salario-alto',
+        accion: 'Conseguir una oferta de empleo en una ocupación de salario alto',
+        explicacion:
+          'Este número es el mínimo (nivel 1,3 veces la mediana); en ocupaciones mejor pagadas suma más. No cuenta si tu experiencia en Canadá ya suma igual o más.',
+        tipo: 'mejora',
+      },
+      // 72014 es una ocupación del nivel más bajo de la lista: la cifra nunca se infla.
+      { ...perfil, noc_oferta: '72014' },
+    )
+  }
+
   if (!perfil.nominacion_provincial) {
     agregar(
       {

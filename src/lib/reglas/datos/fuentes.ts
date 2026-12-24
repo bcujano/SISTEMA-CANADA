@@ -7,8 +7,16 @@ export const FUENTE_CRS: Fuente = {
   organismo: 'IRCC',
   titulo: 'Comprehensive Ranking System (CRS) criteria – Express Entry',
   url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html',
-  verificado_en: '2026-10-18',
-  fecha_pagina: '2026-10-16',
+  verificado_en: '2026-12-24',
+  fecha_pagina: '2026-11-03',
+}
+
+export const FUENTE_SALARIO_ALTO: Fuente = {
+  organismo: 'IRCC',
+  titulo: 'High-wage occupations – Express Entry',
+  url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html',
+  verificado_en: '2026-12-24',
+  fecha_pagina: '2026-11-23',
 }
 
 export const FUENTE_IDIOMAS: Fuente = {

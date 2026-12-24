@@ -8,6 +8,7 @@ import {
   falta,
   idiomaAlcanza,
   type PerfilProgramas,
+  pasoGrande,
   pregunta,
   type Requisito,
   requisitoExperiencia,
@@ -62,9 +63,11 @@ export function evaluarCEC(p: PerfilProgramas) {
   if (p.canada_3 === null) {
     experiencia = pregunta(texto, '¿Cuántos años trabajaste en Canadá en los últimos 3 años?')
   } else if (p.canada_3 < R.cec.experiencia_anios) {
-    experiencia = falta(
-      texto,
-      'Trabajar 1 año en Canadá con permiso de trabajo en una ocupación TEER 0 a 3 (por ejemplo, después de estudiar allí).',
+    experiencia = pasoGrande(
+      falta(
+        texto,
+        'Trabajar 1 año en Canadá con permiso de trabajo en una ocupación TEER 0 a 3 (por ejemplo, después de estudiar allí).',
+      ),
     )
   } else if (p.teer === null) {
     experiencia = pregunta(texto, '¿Qué nivel (TEER) tiene tu trabajo en Canadá?')
@@ -141,10 +144,10 @@ export function evaluarFST(p: PerfilProgramas) {
     resumen:
       'Residencia por Express Entry para oficios. No pide estudios y el idioma mínimo es más bajo que en FSW.',
     requisitos: [
-      oficio,
+      pasoGrande(oficio),
       experiencia,
       idioma,
-      oferta,
+      pasoGrande(oferta),
       requisitoFondos(p, undefined, exentoFondosEE(p)),
     ],
     notas: [
@@ -165,9 +168,11 @@ export function evaluarPNP(p: PerfilProgramas) {
     requisitos: [
       p.nominacion
         ? cumple('Nominación de una provincia o territorio')
-        : falta(
-            'Nominación de una provincia o territorio',
-            'Revisar las corrientes de cada provincia: algunas buscan ocupaciones o idiomas concretos y otras piden oferta de empleo.',
+        : pasoGrande(
+            falta(
+              'Nominación de una provincia o territorio',
+              'Revisar las corrientes de cada provincia: algunas buscan ocupaciones o idiomas concretos y otras piden oferta de empleo.',
+            ),
           ),
     ],
     notas: [

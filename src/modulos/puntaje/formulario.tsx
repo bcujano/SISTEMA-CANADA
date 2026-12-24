@@ -1,9 +1,11 @@
 'use client'
 
 import { Ayuda } from '@/components/ui/ayuda'
-import { claseCampo, Tarjeta } from '@/components/ui/primitivos'
-import type { Formulario as Datos } from '@/lib/perfil-formulario'
-import { Campo, CampoPrueba, Casilla, Grupo, SelectorEducacion } from './campos'
+import { Aviso, claseCampo, Tarjeta } from '@/components/ui/primitivos'
+import { type Formulario as Datos, experienciaNoCalifica } from '@/lib/perfil-formulario'
+import { Campo, CampoConAyuda, CampoPrueba, Casilla, Grupo, SelectorEducacion } from './campos'
+import { SelectorSalarioAlto } from './salario-alto'
+import { SelectorTeer } from './teer'
 
 type Props = { datos: Datos; cambiar: (parcial: Partial<Datos>) => void }
 
@@ -65,6 +67,15 @@ export function Formulario({ datos, cambiar }: Props) {
           Cuenta solo trabajo pagado, de al menos 30 horas por semana (o su equivalente), en los
           últimos 10 años.
         </p>
+        <CampoConAyuda etiqueta="Nivel de la ocupación en que más trabajaste" ayuda="teer">
+          <SelectorTeer valor={datos.teer} onChange={(v) => cambiar({ teer: v })} />
+        </CampoConAyuda>
+        {experienciaNoCalifica(datos) && (
+          <Aviso>
+            Los niveles TEER 4 y 5 no cuentan como experiencia calificada en tu puntaje ni en la
+            grilla FSW. Sí pueden servirte en el Atlántico y en los pilotos rurales.
+          </Aviso>
+        )}
         <div className="grid gap-4 sm:grid-cols-2">
           <Campo etiqueta="Años fuera de Canadá">
             <select
@@ -72,9 +83,9 @@ export function Formulario({ datos, cambiar }: Props) {
               value={datos.experiencia_extranjera}
               onChange={(e) => cambiar({ experiencia_extranjera: e.target.value })}
             >
-              {['0', '1', '2', '3'].map((v) => (
+              {['0', '1', '2', '3', '4', '5', '6'].map((v) => (
                 <option key={v} value={v}>
-                  {v === '3' ? '3 o más' : v}
+                  {v === '6' ? '6 o más' : v}
                 </option>
               ))}
             </select>
@@ -93,9 +104,26 @@ export function Formulario({ datos, cambiar }: Props) {
             </select>
           </Campo>
         </div>
+        {datos.experiencia_canada !== '0' && (
+          <SelectorSalarioAlto
+            titulo="Tu ocupación en Canadá (si trabajaste 12 meses o más en ella)"
+            tipo="experiencia"
+            noc={datos.noc_canada}
+            onChange={(noc) => cambiar({ noc_canada: noc })}
+          />
+        )}
         <Casilla checked={datos.certificado} onChange={(v) => cambiar({ certificado: v })}>
           Tengo un certificado de oficio emitido por una provincia de Canadá
         </Casilla>
+      </Seccion>
+
+      <Seccion titulo="Oferta de empleo">
+        <SelectorSalarioAlto
+          titulo="Si tienes una oferta válida de un empleador canadiense, ¿de qué ocupación es?"
+          tipo="oferta"
+          noc={datos.noc_oferta}
+          onChange={(noc) => cambiar({ noc_oferta: noc })}
+        />
       </Seccion>
 
       <Seccion titulo="Otros factores">
@@ -114,6 +142,10 @@ export function Formulario({ datos, cambiar }: Props) {
         </Campo>
         <Casilla checked={datos.hermano} onChange={(v) => cambiar({ hermano: v })}>
           Tengo un hermano o hermana mayor de 18 años que vive en Canadá y es ciudadano o residente
+        </Casilla>
+        <Casilla checked={datos.familiar_canada} onChange={(v) => cambiar({ familiar_canada: v })}>
+          Tengo (o mi pareja tiene) en Canadá otro familiar mayor de 18, ciudadano o residente:
+          padre, madre, abuelo, hijo, nieto, tío o sobrino
         </Casilla>
         <Casilla checked={datos.nominacion} onChange={(v) => cambiar({ nominacion: v })}>
           <span>

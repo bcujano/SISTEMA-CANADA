@@ -8,6 +8,9 @@ import { MARCA } from '@/lib/marca'
 import { registrar } from '@/lib/medicion/registrar'
 import { useSesion } from '@/lib/nube/sesion'
 import { useGuardadoCuenta } from '@/lib/nube/usar-guardado-cuenta'
+import { HablarConPersona } from '../contacto/soporte'
+import { AvisoRuta } from '../plan/solo-ruta'
+import { usePlan } from '../plan/usar-plan'
 import { TextoAsistente } from './texto'
 
 type Mensaje = { role: 'user' | 'assistant'; content: string }
@@ -32,12 +35,14 @@ export function Asistente() {
   const [error, setError] = useState<string | null>(null)
   const [restantes, setRestantes] = useState<number | null>(null)
   const fin = useRef<HTMLDivElement>(null)
+  const plan = usePlan()
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: baja al final cuando llega un mensaje
   useEffect(() => {
     fin.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
   }, [mensajes.length, enviando])
 
+  if (plan === 'sin_plan') return <AvisoRuta que="El asistente" conSesion />
   if (cargando) return <p className="text-sm text-tenue">Un momento…</p>
   if (!usuario || !cliente) {
     return (
@@ -120,11 +125,7 @@ export function Asistente() {
           <strong>Hola, soy el asistente virtual automático de {MARCA}.</strong> Conozco los datos
           de tu caso y reviso todas las puertas posibles, también las poco comunes. Doy información,
           no asesoría legal: para presentar una solicitud, consulta a un consultor regulado (RCIC) o
-          un abogado. Si prefieres hablar con una persona, escribe al equipo de soporte desde{' '}
-          <Link href="/cuenta" className="underline">
-            tu cuenta
-          </Link>
-          .
+          un abogado. <HablarConPersona />
         </p>
       </Tarjeta>
 

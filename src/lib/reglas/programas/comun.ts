@@ -45,6 +45,8 @@ export type Requisito = {
   estado: 'cumple' | 'falta' | 'pregunta'
   /** Qué hacer para cumplirlo (si falta) o la pregunta exacta (si falta el dato). */
   paso?: string
+  /** Paso que toma meses o años (trabajar en Canadá, una oferta, una nominación). */
+  grande?: boolean
 }
 
 export type EstadoPrograma = 'cumples' | 'falta_dato' | 'te_falta' | 'cerrado'
@@ -71,6 +73,16 @@ export const pregunta = (texto: string, paso: string): Requisito => ({
   estado: 'pregunta',
   paso,
 })
+
+/** Marca un requisito pendiente como paso grande, para no contarlo igual que uno corto. */
+export const pasoGrande = (r: Requisito): Requisito =>
+  r.estado === 'falta' ? { ...r, grande: true } : r
+
+/** Cuánto cuesta lo que falta: un paso grande pesa más que varios cortos. */
+export const esfuerzo = (e: Pick<EvaluacionPrograma, 'requisitos'>) =>
+  e.requisitos
+    .filter((r) => r.estado === 'falta')
+    .reduce((total, r) => total + (r.grande ? 5 : 1), 0)
 
 export const si = (condicion: boolean, texto: string, paso: string) =>
   condicion ? cumple(texto) : falta(texto, paso)

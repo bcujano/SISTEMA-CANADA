@@ -25,6 +25,10 @@ export type Prospecto = {
   nota: string
   /** Última vez que cambió (AAAA-MM-DD). */
   actualizado: string
+  /** Todos los días en que la persona lo movió; la garantía cuenta días distintos. */
+  dias?: string[]
+  /** Primer día en que pasó a contactado o más allá. */
+  contactado_en?: string
 }
 
 export const idEmpleador = (e: Pick<Empleador, 'nombre' | 'provincia' | 'ciudad'>) =>
@@ -41,6 +45,7 @@ export function agregar(lista: Prospecto[], e: Empleador, hoy: string): Prospect
     etapa: 'por_contactar',
     nota: '',
     actualizado: hoy,
+    dias: [hoy],
   }
   return [nuevo, ...lista]
 }
@@ -51,8 +56,24 @@ export function actualizar(
   cambios: Partial<Pick<Prospecto, 'etapa' | 'nota'>>,
   hoy: string,
 ): Prospecto[] {
-  return lista.map((p) => (p.id === id ? { ...p, ...cambios, actualizado: hoy } : p))
+  return lista.map((p) => {
+    if (p.id !== id) return p
+    const nuevo: Prospecto = {
+      ...p,
+      ...cambios,
+      actualizado: hoy,
+      dias: [...new Set([...diasDe(p), hoy])],
+    }
+    if (fueContactado(nuevo)) nuevo.contactado_en = p.contactado_en ?? hoy
+    return nuevo
+  })
 }
+
+/** Los días con movimiento; lo guardado antes del historial solo conserva el último. */
+export const diasDe = (p: Prospecto) => p.dias ?? [p.actualizado]
+
+export const fueContactado = (p: Pick<Prospecto, 'etapa'>) =>
+  p.etapa !== 'por_contactar' && p.etapa !== 'descartado'
 
 export const quitar = (lista: Prospecto[], id: string) => lista.filter((p) => p.id !== id)
 

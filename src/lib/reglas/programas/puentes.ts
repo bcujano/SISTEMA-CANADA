@@ -1,5 +1,14 @@
 import { FUENTES_PROGRAMAS as F, REQUISITOS_2026_10 as R } from '../datos/programas-2026-10'
-import { cumple, evaluacion, falta, idiomaAlcanza, type PerfilProgramas, parejo, si } from './comun'
+import {
+  cumple,
+  evaluacion,
+  falta,
+  idiomaAlcanza,
+  type PerfilProgramas,
+  parejo,
+  pasoGrande,
+  si,
+} from './comun'
 
 /**
  * Puentes temporales: no dan la residencia, pero dan la experiencia canadiense que abre CEC y
@@ -17,9 +26,11 @@ export function evaluarEstudio(p: PerfilProgramas) {
     resumen:
       'Estudias en Canadá y al terminar pides un permiso de trabajo abierto. Ese trabajo en Canadá abre la Experiencia Canadiense y muchas corrientes provinciales.',
     requisitos: [
-      falta(
-        `Admisión en un programa de ${g.programa_minimo_meses} meses o más en una institución que da derecho al permiso de graduado`,
-        `Elegir un programa de ${g.programa_minimo_meses} meses o más en una institución con derecho a PGWP y pedir el permiso de estudios.`,
+      pasoGrande(
+        falta(
+          `Admisión en un programa de ${g.programa_minimo_meses} meses o más en una institución que da derecho al permiso de graduado`,
+          `Elegir un programa de ${g.programa_minimo_meses} meses o más en una institución con derecho a PGWP y pedir el permiso de estudios.`,
+        ),
       ),
       si(
         idiomaAlcanza(p, parejo(g.clb_college)),

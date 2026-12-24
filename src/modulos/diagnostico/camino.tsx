@@ -12,7 +12,11 @@ const ESTADO = {
 
 function etiquetaEstado(c: EvaluacionPrograma) {
   if (c.estado !== 'te_falta') return ESTADO[c.estado].texto
-  return c.pasos.length === 1 ? 'Te falta 1 paso' : `Te faltan ${c.pasos.length} pasos`
+  const grandes = c.requisitos.filter((r) => r.estado === 'falta' && r.grande).length
+  const base = c.pasos.length === 1 ? 'Te falta 1 paso' : `Te faltan ${c.pasos.length} pasos`
+  if (grandes === 0) return base
+  if (c.pasos.length === 1) return 'Te falta 1 paso grande'
+  return `${base} (${grandes} ${grandes === 1 ? 'grande' : 'grandes'})`
 }
 
 function Icono({ estado }: { estado: Requisito['estado'] }) {

@@ -19,7 +19,9 @@ export function lecturasCaminos(caminos: EvaluacionPrograma[]): Lectura[] {
     })
   }
 
-  const unPaso = residencia.find((c) => c.estado === 'te_falta' && c.pasos.length === 1)
+  const unPaso = residencia.find(
+    (c) => c.estado === 'te_falta' && c.pasos.length === 1 && !c.requisitos.some((r) => r.grande),
+  )
   if (unPaso) {
     lecturas.push({
       titulo: `A un paso: ${unPaso.nombre}`,
