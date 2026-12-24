@@ -2,6 +2,7 @@
 
 import { Boton, claseCampo, Tarjeta } from '@/components/ui/primitivos'
 import { provinciaEs } from '@/lib/geografia'
+import { useSesion } from '@/lib/nube/sesion'
 import { aCsv, ETAPAS, type Etapa, type Prospecto } from '@/lib/prospectos'
 
 function descargarCsv(lista: Prospecto[]) {
@@ -22,6 +23,7 @@ export function MiLista({
   cambiar: (id: string, c: { etapa?: Etapa; nota?: string }) => void
   quitar: (id: string) => void
 }) {
+  const { usuario } = useSesion()
   if (lista.length === 0) {
     return (
       <Tarjeta>
@@ -53,7 +55,9 @@ export function MiLista({
           ))}
         </ul>
         <p className="text-xs text-tenue">
-          Tu lista se guarda en este dispositivo. Al crear tu cuenta quedará guardada en tu perfil.
+          {usuario
+            ? 'Tu lista se guarda en tu cuenta.'
+            : 'Tu lista se guarda en este dispositivo. Al crear tu cuenta quedará guardada en tu perfil.'}
         </p>
       </Tarjeta>
 

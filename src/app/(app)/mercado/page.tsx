@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Etiqueta } from '@/components/ui/primitivos'
 import { Mercado } from '@/modulos/mercado/mercado'
+import { SoloRuta } from '@/modulos/plan/solo-ruta'
 
 export const metadata: Metadata = {
   title: 'Mercado laboral de Canadá',
@@ -20,7 +21,9 @@ export default function PaginaMercado() {
         ocupación, provincia y ciudad, con el salario que ofrecen.
       </p>
       <div className="mt-10">
-        <Mercado />
+        <SoloRuta que="El mercado laboral">
+          <Mercado />
+        </SoloRuta>
       </div>
     </div>
   )

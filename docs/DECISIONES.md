@@ -122,3 +122,8 @@ no en la pantalla. Por ahora: invitados sin cobro, sin RCIC firmado (no se prome
 hasta el lanzamiento, marca provisional y dirección de Vercel. Garantía propuesta (pendiente de aprobar y de revisión legal):
 14 días, 100 % del pago, si completó las 4 tareas de arranque; no cubre resultados de visa ni empleo, tarifas de terceros ni
 reembolsos pasados los 14 días salvo error de cobro o falla grave nuestra.
+
+### 21. Plan Ruta cerrado en pantalla y garantía proporcional (Claude, 2026-12-24)
+Empleadores, mercado y currículos piden plan Ruta también en pantalla (las funciones con IA ya se comprobaban en el
+servidor; los datos oficiales son públicos, así que el cierre es de producto, no de seguridad). La meta de contactos de la
+garantía es 500 o todos los empleadores de las ocupaciones elegidas si hay menos, como ya decía la página.

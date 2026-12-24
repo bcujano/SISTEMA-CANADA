@@ -87,7 +87,7 @@ describe('calcularCRS', () => {
 
   it('deja la fuente y la versión de reglas para reproducir el cálculo', () => {
     const r = calcularCRS(base)
-    expect(r.version_reglas).toBe('crs-2026-10-16')
+    expect(r.version_reglas).toBe('crs-2026-11-03')
     expect(r.fuentes[0]?.url).toContain('canada.ca')
   })
 })

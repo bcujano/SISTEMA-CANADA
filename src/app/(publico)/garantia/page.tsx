@@ -1,11 +1,16 @@
 import type { Metadata } from 'next'
 import { Etiqueta } from '@/components/ui/primitivos'
+import { contactoValido } from '@/lib/ajustes-sitio'
 import { CONTACTOS_MIN, DIAS_ACTIVOS_MIN, PROVINCIAS_MIN, VENTANA_DIAS } from '@/lib/garantia'
+import { CLAVES_AJUSTE, leerAjustes } from '@/server/ajustes'
 
 export const metadata: Metadata = { title: 'Garantía de devolución' }
 
 // Borrador: lo revisa un abogado antes de cobrar (PLAN §6).
-export default function PaginaGarantia() {
+export const revalidate = 60
+
+export default async function PaginaGarantia() {
+  const contacto = contactoValido((await leerAjustes())[CLAVES_AJUSTE.contacto])
   return (
     <article className="mx-auto max-w-2xl space-y-5 px-4 py-12 text-sm leading-relaxed sm:px-6">
       <Etiqueta>Garantía</Etiqueta>
@@ -38,8 +43,9 @@ export default function PaginaGarantia() {
       </p>
       <h2 className="font-display text-xl font-semibold">Cómo se pide</h2>
       <p>
-        Cuando cumples las condiciones, lo ves en tu panel («Empieza») y escribes a soporte dentro
-        de los {VENTANA_DIAS} días siguientes. Una persona del equipo revisa tu avance y responde.
+        Cuando cumples las condiciones, lo ves en tu panel («Empieza») y escribes a{' '}
+        {contacto || 'soporte'} dentro de los {VENTANA_DIAS} días siguientes. Una persona del equipo
+        revisa tu avance y responde.
       </p>
       <p className="text-xs text-tenue">
         Texto en revisión legal antes del primer cobro. Hoy el acceso es sin cobro.

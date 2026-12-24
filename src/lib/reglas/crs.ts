@@ -1,4 +1,5 @@
 import { CRS_2026_10, type ReglasCRS } from './datos/crs-2026-10'
+import { nivelSalarioAlto } from './datos/salario-alto-2026-11'
 import {
   HABILIDADES,
   type Linea,
@@ -38,6 +39,10 @@ export type PerfilCRS = {
   nominacion_provincial: boolean
   hermano_en_canada: boolean
   estudios_canada: 'ninguno' | '1_2' | '3_o_mas'
+  /** NOC del trabajo en Canadá de 12 meses o más (últimos 10 años), si la persona lo dio. */
+  noc_experiencia_canada?: string
+  /** NOC del puesto de una oferta de empleo válida para Express Entry. */
+  noc_oferta?: string
 }
 
 const indicePar = (conPareja: boolean) => (conPareja ? 0 : 1)
@@ -82,12 +87,38 @@ function nucleo(p: PerfilCRS, r: ReglasCRS, lineas: Linea[]) {
   }
   lineas.push({ factor: 'Segundo idioma oficial', puntos: segundo, detalle: '' })
 
-  const experiencia = r.experiencia_canada[anios(p.experiencia_canada_anios, 5)]?.[i] ?? 0
+  integracion(p, r, lineas)
+}
+
+function integracion(p: PerfilCRS, r: ReglasCRS, lineas: Linea[]) {
+  const i = indicePar(p.pareja !== null)
+  const aniosCanada = anios(p.experiencia_canada_anios, 5)
+  const porAnios = r.experiencia_canada[aniosCanada]?.[i] ?? 0
+  const nivelTrabajo = aniosCanada >= 1 ? nivelSalarioAlto(p.noc_experiencia_canada ?? '') : null
+  const porSalario = nivelTrabajo ? r.integracion.experiencia[nivelTrabajo] : 0
+  const nivelOferta = nivelSalarioAlto(p.noc_oferta ?? '')
+  const porOferta = nivelOferta ? r.integracion.oferta[nivelOferta] : 0
+  const cuentaOferta = porOferta > porAnios + porSalario
+
   lineas.push({
     factor: 'Experiencia en Canadá',
-    puntos: experiencia,
-    detalle: `${anios(p.experiencia_canada_anios, 5)} año(s)`,
+    puntos: cuentaOferta ? 0 : porAnios,
+    detalle: cuentaOferta ? 'cuenta la oferta, que suma más' : `${aniosCanada} año(s)`,
   })
+  if (porSalario > 0 && !cuentaOferta) {
+    lineas.push({
+      factor: 'Experiencia en Canadá de salario alto',
+      puntos: porSalario,
+      detalle: `NOC ${p.noc_experiencia_canada}`,
+    })
+  }
+  if (cuentaOferta) {
+    lineas.push({
+      factor: 'Oferta de empleo de salario alto',
+      puntos: porOferta,
+      detalle: `NOC ${p.noc_oferta}`,
+    })
+  }
 }
 
 function pareja(p: PerfilCRS, r: ReglasCRS, lineas: Linea[]) {
@@ -213,7 +244,7 @@ export function calcularCRS(perfil: PerfilCRS, reglas: ReglasCRS = CRS_2026_10):
   return {
     total: lineas.reduce((s, l) => s + l.puntos, 0),
     lineas,
-    fuentes: [reglas.fuente],
+    fuentes: [reglas.fuente, reglas.fuente_salario],
     version_reglas: reglas.id,
   }
 }

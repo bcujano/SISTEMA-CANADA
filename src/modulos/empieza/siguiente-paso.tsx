@@ -3,6 +3,8 @@
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { siguienteTarea } from '@/lib/empieza'
+import { usePlan } from '../plan/usar-plan'
 import { useProgreso } from './usar-progreso'
 
 /** Pantallas donde el aviso estorba: las del propio arranque, la cuenta y el equipo. */
@@ -15,7 +17,7 @@ const SIN_AVISO = ['/empieza', '/estrategia', '/cuenta', '/admin', '/ayuda']
 export function SiguientePaso() {
   const ruta = usePathname()
   const { tareas } = useProgreso()
-  const siguiente = tareas.find((t) => !t.hecho)
+  const siguiente = siguienteTarea(tareas, usePlan() !== 'sin_plan')
   if (!siguiente || SIN_AVISO.some((r) => ruta.startsWith(r))) return null
   const hechas = tareas.filter((t) => t.hecho).length
 

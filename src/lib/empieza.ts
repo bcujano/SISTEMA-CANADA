@@ -20,9 +20,15 @@ export type Tarea = {
   avance: { actual: number; meta: number } | null
   href: string
   accion: string
+  /** Solo se puede hacer con el plan Ruta. */
+  delPlanRuta?: boolean
 }
 
 /** Lo que la persona ya hizo fuera de las tareas del perfil: contar su historia y armar su estrategia. */
+/** La primera tarea sin hacer que la persona sí puede hacer con su plan. */
+export const siguienteTarea = (tareas: Tarea[], tieneRuta: boolean) =>
+  tareas.find((t) => !t.hecho && (tieneRuta || !t.delPlanRuta))
+
 export type Avance = { historia: Historia; estrategias: number }
 
 export function tareasDeArranque(
@@ -47,6 +53,7 @@ export function tareasDeArranque(
     },
     {
       id: 'estrategia',
+      delPlanRuta: true,
       titulo: 'Arma tu estrategia',
       detalle:
         'El sistema revisa todas las puertas para tu caso, las cruza con los datos oficiales y te da rutas, un tablero de tareas y lo que debe validar un profesional.',
@@ -75,6 +82,7 @@ export function tareasDeArranque(
     },
     {
       id: 'empleadores',
+      delPlanRuta: true,
       titulo: `Arma tu lista de ${META_EMPLEADORES} empleadores`,
       detalle: 'Elige tu ocupación y agrega las empresas que ya contratan del extranjero.',
       hecho: lista.length >= META_EMPLEADORES,
@@ -84,6 +92,7 @@ export function tareasDeArranque(
     },
     {
       id: 'contactos',
+      delPlanRuta: true,
       titulo: `Contacta a ${META_CONTACTADOS} de ellos`,
       detalle: 'Usa el borrador de mensaje y cambia su etapa a «Contactado» cuando escribas.',
       hecho: contactados.length >= META_CONTACTADOS,

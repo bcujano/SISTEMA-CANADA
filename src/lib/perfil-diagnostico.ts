@@ -1,3 +1,4 @@
+import { teerDeNoc } from './ingesta/tipos'
 import {
   aPerfilCRS,
   aPerfilFSW,
@@ -20,7 +21,6 @@ export type Respuesta = '' | 'si' | 'no'
 
 export type FormularioDiagnostico = Formulario & {
   pais: string
-  teer: '' | `${Teer}`
   anios_5: string
   anios_3: string
   canada_3: string
@@ -35,7 +35,6 @@ export type FormularioDiagnostico = Formulario & {
 export const DIAGNOSTICO_INICIAL: FormularioDiagnostico = {
   ...FORMULARIO_INICIAL,
   pais: '',
-  teer: '',
   anios_5: '',
   anios_3: '',
   canada_3: '',
@@ -76,6 +75,7 @@ const entero = (t: string) => {
   const n = Number(t.replace(',', '.'))
   return t.trim() !== '' && Number.isFinite(n) && n >= 0 ? n : null
 }
+const aniosDe = (t: string) => entero(t) ?? 0
 const teer = (t: '' | `${Teer}`) => (t === '' ? null : (Number(t) as Teer))
 const respuesta = (r: Respuesta) => (r === '' ? null : r === 'si')
 
@@ -96,15 +96,17 @@ export function aPerfilProgramas(f: FormularioDiagnostico): PerfilProgramas {
     ingles: nivelesEn(f, 'ingles'),
     frances: nivelesEn(f, 'frances'),
     teer: teer(f.teer),
-    anios_10: crs.experiencia_extranjera_anios + crs.experiencia_canada_anios,
+    anios_10: aniosDe(f.experiencia_extranjera) + aniosDe(f.experiencia_canada),
     anios_5: entero(f.anios_5),
     anios_3: entero(f.anios_3),
-    canada_3: crs.experiencia_canada_anios === 0 ? 0 : entero(f.canada_3),
+    canada_3: aniosDe(f.experiencia_canada) === 0 ? 0 : entero(f.canada_3),
     oficio_fst: respuesta(f.oficio_fst),
     certificado_oficio: crs.certificado_calificacion,
     nominacion: crs.nominacion_provincial,
-    oferta: f.oferta,
-    oferta_teer: f.oferta === 'ninguna' ? null : teer(f.oferta_teer),
+    // Si ya dijo de qué ocupación es su oferta, hay oferta aunque no haya marcado de quién.
+    oferta: f.oferta === 'ninguna' && f.noc_oferta ? 'canada' : f.oferta,
+    oferta_teer:
+      f.oferta === 'ninguna' ? (teerDeNoc(f.noc_oferta) as Teer | null) : teer(f.oferta_teer),
     permiso_trabajo_canada: f.permiso_trabajo_canada,
     fondos_cad: entero(f.fondos_cad),
     miembros: 1 + (f.con_pareja ? 1 : 0) + (entero(f.hijos) ?? 0),
@@ -117,7 +119,7 @@ export function diagnosticar(f: FormularioDiagnostico) {
   const fsw = calcularFSW({
     ...aPerfilFSW(f),
     empleo_acordado:
-      f.oferta !== 'ninguna' && perfil.oferta_teer !== null && perfil.oferta_teer <= 3,
+      perfil.oferta !== 'ninguna' && perfil.oferta_teer !== null && perfil.oferta_teer <= 3,
   })
   return { perfil, fsw, caminos: mapaDeCaminos(evaluarProgramas(perfil, fsw)) }
 }

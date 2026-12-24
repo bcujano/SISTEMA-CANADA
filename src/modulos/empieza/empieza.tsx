@@ -3,7 +3,9 @@
 import { Check } from 'lucide-react'
 import Link from 'next/link'
 import { Enlace, Etiqueta, Tarjeta } from '@/components/ui/primitivos'
+import { siguienteTarea } from '@/lib/empieza'
 import { EstadoCuenta } from '../cuenta/estado'
+import { usePlan } from '../plan/usar-plan'
 import { AvanceGarantia } from './garantia'
 import { useProgreso } from './usar-progreso'
 
@@ -11,7 +13,8 @@ import { useProgreso } from './usar-progreso'
 export function Empieza() {
   const { tareas, estado } = useProgreso()
   const hechas = tareas.filter((t) => t.hecho).length
-  const siguiente = tareas.find((t) => !t.hecho)
+  const sinPlan = usePlan() === 'sin_plan'
+  const siguiente = siguienteTarea(tareas, !sinPlan)
 
   return (
     <div className="space-y-6">
@@ -28,7 +31,9 @@ export function Empieza() {
             <Enlace href={siguiente.href}>{siguiente.accion}</Enlace>
           ) : (
             <p className="max-w-56 text-right text-sm text-tenue">
-              Terminaste el arranque. Sigue contactando empleadores y revisa tu mapa cada semana.
+              {hechas === tareas.length
+                ? 'Terminaste el arranque. Sigue contactando empleadores y revisa tu mapa cada semana.'
+                : 'Completaste lo del plan Explorar. Los demás pasos son del plan Ruta.'}
             </p>
           )}
         </div>
@@ -66,10 +71,10 @@ export function Empieza() {
               </div>
               {!t.hecho && (
                 <Link
-                  href={t.href}
+                  href={sinPlan && t.delPlanRuta ? '/pagar' : t.href}
                   className="shrink-0 text-sm font-semibold text-acento underline"
                 >
-                  {t.accion}
+                  {sinPlan && t.delPlanRuta ? 'Plan Ruta' : t.accion}
                 </Link>
               )}
             </Tarjeta>
@@ -77,7 +82,7 @@ export function Empieza() {
         ))}
       </ol>
 
-      <AvanceGarantia />
+      {!sinPlan && <AvanceGarantia />}
     </div>
   )
 }

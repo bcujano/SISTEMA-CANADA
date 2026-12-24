@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Etiqueta } from '@/components/ui/primitivos'
 import { Prospeccion } from '@/modulos/empleadores/prospeccion'
+import { SoloRuta } from '@/modulos/plan/solo-ruta'
 
 export const metadata: Metadata = {
   title: 'Empleadores que contratan del extranjero',
@@ -21,7 +22,9 @@ export default function PaginaEmpleadores() {
         a quién escribiste.
       </p>
       <div className="mt-10">
-        <Prospeccion />
+        <SoloRuta que="El buscador de empleadores">
+          <Prospeccion />
+        </SoloRuta>
       </div>
     </div>
   )

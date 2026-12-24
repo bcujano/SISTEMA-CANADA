@@ -1,8 +1,9 @@
 import type { NivelEducacion, Vigencia } from '../tipos'
-import { FUENTE_CRS } from './fuentes'
+import { FUENTE_CRS, FUENTE_SALARIO_ALTO } from './fuentes'
+import type { NivelSalario } from './salario-alto-2026-11'
 
 /**
- * Tablas del CRS tal como las publica IRCC (página modificada el 2026-10-16).
+ * Tablas del CRS tal como las publica IRCC (página modificada el 2026-11-03).
  * Cada par es [con pareja acompañante, sin pareja]. Los valores se copiaron de la página
  * oficial; las pruebas de `tests/crs.test.ts` fijan varios de ellos para detectar errores.
  */
@@ -98,10 +99,18 @@ const PAREJA_IDIOMA: { desde: number; puntos: number }[] = [
 const PAREJA_EXPERIENCIA_CANADA = [0, 5, 7, 8, 9, 10]
 
 export const CRS_2026_10 = {
-  id: 'crs-2026-10-16',
-  // Desde la fecha de la página verificada; la versión del 3-nov-2026 suma un factor nuevo.
-  vigencia: { desde: '2026-10-16', hasta: null } satisfies Vigencia,
+  id: 'crs-2026-11-03',
+  vigencia: { desde: '2026-11-03', hasta: null } satisfies Vigencia,
   fuente: FUENTE_CRS,
+  fuente_salario: FUENTE_SALARIO_ALTO,
+  /**
+   * Factor de integración laboral: cuenta la experiencia en Canadá (años más salario alto) o la
+   * oferta de empleo de salario alto, lo que sea mayor, nunca las dos.
+   */
+  integracion: {
+    oferta: { '2': 100, '1.5': 70, '1.3': 50 } satisfies Record<NivelSalario, number>,
+    experiencia: { '2': 70, '1.5': 40, '1.3': 20 } satisfies Record<NivelSalario, number>,
+  },
   edad: EDAD,
   educacion: EDUCACION,
   primer_idioma: PRIMER_IDIOMA,

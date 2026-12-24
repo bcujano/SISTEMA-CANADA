@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CONTACTOS_MIN, diasActivos, evaluarGarantia } from '@/lib/garantia'
 import { DIAGNOSTICO_INICIAL } from '@/lib/perfil-diagnostico'
-import type { Prospecto } from '@/lib/prospectos'
+import { actualizar, type Prospecto } from '@/lib/prospectos'
 
 const prospecto = (i: number, dia: string, provincia = 'ON'): Prospecto => ({
   id: String(i),
@@ -39,5 +39,18 @@ describe('garantía', () => {
     const c = g.condiciones.find((x) => x.id === 'contactos')
     expect(c?.cumple).toBe(false)
     expect(c?.actual).toBe(CONTACTOS_MIN - 1)
+  })
+})
+
+describe('errores de la garantía encontrados en la auditoría del 2026-12-23', () => {
+  it('volver a editar un empleador no borra el día anterior', () => {
+    const lista = actualizar([prospecto(1, '2026-10-01')], '1', { nota: 'x' }, '2026-10-02')
+    expect(diasActivos(lista, '2026-10-01')).toBe(2)
+  })
+
+  it('con menos de 500 empleadores en la ocupación, la meta es contactarlos a todos', () => {
+    const lista = [prospecto(1, '2026-10-01'), prospecto(2, '2026-10-02')]
+    const g = evaluarGarantia(DIAGNOSTICO_INICIAL, lista, '2026-10-03', 2)
+    expect(g.condiciones.find((x) => x.id === 'contactos')).toMatchObject({ meta: 2, cumple: true })
   })
 })
