@@ -54,8 +54,7 @@ medición de Meta. Sin verificar: si México u otros países de la región está
 
 ## Estado al 2026-12-24
 - **Arreglados:** 1, 2, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17.
-- **3:** datos al 2026-12-21 en la app; la lectura en vivo ahora se identifica y deja registro si falla. Verificar en
-  producción.
+- **3:** arreglado y comprobado en producción (2026-12-24): la lectura en vivo funciona y llega a la ronda 461.
 - **4:** falta que Byron active «Allow GitHub Actions to create and approve pull requests».
 - **8 y 9:** el sistema ya muestra el contacto donde dice «soporte» y no promete un canal que no existe; faltan el correo y
   la forma de pago en Equipo → Configuración.

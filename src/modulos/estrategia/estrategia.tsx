@@ -29,6 +29,9 @@ import { Plan } from './plan'
 
 type Version = { id: string; creado_en: string; resultado: TipoEstrategia }
 
+/** Las versiones anteriores a esta fecha se calcularon con las reglas de puntaje viejas. */
+const REGLAS_PUNTAJE_DESDE = '2026-12-25'
+
 const leerBooleano = (v: unknown) => (typeof v === 'boolean' ? v : null)
 const leerMarcas = (v: unknown) =>
   typeof v === 'object' && v !== null && !Array.isArray(v) ? (v as Record<string, boolean>) : null
@@ -236,6 +239,12 @@ export function Estrategia() {
               </Boton>
             </div>
           </div>
+          {actual.creado_en < REGLAS_PUNTAJE_DESDE && (
+            <Aviso>
+              Esta versión se armó antes de que actualizáramos las reglas de puntaje y las rondas.
+              No te guíes por sus números: arma una versión nueva.
+            </Aviso>
+          )}
           <Plan
             e={actual.resultado}
             hechas={hechas}
