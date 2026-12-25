@@ -19,7 +19,7 @@ export default function PaginaCurriculos() {
         </p>
       </div>
       <div className="mt-10">
-        <SoloRuta que="Tus currículos por perfil">
+        <SoloRuta que="El armado de currículos">
           <Curriculos />
         </SoloRuta>
       </div>
